@@ -1,2 +1,7 @@
 .notebook
-.agents/
+
+# Ignore .agents except the FigCraft design file
+.agents/*
+!.agents/design/
+.agents/design/*
+!.agents/design/Portfolio.figcraft
