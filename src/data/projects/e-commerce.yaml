@@ -1,0 +1,64 @@
+# ════════════════════════════════════════════════════════════
+# E-Commerce — single-vendor store
+# ════════════════════════════════════════════════════════════
+
+name: E-Commerce
+access: ""            # ← REQUIRED: live | source | private   (OI-05)
+
+featuredRank:         # empty = not on home page
+order: 5
+
+card:
+  headline: ""        # ← facts: catalogue, cart, payment, order tracking; REST API + SPA; order status updates
+  role: ""
+  layers: [api, interface]   # confirmed (OI-15)
+  technologies:
+    - Laravel
+    - Vue 3
+    - MySQL
+  image:
+    src: images/projects/e-commerce/card.webp
+    alt: ""
+    redacted: false
+
+links:
+  live: ""
+  repo: ""
+  demoVideo: null
+demoAccount: null
+
+media:
+  - type: image
+    src: ""           # ← real screenshots: catalogue, checkout, order tracking
+    alt: ""
+  - type: diagram
+    src: ""           # ← order-state diagram (story angle: order lifecycle cart → tracking)
+    alt: ""
+
+caseStudy:
+  summary: |          # REQUIRED, < 80 words
+
+  problem: |          # REQUIRED
+
+  whyItMattered: |
+
+  solution: |
+
+  myRole: |           # REQUIRED
+
+  whatIBuilt: |       # REQUIRED — include how payment is handled
+
+  challenges: |
+
+  decisions: []       # REQUIRED ≥1 — add at least one real decision with its trade-off
+
+  outcome: |
+
+  evidence: |         # REQUIRED
+
+  metrics: []
+
+seo:
+  title: E-Commerce — case study
+  description: ""
+  shareImage: images/og/e-commerce.webp

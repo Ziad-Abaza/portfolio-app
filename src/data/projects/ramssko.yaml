@@ -1,0 +1,69 @@
+# ════════════════════════════════════════════════════════════
+# Ramssko — multi-tenant geotechnical SaaS (owner-rated strongest)
+# ⚠ PRIVATE-project rules apply if access=private:
+#   name/filename must not reveal the client, redaction baked in,
+#   nothing publishes until permissionConfirmed: true (PR-08)
+# ════════════════════════════════════════════════════════════
+
+name: Ramssko         # ← if private: replace with an anonymised public name
+access: ""            # ← REQUIRED: live | source | private   (OI-05)
+
+featuredRank: 2       # candidate featured project — confirm or change
+order: 2
+
+card:
+  headline: ""        # ← facts: lead capture → pricing/approval → field drilling → LIMS lab testing
+                      #   → ZATCA-compliant invoicing → payment collection, in one modular monolith
+  role: ""            # ← REQUIRED: your exact role vs the Egypt-Technology-Group org (OI-03 residual)
+  layers: [api, interface]   # PROPOSED — correct if wrong
+  technologies:
+    - Laravel 12
+    - PHP 8.4
+    - Inertia.js
+    - Vue 3
+  image:
+    src: images/projects/ramssko/card.webp
+    alt: ""
+    redacted: false   # ← true if data replaced — and bake the redaction into the pixels (PR-07)
+
+links:
+  live: ""
+  repo: ""
+  demoVideo: null
+demoAccount: null
+
+media: []             # ← redacted screenshots / abstract architecture diagram
+
+caseStudy:
+  summary: |          # REQUIRED, < 80 words — anonymised if private
+
+  problem: |          # REQUIRED — industry terms only if private
+
+  whyItMattered: |
+
+  solution: |
+
+  myRole: |           # REQUIRED — your work vs the org's
+
+  whatIBuilt: |       # REQUIRED — modular monolith, tenant isolation, production lifecycle
+
+  challenges: |
+
+  decisions: []       # REQUIRED ≥1 — multi-tenancy or lifecycle decisions are natural candidates
+
+  outcome: |          # documented results only — no commercial figures if private
+
+  evidence: |         # REQUIRED
+
+  metrics: []
+
+# ── fill this block ONLY if access: private ────────────────
+private:
+  permissionConfirmed: false   # ← PR-08: project is EXCLUDED from the build while false
+  industry: ""                 # general terms, e.g. geotechnical engineering
+  scale: ""                    # approximate, e.g. "approx. N modules, N roles"
+
+seo:
+  title: Ramssko — case study
+  description: ""              # no confidential info (SEO-02)
+  shareImage: images/og/ramssko.webp

@@ -1,0 +1,46 @@
+[
+  {
+    "organisation": "Scope Code",
+    "url": "https://scope-code.com",
+    "role": "Full-Stack Developer",
+    "employmentType": "Part-time",
+    "kind": "work",
+    "start": "2025-01",
+    "end": null,
+    "summary": "End-to-end web solutions for client projects: backend, frontend, REST APIs.",
+    "achievement": null
+  },
+  {
+    "organisation": "Hatf",
+    "url": null,
+    "role": "Back-End Developer",
+    "employmentType": "Part-time",
+    "kind": "work",
+    "start": "",
+    "end": "",
+    "summary": "Server architecture, database schemas, API documentation, validation, authentication.",
+    "achievement": null
+  },
+  {
+    "organisation": "Borg El-Arab Technological University",
+    "url": null,
+    "role": "Technical Instructor",
+    "employmentType": null,
+    "kind": "teaching",
+    "start": "",
+    "end": "",
+    "summary": "Training, mentoring, and evaluating graduation projects, across two cohorts.",
+    "achievement": null
+  },
+  {
+    "organisation": "Borg El-Arab Technological University",
+    "url": null,
+    "role": "B.Sc. Information Technology",
+    "employmentType": null,
+    "kind": "education",
+    "start": null,
+    "end": "2026-06",
+    "summary": "Led Smart City 2027: team of 35, 12 subsystems.",
+    "achievement": null
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "contact": {
+    "whatsapp": "201006403927",
+    "email": "ziad.h.abaza@egyitech.com",
+    "github": "https://github.com/Ziad-Abaza",
+    "linkedin": "https://linkedin.com/in/ziad-h-abaza"
+  },
+  "cvPath": "cv/Ziad-Hassan-CV.pdf",
+  "photo": {
+    "src": "images/ziad-hassan-portrait.webp",
+    "alt": "Ziad Hassan, portrait"
+  },
+  "about": {
+    "paragraphs": [
+      "",
+      ""
+    ],
+    "availability": ""
+  }
+}

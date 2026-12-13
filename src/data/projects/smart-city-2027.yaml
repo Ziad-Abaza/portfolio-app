@@ -1,0 +1,60 @@
+# ════════════════════════════════════════════════════════════
+# Smart City 2027 — graduation project, 35 members, 12 subsystems
+# His confirmed role: team leader; personally owned Smart Car +
+# Smart Home/voice-assistant subsystems; built the university chatbot.
+# ════════════════════════════════════════════════════════════
+
+name: Smart City 2027
+access: ""            # ← REQUIRED: live | source | private   (OI-05)
+
+featuredRank:         # empty = not on home page
+order: 7
+
+card:
+  headline: ""        # ← story angle: leadership — integrating 12 subsystems
+  role: Team leader of 35 members; personally built the Smart Car and Smart Home subsystems and the university chatbot.
+  layers: [hardware, model, api, interface]   # confirmed (OI-15)
+  technologies: []    # ← 3–5 only — pick the ones YOU touched (PR-01)
+  image:
+    src: images/projects/smart-city-2027/card.webp   # ← system map or real evidence
+    alt: ""
+    redacted: false
+
+links:
+  live: null
+  repo: ""
+  demoVideo: null
+demoAccount: null
+
+media:
+  - type: diagram
+    src: ""           # ← system map of the 12 subsystems
+    alt: ""
+
+caseStudy:
+  summary: |          # REQUIRED, < 80 words — CI-02: state YOUR role vs the team's clearly
+
+  problem: |          # REQUIRED
+
+  whyItMattered: |
+
+  solution: |
+
+  myRole: |           # REQUIRED — leadership scope + what you built with your own hands
+
+  whatIBuilt: |       # REQUIRED — Smart Car, Smart Home, university chatbot (LLM/RAG: ChromaDB, Ollama, QLoRA…)
+
+  challenges: |       # ← one integration problem is the expected story here
+
+  decisions: []       # REQUIRED ≥1 — an integration/leadership decision fits best
+
+  outcome: |
+
+  evidence: |         # REQUIRED — evidence for the leadership scope
+
+  metrics: []
+
+seo:
+  title: Smart City 2027 — case study
+  description: ""
+  shareImage: images/og/smart-city-2027.webp

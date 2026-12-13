@@ -1,0 +1,87 @@
+# ════════════════════════════════════════════════════════════
+# Smart Car — autonomous RC car (Smart City 2027 subsystem)
+# Confirmed facts are pre-filled. Fill every empty value or
+# delete the key. Empty/missing = element hidden in the build.
+# ════════════════════════════════════════════════════════════
+
+name: Smart Car
+access: ""            # ← REQUIRED: live | source | private   (OI-05)
+
+featuredRank: 1       # candidate featured project — confirm or change
+order: 1              # position in /work (PR-02: complexity, role clarity, evidence — never hosting)
+
+card:
+  headline: A small-scale self-driving RC car that steers from camera and motion-sensor data, running on a Raspberry Pi 5.
+  role: ""            # ← one line: what YOU did in the 2-person sub-team + what the other member did
+  layers: [hardware, model]   # confirmed (OI-15)
+  technologies:               # keep 3–5 only (PR-01)
+    - Python
+    - TensorFlow Lite
+    - OpenCV
+    - Raspberry Pi
+  image:
+    src: images/projects/smart-car/card.webp   # ← place the real file here
+    alt: ""            # ← describe what is actually visible (AC-07)
+    redacted: false
+
+links:
+  live: null          # Live projects only
+  repo: ""            # ← repo URL if source-available, else null
+  demoVideo: null
+demoAccount: null     # {username, password} only if live demo needs login
+
+media:                # evidence: real run video (30–90s + .vtt captions), architecture diagram
+  - type: video
+    src: ""           # ← e.g. images/projects/smart-car/track-run.mp4
+    poster: ""
+    captions: ""      # ← .vtt file (AC-07)
+    alt: ""
+    caption: ""
+  - type: diagram
+    src: ""
+    alt: ""           # ← text description of the diagram (AC-07)
+
+caseStudy:
+  summary: |          # REQUIRED, < 80 words: problem, role, team, duration, result
+
+  problem: |          # REQUIRED — PRF hint: no low-cost reproducible autonomous RC platform for academic research at BATU
+
+  whyItMattered: |
+
+  solution: |
+
+  myRole: |           # REQUIRED — your role AND the second sub-team member's role (CI-02)
+
+  whatIBuilt: |       # REQUIRED — dual-input CNN-LSTM, behavioral cloning, TFLite quantization, YOLO integration…
+
+  challenges: |       # failure cases belong here too — they are strong honest evidence
+
+  decisions:
+    - id: imu-fusion
+      title: Fusing camera and motion-sensor input
+      problem: ""     # ← why camera-only was not enough
+      options: []     # ← the alternatives you considered
+      choice: ""      # ← dual-input CNN-LSTM
+      tradeoff: ""    # ← what it cost you (OI-10: your own words)
+      featureOnHome: true
+    - id: tflite-quantization
+      title: Quantizing the model for on-device inference
+      problem: ""
+      options: []
+      choice: ""
+      tradeoff: ""    # ← effect on accuracy vs speed — the real numbers if measured
+      featureOnHome: true
+
+  outcome: |          # result + limitations ("what does not work well yet" is strong evidence)
+
+  evidence: |         # REQUIRED — point to the video/diagrams above
+
+  metrics:            # optional — every metric needs its measurement method (CF-02)
+    - label: On-device inference time
+      value: ""
+      method: TFLite call timed over 1000 frames on the Raspberry Pi 5; median and p95 reported
+
+seo:
+  title: Smart Car — case study
+  description: ""
+  shareImage: images/og/smart-car.webp   # 1200×630

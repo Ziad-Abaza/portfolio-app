@@ -1,0 +1,69 @@
+# ════════════════════════════════════════════════════════════
+# Smart Home Voice Assistant — Smart City 2027 subsystem he owned
+# ════════════════════════════════════════════════════════════
+
+name: Smart Home Voice Assistant
+access: ""            # ← REQUIRED: live | source | private   (OI-05)
+
+featuredRank:         # empty = not on home page
+order: 6
+
+card:
+  headline: ""        # ← facts: voice commands, face-recognition access control, LLM conversation,
+                      #   sensor arrays + actuation via Raspberry Pi GPIO + Arduino
+  role: ""            # ← you personally owned this subsystem (confirmed) — say what that means concretely
+  layers: [hardware, model]   # confirmed (OI-15)
+  technologies:
+    - Python
+    - Raspberry Pi
+    - Arduino
+    - OpenCV
+  image:
+    src: images/projects/smart-home/card.webp
+    alt: ""
+    redacted: false
+
+links:
+  live: null
+  repo: ""
+  demoVideo: null
+demoAccount: null
+
+media:
+  - type: video
+    src: ""           # ← real run recording + captions
+    poster: ""
+    captions: ""
+    alt: ""
+    caption: ""
+  - type: diagram
+    src: ""
+    alt: ""
+
+caseStudy:
+  summary: |          # REQUIRED, < 80 words
+
+  problem: |          # REQUIRED
+
+  whyItMattered: |
+
+  solution: |
+
+  myRole: |           # REQUIRED
+
+  whatIBuilt: |       # REQUIRED
+
+  challenges: |       # ← include the security limits of face recognition — expected by evaluators
+
+  decisions: []       # REQUIRED ≥1
+
+  outcome: |
+
+  evidence: |         # REQUIRED
+
+  metrics: []
+
+seo:
+  title: Smart Home Voice Assistant — case study
+  description: ""
+  shareImage: images/og/smart-home.webp

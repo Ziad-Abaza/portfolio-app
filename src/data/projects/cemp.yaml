@@ -1,0 +1,73 @@
+# ════════════════════════════════════════════════════════════
+# CEMP — courses, exams & results platform
+# ════════════════════════════════════════════════════════════
+
+name: CEMP
+access: ""            # ← REQUIRED: live | source | private   (OI-05)
+
+featuredRank:         # empty = not on home page
+order: 4
+
+card:
+  headline: ""        # ← problem-and-solution sentence. Facts: registration, courses, exam scheduling, results publishing; multi-format question engine (visual identification, matrix-written, diagram-label)
+  role: ""            # ← what YOU built
+  layers: [api, interface]   # confirmed (OI-15)
+  technologies:
+    - Laravel
+    - Inertia.js
+    - Vue 3
+    - Tailwind CSS
+    - MySQL
+  image:
+    src: images/projects/cemp/card.webp
+    alt: ""
+    redacted: false
+
+links:
+  live: ""
+  repo: ""
+  demoVideo: null
+demoAccount: null
+
+media:
+  - type: image
+    src: ""           # ← real screenshots (CI-04): question engine, exam scheduling…
+    alt: ""
+  - type: diagram
+    src: ""           # ← data-model diagram
+    alt: ""
+
+caseStudy:
+  summary: |          # REQUIRED, < 80 words
+
+  problem: |          # REQUIRED
+
+  whyItMattered: |
+
+  solution: |
+
+  myRole: |           # REQUIRED
+
+  whatIBuilt: |       # REQUIRED — config-driven architecture, Repository Pattern, multi-format question engine
+
+  challenges: |
+
+  decisions:
+    - id: config-driven-architecture
+      title: Repository Pattern and config-driven architecture
+      problem: ""
+      options: []
+      choice: ""
+      tradeoff: ""
+      featureOnHome: true    # third CS-04 candidate
+
+  outcome: |
+
+  evidence: |         # REQUIRED
+
+  metrics: []         # e.g. documented user count — with how it was counted
+
+seo:
+  title: CEMP — case study
+  description: ""
+  shareImage: images/og/cemp.webp

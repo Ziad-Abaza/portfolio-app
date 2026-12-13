@@ -1,0 +1,65 @@
+# ════════════════════════════════════════════════════════════
+# CoffeeOS — café ordering & operations platform (owner-rated strongest)
+# ⚠ same private-project rules as Ramssko if access=private
+# NOTE: the stack is UNKNOWN — you must supply technologies below
+# ════════════════════════════════════════════════════════════
+
+name: CoffeeOS        # ← if private: replace with an anonymised public name
+access: ""            # ← REQUIRED: live | source | private   (OI-05)
+
+featuredRank: 3       # candidate featured project — confirm or change
+order: 3
+
+card:
+  headline: ""        # ← facts: online ordering, table-side experience, inventory, employees,
+                      #   loyalty, analytics, KDS — with production-readiness gates
+  role: ""            # ← REQUIRED: your exact role vs the org
+  layers: [api, interface]   # PROPOSED — correct if wrong
+  technologies: []    # ← REQUIRED, 3–5 — stack currently unknown (OI-06)
+  image:
+    src: images/projects/coffeeos/card.webp
+    alt: ""
+    redacted: false
+
+links:
+  live: ""
+  repo: ""
+  demoVideo: null
+demoAccount: null
+
+media: []             # ← screenshots / diagram — redacted if private
+
+caseStudy:
+  summary: |          # REQUIRED, < 80 words
+
+  problem: |          # REQUIRED
+
+  whyItMattered: |
+
+  solution: |
+
+  myRole: |           # REQUIRED
+
+  whatIBuilt: |       # REQUIRED — include the production-readiness gates (tests, API security,
+                      #   webhooks, tracing, Playwright, CI/CD) — they are the differentiator
+
+  challenges: |
+
+  decisions: []       # REQUIRED ≥1
+
+  outcome: |
+
+  evidence: |         # REQUIRED
+
+  metrics: []
+
+# ── fill this block ONLY if access: private ────────────────
+private:
+  permissionConfirmed: false   # ← PR-08: project is EXCLUDED from the build while false
+  industry: ""                 # e.g. cafés and restaurants
+  scale: ""
+
+seo:
+  title: CoffeeOS — case study
+  description: ""
+  shareImage: images/og/coffeeos.webp
