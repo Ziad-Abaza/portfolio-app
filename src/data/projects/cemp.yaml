@@ -1,10 +1,10 @@
 # ════════════════════════════════════════════════════════════
-# CEMP — comprehensive education management platform
-# Built as students for our own university — the university wanted it,
-# but it was shelved when Ministry of Higher Education approvals didn't
-# come through — never deployed, no live link.
-# access=private → repo private; it's our own unadopted work →
-# permissionConfirmed: true.
+# CEMP — began as a comprehensive education management platform
+# for our own university (shelved when Ministry of Higher Education
+# approvals didn't come through). Rebuilt into ERP_Core: a modular
+# ERP where education (LMS) is one module among business domains.
+# access=private → repo private; our own unadopted work →
+# permissionConfirmed: true. Screenshots run on demo data.
 # ════════════════════════════════════════════════════════════
 
 name: CEMP
@@ -14,18 +14,19 @@ featuredRank:         # empty = not on home page — set 1–3 to promote it
 order: 8
 
 card:
-  headline: A full management system for a university — academic structure, staff affairs, payroll and recruitment in one bilingual platform — built for a real institution but shelved when ministry approvals fell through.
+  headline: A modular ERP core — CRM pipeline, the full sales cycle (quotation → order → invoice → payment), multi-warehouse inventory and double-entry accounting behind one Laravel API and a Vue SPA — with education, HR and asset modules scaffolded in the same shell.
   role: Co-built with Omar Algamel — we both worked across the stack
   layers: [api, interface]
   technologies:
-    - Laravel 12
-    - Inertia.js
-    - Vue 3
+    - Laravel 13
+    - Vue 3 SPA
+    - Pinia
+    - TypeScript
     - Tailwind CSS
     - MySQL
   image:
     src: images/projects/cemp/card.webp
-    alt: CEMP — university management dashboard
+    alt: CEMP ERP — KPI dashboard with revenue, sales and activity feed
     redacted: false
 
 links:
@@ -54,151 +55,162 @@ media:
 
 caseStudy:
   summary: |
-    CEMP is a comprehensive management platform we built while we were
-    students at the university itself — academic structure, staff affairs,
-    payroll and public recruitment in one bilingual system. Co-built with
-    Omar Algamel, both of us full-stack. The university wanted it; it was
-    shelved only because approvals from the Egyptian Ministry of Higher
-    Education never came through, so it never reached production.
+    CEMP began as a comprehensive management platform we built while we
+    were students at the university itself — shelved when Ministry of
+    Higher Education approvals never came through. We rebuilt the work
+    into ERP_Core: a modular ERP where a headless Laravel API serves a
+    Vue single-page app, and education (LMS) sits as one module beside
+    CRM, sales, inventory and finance. Co-built with Omar Algamel,
+    both of us full-stack.
 
   problem: |
-    A university doesn't run on one workflow — it runs on dozens that must
-    agree with each other: colleges, departments and academic years define
-    the structure; staff contracts, positions and attendance define who
-    works; salary structures and payroll define who gets paid; and job
-    vacancies bring in the next hires. Most institutions hold this together
-    with spreadsheets, paper files and institutional memory — where a
-    promotion, a leave balance or a contract renewal quietly falls through
-    the cracks.
+    Any institution runs on dozens of workflows that must agree: a lead
+    becomes an opportunity, an opportunity becomes a quotation, a
+    quotation becomes an order, an order becomes an invoice, a payment
+    settles the invoice — and every one of those steps must land in the
+    accounts as a balanced journal entry. Split that chain across
+    spreadsheets and disconnected tools and the same reality gets
+    recorded differently everywhere — stock says one thing, sales
+    another, the ledger a third.
 
   whyItMattered: |
-    In a public institution, a payroll error or a lost contract isn't just
-    inefficient — it's a dispute, an audit finding, or a grievance. The
-    university needed one system where academic structure, people and
-    money live in the same records, with every action logged and every
-    role seeing only what it should.
+    The university project taught us the cost of fragmented records at
+    institutional scale — payroll, contracts and appraisals that quietly
+    disagree. Rebuilding as a modular ERP meant solving the general case:
+    one system of record where commercial activity, stock movement and
+    money are the same events viewed from different angles, with every
+    action authorized and logged.
 
   solution: |
-    One platform covering the institution's full administrative life. On
-    the academic side: colleges, departments and tracks, academic years
-    and terms, courses and their offerings, buildings and room schedules,
-    and student enrollment structure. On the people side — the deeper
-    half of the system: staff profiles and positions, contracts,
-    attendance sessions, vacation requests with approval flows,
-    performance appraisals in cycles, supervision hierarchies and office
-    hours. Payroll runs on defined salary structures and item types, with
-    bank details per employee. And a public recruitment portal takes the
-    institution's vacancies to applicants directly — no third-party job
-    board in between. Every screen works in Arabic and English.
+    A headless Laravel API behind a modular Vue SPA — no server-rendered
+    pages, no Inertia bridge. The API is the product: Sanctum-protected
+    REST endpoints per domain, form-request validation, API resources,
+    and a dedicated authorization policy per resource, so the same
+    backend can serve web, mobile or third-party integrations.
+
+    Live domains end to end: a CRM pipeline (leads with sources and
+    ratings, opportunities on a staged board, activities and tasks),
+    the complete sales cycle (quotation → sales order → invoice →
+    payments with allocations, invoices generated straight from orders),
+    multi-warehouse inventory (products, stock levels, and receipt /
+    transfer / adjustment movements), and double-entry finance (chart
+    of accounts, journal entries with reversal, receivables, financial
+    reports). Education (LMS), HR and IT-asset modules ship as
+    scaffolded sections of the same shell — the architecture is built
+    to grow module by module.
 
   myRole: |
-    Co-built with Omar Algamel while we were students at the very
-    university that asked for it — we shared the work across the stack:
-    the data model and business services, the Inertia + Vue dashboards,
-    authorization policies, and the export/document pipelines.
+    Co-built with Omar Algamel, both of us across the stack: the domain
+    models and business services, the API surface (controllers,
+    requests, resources, policies), and the modular Vue frontend —
+    pages, Pinia stores and the repository layer that lets screens run
+    on live API or seeded mock data.
 
   whatIBuilt: |
-    A unified administration platform — ~60 data models, 40+ dashboard
-    screens and a public recruitment portal in one system.
+    The API core: ~20 domain migrations, 22 models, 21 typed enums for
+    every status and stage, form requests per write operation, API
+    resources per read, 16 authorization policies and Sanctum auth —
+    88 REST endpoints behind auth:sanctum.
 
-    The academic core: organizational structure from colleges and
-    departments down to courses, offerings and sections; academic
-    calendar management across years and terms; buildings, rooms and
-    their schedules.
+    The business chain: leads convert into opportunities; opportunities
+    link into sales documents; quotations transition to sales orders;
+    orders generate invoices; payments allocate against invoices —
+    with the finance module turning documents into journal entries
+    (receivables and system accounts handled explicitly). Cross-domain
+    integration tests prove the whole flow, not just the pieces.
 
-    The people core — where most of the system's weight sits: complete
-    staff records with job titles, position types and scopes, employment
-    contracts, attendance sessions and records, vacation types and
-    request workflows, and a performance appraisal system organized in
-    cycles with detailed evaluations.
-
-    The money and hiring side: payrolls built from salary structures and
-    itemized components, employee bank details, and a recruitment module
-    with vacancy templates, published openings and a public application
-    flow.
-
-    Around it all: role-based authorization enforced by a dedicated
-    policy per resource, an activity log on sensitive actions, internal
-    chat between staff, Excel exports and PDF document generation, media
-    handling — and a bilingual Arabic/English interface throughout.
+    The frontend: a Vue 3 SPA organized as one folder per module —
+    each with its own pages, components, Pinia store, routes and a
+    repository interface with two implementations: live API and mock.
+    Screens ship and demo before their backend exists. Around it:
+    workspace switcher, ⌘K command palette, light/dark themes, ECharts
+    dashboards and a shared UI kit.
 
   challenges: |
-    The breadth was the challenge — this was never a single-feature app,
-    but a whole institution's paperwork modeled as data: appraisal
-    cycles, salary structures, position hierarchies and academic
-    calendars all interlock, so each workflow had to be designed to agree
-    with the others. And the hardest lesson came after delivery: the
-    system was finished, but adoption depends on institutional approvals
-    outside engineering's control — the platform was shelved when the
-    Ministry of Higher Education's sign-off never arrived.
+    The hard part is agreement, not features — a payment has to settle
+    the right invoices and post the right journal lines, a stock
+    transfer has to leave both warehouses consistent, and every screen
+    has to answer the same question the API does. Domain integration
+    tests and one repository contract per module are what keep the
+    chain honest. And the original lesson stands: the university build
+    was finished but shelved by approvals — so this rebuild is designed
+    as a core that sells to any sector, education included.
 
   decisions:
-    - id: one-institution-system
-      title: One system for academic, staff and money — not three tools
-      problem: Splitting academics, HR and payroll into separate tools
-        would leave the university reconciling three sources of truth —
-        the same person existing differently in each.
+    - id: headless-api-first
+      title: Headless API + SPA instead of a server-rendered app
+      problem: A coupled frontend means the system only ever serves
+        one client — the browser it was rendered for.
       options:
-        - Separate specialized tools per department
-        - One platform where a staff member, their contract, attendance and payroll are one record
-      choice: A single system of record — every entity lives once, and every workflow reads from the same data
-      tradeoff: A broader build for a small team — but no reconciliation,
-        no duplicate entry, no person existing twice.
+        - Server-rendered pages or an Inertia bridge — fast for one web app
+        - A Sanctum-protected REST API consumed by a standalone Vue SPA
+      choice: The API is the product — Vue consumes it today, mobile
+        apps and integrations consume the same contract tomorrow
+      tradeoff: Two applications to keep in sync — but the business
+        logic is exposed once, cleanly, for every future client.
+      featureOnHome: true
+    - id: repository-pattern-frontend
+      title: A repository interface per module — API and mock behind the same contract
+      problem: Frontend work stalls behind backend work — a screen
+        can't be designed or demoed until its endpoints exist.
+      options:
+        - Build frontend pages directly against finished APIs
+        - A repository contract per module with live-API and mock implementations
+      choice: Every module's store talks to an interface — swap mock
+        for API when the endpoint lands, UI never waits
+      tradeoff: An extra abstraction layer per module — but screens
+        are demonstrable early and the seam for each new domain is
+        already cut.
       featureOnHome: false
-    - id: policy-per-resource
-      title: Authorization as a dedicated policy per resource
-      problem: An institution is a web of sensitive data — payroll,
-        contracts, appraisals — and "is this user an admin?" is never a
-        rich enough question.
+    - id: sales-to-ledger-chain
+      title: Commercial documents that post to the ledger — not parallel records
+      problem: If sales, stock and accounting are separate lists, they
+        will disagree — the classic three-sources-of-truth problem.
       options:
-        - A handful of broad roles checked inline
-        - A dedicated authorization policy for every resource type
-      choice: Thirty-plus policy classes — each resource declares exactly who may see and change it
-      tradeoff: More classes to maintain — but permissions are declared,
-        auditable, and can't be forgotten inside a controller.
-      featureOnHome: false
-    - id: built-in-recruitment-portal
-      title: Recruitment built into the platform, not bolted on
-      problem: Job vacancies usually live on external boards or paper
-        ads — applications arrive by email and die in an inbox.
-      options:
-        - Manage vacancies internally, advertise them elsewhere
-        - A public recruitment portal on the same platform
-      choice: Vacancy templates feed a public application flow — applicants apply directly, and submissions land in the same system HR works in
-      tradeoff: A public surface to secure and maintain — but no gap
-        between "position posted" and "application received".
+        - Track sales, inventory and finance as independent modules
+        - One chain: quotation → order → invoice → payment → journal entry
+      choice: Documents flow into each other; finance turns the same
+        documents into balanced entries via explicit system accounts
+      tradeoff: Harder to build — every transition must stay
+        consistent — but no reconciliation is ever needed after the fact.
       featureOnHome: false
 
   outcome: |
-    The platform was completed for the university that asked for it —
-    then shelved when Ministry of Higher Education approvals didn't come
-    through. It never served real users, and that's the honest outcome;
-    what it proves is that two students can design and build
-    institution-scale software end to end.
+    The university build was shelved by ministry approvals outside our
+    control — but the rebuilt ERP core is a working system: CRM, the
+    sales cycle, inventory and finance run end to end on a real API
+    with integration-test coverage, while education, HR and assets are
+    scaffolded to grow on the same shell. The honest status: a solid,
+    tested foundation — not yet deployed.
 
   evidence: |
-    The codebase itself is the evidence: ~60 models, 40+ dashboard
-    screens, a public recruitment portal, 33 authorization policies and
-    a bilingual interface — a finished system, not a prototype.
+    The codebase itself is the evidence: 88 REST endpoints behind
+    Sanctum, 22 models, 16 authorization policies, 21 domain enums,
+    23 test files including cross-domain CRM and finance integration
+    flows, and a 10-module Vue SPA. Screenshots show the real interface
+    running on demo data.
 
   metrics:
-    - label: Data models
-      value: "~60"
-      note: spanning academics, staff, payroll and recruitment
+    - label: REST API endpoints
+      value: "88"
+      note: Sanctum-protected, per-domain controllers with form requests and resources
+    - label: Test files
+      value: "23"
+      note: PHPUnit feature tests incl. CRM and finance integration flows
     - label: Authorization policies
-      value: "33"
+      value: "16"
       note: one dedicated policy per resource type
-    - label: Interface languages
-      value: "2"
-      note: Arabic and English
+    - label: Frontend modules
+      value: "10"
+      note: CRM, sales, inventory, finance, customers, HR, assets, settings, dashboard, auth
 
 # ── fill this block ONLY if access: private ────────────────
 private:
   permissionConfirmed: true    # our own unadopted work — nothing confidential shipped
-  industry: higher education — university administration
-  scale: ~60 models, 40+ screens, 33 policies, bilingual
+  industry: enterprise resource planning — education (LMS) among the modules
+  scale: 88 API endpoints, 22 models, 21 enums, 23 test files, 10 frontend modules
 
 seo:
   title: CEMP — case study
-  description: CEMP — a comprehensive education management platform for a university. Academic structure, staff affairs, payroll and a public recruitment portal in one bilingual system.
+  description: CEMP / ERP_Core — a modular ERP on a headless Laravel API and Vue SPA. CRM pipeline, sales cycle, inventory and double-entry finance — with education, HR and asset modules on the same shell.
   shareImage: images/og/cemp.webp
