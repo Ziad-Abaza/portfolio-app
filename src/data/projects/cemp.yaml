@@ -34,13 +34,23 @@ links:
   demoVideo: null
 demoAccount: null       # ← could provide one if a demo instance exists
 
-media:                  # ← screenshots: staff management, recruitment portal, payroll
+# Captures from a local run seeded with demo data (Acme workspace)
+media:
   - type: image
-    src: ""
-    alt: ""
+    src: images/projects/cemp/dashboard.webp
+    alt: Main dashboard — revenue, customers, invoices and profit KPIs with activity feed (light)
   - type: image
-    src: ""
-    alt: ""
+    src: images/projects/cemp/dashboard-dark.webp
+    alt: The same dashboard in dark mode
+  - type: image
+    src: images/projects/cemp/dashboard-workspaces.webp
+    alt: Workspace switcher — one account spanning multiple tenant workspaces
+  - type: image
+    src: images/projects/cemp/command-palette.webp
+    alt: Command palette — ⌘K navigation and quick actions across modules
+  - type: image
+    src: images/projects/cemp/customers.webp
+    alt: Customer workspace — clients table with filters, lifetime spend and statuses
 
 caseStudy:
   summary: |
