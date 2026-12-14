@@ -23,8 +23,8 @@ card:
     - Tailwind CSS
     - MySQL
   image:
-    src: images/projects/security-cameras/card.webp   # ← real screenshot of the live site
-    alt: Services 4K — security camera products and offers
+    src: images/projects/security-cameras/card.webp
+    alt: Services 4K homepage — Arabic RTL storefront with promo bar and WhatsApp ordering
     redacted: false
 
 links:
@@ -33,13 +33,16 @@ links:
   demoVideo: null
 demoAccount: null       # ← provide one if reviewing the dashboard needs login
 
-media:                  # ← real screenshots: storefront, product page, wishlist, admin dashboard
+media:
   - type: image
-    src: ""
-    alt: ""
+    src: images/projects/security-cameras/services.webp
+    alt: Services page — camera installation and support offerings
   - type: image
-    src: ""
-    alt: ""
+    src: images/projects/security-cameras/offers.webp
+    alt: Offers page — scheduled discounts and promotions
+  - type: image
+    src: images/projects/security-cameras/product.webp
+    alt: Product page — camera specs, variants and WhatsApp order action
 
 caseStudy:
   summary: |

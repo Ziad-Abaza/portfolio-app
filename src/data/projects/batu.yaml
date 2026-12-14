@@ -36,13 +36,25 @@ links:
   demoVideo: null
 demoAccount: null       # institution's panel — not shareable
 
-media:                  # ← screenshots: homepage, faculty/program pages, newsroom, admin
+media:
   - type: image
-    src: ""
-    alt: ""
+    src: images/projects/batu/home.webp
+    alt: BATU homepage — hero, university stats and quick-access sections
   - type: image
-    src: ""
-    alt: ""
+    src: images/projects/batu/newsroom.webp
+    alt: The university newsroom — dated, categorised articles published by staff
+  - type: image
+    src: images/projects/batu/faculty.webp
+    alt: Faculty of Industrial and Energy Technology page with its programs
+  - type: image
+    src: images/projects/batu/program.webp
+    alt: Information Technology program page — overview in Arabic and English
+  - type: image
+    src: images/projects/batu/about.webp
+    alt: About the university page
+  - type: image
+    src: images/projects/batu/students.webp
+    alt: Students section — services entry points for enrolled students
 
 caseStudy:
   summary: |

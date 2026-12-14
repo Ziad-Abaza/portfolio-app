@@ -22,8 +22,8 @@ card:
     - Tailwind CSS
     - MySQL
   image:
-    src: images/projects/takyifzone/card.webp   # ← real screenshot of the live site
-    alt: TakyifZone storefront — air-conditioning products and services
+    src: images/projects/takyifzone/card.webp
+    alt: TakyifZone homepage — hero, brand showcase and WhatsApp ordering entry
     redacted: false
 
 links:
@@ -32,13 +32,16 @@ links:
   demoVideo: null
 demoAccount: null       # not available
 
-media:                  # ← real screenshots: storefront, product page, subscription plans, dashboard
+media:
   - type: image
-    src: ""
-    alt: ""
+    src: images/projects/takyifzone/services.webp
+    alt: Services page — installation, repair and maintenance offerings with booking
   - type: image
-    src: ""
-    alt: ""
+    src: images/projects/takyifzone/products.webp
+    alt: Product catalogue — cooling products with filters and pricing
+  - type: image
+    src: images/projects/takyifzone/product.webp
+    alt: Product page — specs, options and add-ons with order actions
 
 caseStudy:
   summary: |

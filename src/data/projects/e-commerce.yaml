@@ -21,8 +21,8 @@ card:
     - Vue 3
     - MySQL
   image:
-    src: images/projects/e-commerce/card.webp   # ← real screenshot of the live store
-    alt: E-commerce storefront — product catalogue and checkout
+    src: images/projects/e-commerce/card.webp
+    alt: Avocado Store homepage — Arabic RTL storefront with featured products and WhatsApp ordering
     redacted: false
 
 links:
@@ -31,13 +31,19 @@ links:
   demoVideo: null
 demoAccount: null       # ← provide one if reviewing the dashboard needs login
 
-media:                  # ← real screenshots: storefront, product page, checkout, dashboard
+media:
   - type: image
-    src: ""
-    alt: ""
+    src: images/projects/e-commerce/products.webp
+    alt: Product catalogue — category filters, price range and sorting beside the product grid
   - type: image
-    src: ""
-    alt: ""
+    src: images/projects/e-commerce/categories.webp
+    alt: Categories overview — every section with its product count
+  - type: image
+    src: images/projects/e-commerce/product.webp
+    alt: Product page — gallery, stock badge, add-to-cart beside instant WhatsApp ordering, and the reviews section
+  - type: image
+    src: images/projects/e-commerce/cart.webp
+    alt: Shopping cart — the guest-friendly order flow
 
 caseStudy:
   summary: |
