@@ -1,73 +1,194 @@
 # ════════════════════════════════════════════════════════════
-# CEMP — courses, exams & results platform
+# CEMP — comprehensive education management platform
+# Built as students for our own university — the university wanted it,
+# but it was shelved when Ministry of Higher Education approvals didn't
+# come through — never deployed, no live link.
+# access=private → repo private; it's our own unadopted work →
+# permissionConfirmed: true.
 # ════════════════════════════════════════════════════════════
 
 name: CEMP
-access: ""            # ← REQUIRED: live | source | private   (OI-05)
+access: private       # private repo, no live link — private block below (OI-05)
 
-featuredRank:         # empty = not on home page
+featuredRank:         # empty = not on home page — set 1–3 to promote it
 order: 4
 
 card:
-  headline: ""        # ← problem-and-solution sentence. Facts: registration, courses, exam scheduling, results publishing; multi-format question engine (visual identification, matrix-written, diagram-label)
-  role: ""            # ← what YOU built
-  layers: [api, interface]   # confirmed (OI-15)
+  headline: A full management system for a university — academic structure, staff affairs, payroll and recruitment in one bilingual platform — built for a real institution but shelved when ministry approvals fell through.
+  role: Co-built with Omar Algamel — we both worked across the stack
+  layers: [api, interface]
   technologies:
-    - Laravel
+    - Laravel 12
     - Inertia.js
     - Vue 3
     - Tailwind CSS
     - MySQL
   image:
     src: images/projects/cemp/card.webp
-    alt: ""
+    alt: CEMP — university management dashboard
     redacted: false
 
 links:
-  live: ""
-  repo: ""
+  live: null
+  repo: null            # private repo → no "View code" button
   demoVideo: null
-demoAccount: null
+demoAccount: null       # ← could provide one if a demo instance exists
 
-media:
+media:                  # ← screenshots: staff management, recruitment portal, payroll
   - type: image
-    src: ""           # ← real screenshots (CI-04): question engine, exam scheduling…
+    src: ""
     alt: ""
-  - type: diagram
-    src: ""           # ← data-model diagram
+  - type: image
+    src: ""
     alt: ""
 
 caseStudy:
-  summary: |          # REQUIRED, < 80 words
+  summary: |
+    CEMP is a comprehensive management platform we built while we were
+    students at the university itself — academic structure, staff affairs,
+    payroll and public recruitment in one bilingual system. Co-built with
+    Omar Algamel, both of us full-stack. The university wanted it; it was
+    shelved only because approvals from the Egyptian Ministry of Higher
+    Education never came through, so it never reached production.
 
-  problem: |          # REQUIRED
+  problem: |
+    A university doesn't run on one workflow — it runs on dozens that must
+    agree with each other: colleges, departments and academic years define
+    the structure; staff contracts, positions and attendance define who
+    works; salary structures and payroll define who gets paid; and job
+    vacancies bring in the next hires. Most institutions hold this together
+    with spreadsheets, paper files and institutional memory — where a
+    promotion, a leave balance or a contract renewal quietly falls through
+    the cracks.
 
   whyItMattered: |
+    In a public institution, a payroll error or a lost contract isn't just
+    inefficient — it's a dispute, an audit finding, or a grievance. The
+    university needed one system where academic structure, people and
+    money live in the same records, with every action logged and every
+    role seeing only what it should.
 
   solution: |
+    One platform covering the institution's full administrative life. On
+    the academic side: colleges, departments and tracks, academic years
+    and terms, courses and their offerings, buildings and room schedules,
+    and student enrollment structure. On the people side — the deeper
+    half of the system: staff profiles and positions, contracts,
+    attendance sessions, vacation requests with approval flows,
+    performance appraisals in cycles, supervision hierarchies and office
+    hours. Payroll runs on defined salary structures and item types, with
+    bank details per employee. And a public recruitment portal takes the
+    institution's vacancies to applicants directly — no third-party job
+    board in between. Every screen works in Arabic and English.
 
-  myRole: |           # REQUIRED
+  myRole: |
+    Co-built with Omar Algamel while we were students at the very
+    university that asked for it — we shared the work across the stack:
+    the data model and business services, the Inertia + Vue dashboards,
+    authorization policies, and the export/document pipelines.
 
-  whatIBuilt: |       # REQUIRED — config-driven architecture, Repository Pattern, multi-format question engine
+  whatIBuilt: |
+    A unified administration platform — ~60 data models, 40+ dashboard
+    screens and a public recruitment portal in one system.
+
+    The academic core: organizational structure from colleges and
+    departments down to courses, offerings and sections; academic
+    calendar management across years and terms; buildings, rooms and
+    their schedules.
+
+    The people core — where most of the system's weight sits: complete
+    staff records with job titles, position types and scopes, employment
+    contracts, attendance sessions and records, vacation types and
+    request workflows, and a performance appraisal system organized in
+    cycles with detailed evaluations.
+
+    The money and hiring side: payrolls built from salary structures and
+    itemized components, employee bank details, and a recruitment module
+    with vacancy templates, published openings and a public application
+    flow.
+
+    Around it all: role-based authorization enforced by a dedicated
+    policy per resource, an activity log on sensitive actions, internal
+    chat between staff, Excel exports and PDF document generation, media
+    handling — and a bilingual Arabic/English interface throughout.
 
   challenges: |
+    The breadth was the challenge — this was never a single-feature app,
+    but a whole institution's paperwork modeled as data: appraisal
+    cycles, salary structures, position hierarchies and academic
+    calendars all interlock, so each workflow had to be designed to agree
+    with the others. And the hardest lesson came after delivery: the
+    system was finished, but adoption depends on institutional approvals
+    outside engineering's control — the platform was shelved when the
+    Ministry of Higher Education's sign-off never arrived.
 
   decisions:
-    - id: config-driven-architecture
-      title: Repository Pattern and config-driven architecture
-      problem: ""
-      options: []
-      choice: ""
-      tradeoff: ""
-      featureOnHome: true    # third CS-04 candidate
+    - id: one-institution-system
+      title: One system for academic, staff and money — not three tools
+      problem: Splitting academics, HR and payroll into separate tools
+        would leave the university reconciling three sources of truth —
+        the same person existing differently in each.
+      options:
+        - Separate specialized tools per department
+        - One platform where a staff member, their contract, attendance and payroll are one record
+      choice: A single system of record — every entity lives once, and every workflow reads from the same data
+      tradeoff: A broader build for a small team — but no reconciliation,
+        no duplicate entry, no person existing twice.
+      featureOnHome: false
+    - id: policy-per-resource
+      title: Authorization as a dedicated policy per resource
+      problem: An institution is a web of sensitive data — payroll,
+        contracts, appraisals — and "is this user an admin?" is never a
+        rich enough question.
+      options:
+        - A handful of broad roles checked inline
+        - A dedicated authorization policy for every resource type
+      choice: Thirty-plus policy classes — each resource declares exactly who may see and change it
+      tradeoff: More classes to maintain — but permissions are declared,
+        auditable, and can't be forgotten inside a controller.
+      featureOnHome: false
+    - id: built-in-recruitment-portal
+      title: Recruitment built into the platform, not bolted on
+      problem: Job vacancies usually live on external boards or paper
+        ads — applications arrive by email and die in an inbox.
+      options:
+        - Manage vacancies internally, advertise them elsewhere
+        - A public recruitment portal on the same platform
+      choice: Vacancy templates feed a public application flow — applicants apply directly, and submissions land in the same system HR works in
+      tradeoff: A public surface to secure and maintain — but no gap
+        between "position posted" and "application received".
+      featureOnHome: false
 
   outcome: |
+    The platform was completed for the university that asked for it —
+    then shelved when Ministry of Higher Education approvals didn't come
+    through. It never served real users, and that's the honest outcome;
+    what it proves is that two students can design and build
+    institution-scale software end to end.
 
-  evidence: |         # REQUIRED
+  evidence: |
+    The codebase itself is the evidence: ~60 models, 40+ dashboard
+    screens, a public recruitment portal, 33 authorization policies and
+    a bilingual interface — a finished system, not a prototype.
 
-  metrics: []         # e.g. documented user count — with how it was counted
+  metrics:
+    - label: Data models
+      value: "~60"
+      note: spanning academics, staff, payroll and recruitment
+    - label: Authorization policies
+      value: "33"
+      note: one dedicated policy per resource type
+    - label: Interface languages
+      value: "2"
+      note: Arabic and English
+
+# ── fill this block ONLY if access: private ────────────────
+private:
+  permissionConfirmed: true    # our own unadopted work — nothing confidential shipped
+  industry: higher education — university administration
+  scale: ~60 models, 40+ screens, 33 policies, bilingual
 
 seo:
   title: CEMP — case study
-  description: ""
+  description: CEMP — a comprehensive education management platform for a university. Academic structure, staff affairs, payroll and a public recruitment portal in one bilingual system.
   shareImage: images/og/cemp.webp

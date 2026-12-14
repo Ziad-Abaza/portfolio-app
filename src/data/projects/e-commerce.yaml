@@ -1,64 +1,167 @@
 # ════════════════════════════════════════════════════════════
-# E-Commerce — single-vendor store
+# E-Commerce — single-merchant store platform (avocado.cbatu.com live)
+# EgyiTech codebase; deployed for a client.
+# Two flavors exist: WhatsApp ordering (this repo, via the
+# orders_via_whatsapp_only setting) and a payment-gateway variant.
+# Role split: Ziad = backend, Omar Algamel = frontend.
 # ════════════════════════════════════════════════════════════
 
 name: E-Commerce
-access: ""            # ← REQUIRED: live | source | private   (OI-05)
+access: live          # live client deployment shown; repo: null hides "View code"
 
-featuredRank:         # empty = not on home page
+featuredRank:         # empty = not on home page — set 1–3 to promote it
 order: 5
 
 card:
-  headline: ""        # ← facts: catalogue, cart, payment, order tracking; REST API + SPA; order status updates
-  role: ""
-  layers: [api, interface]   # confirmed (OI-15)
+  headline: A complete online store for a single merchant — catalogue, cart, checkout and order tracking — that can switch between two ways of selling: full checkout for customers who pay online, or one-tap WhatsApp ordering for customers who buy by chat.
+  role: Backend — co-built with Omar Algamel, who owned the frontend
+  layers: [api, interface]
   technologies:
     - Laravel
     - Vue 3
     - MySQL
   image:
-    src: images/projects/e-commerce/card.webp
-    alt: ""
+    src: images/projects/e-commerce/card.webp   # ← real screenshot of the live store
+    alt: E-commerce storefront — product catalogue and checkout
     redacted: false
 
 links:
-  live: ""
-  repo: ""
+  live: https://avocado.cbatu.com
+  repo: null            # private repo → no "View code" button
   demoVideo: null
-demoAccount: null
+demoAccount: null       # ← provide one if reviewing the dashboard needs login
 
-media:
+media:                  # ← real screenshots: storefront, product page, checkout, dashboard
   - type: image
-    src: ""           # ← real screenshots: catalogue, checkout, order tracking
+    src: ""
     alt: ""
-  - type: diagram
-    src: ""           # ← order-state diagram (story angle: order lifecycle cart → tracking)
+  - type: image
+    src: ""
     alt: ""
 
 caseStudy:
-  summary: |          # REQUIRED, < 80 words
+  summary: |
+    A single-merchant e-commerce platform I co-built at EgyiTech —
+    I owned the backend, Omar Algamel the
+    frontend. The same system ships in two selling modes: a full
+    catalogue-and-checkout store, and a WhatsApp-ordering mode for
+    customers who buy through chat. It is live in production for a client
+    at avocado.cbatu.com.
 
-  problem: |          # REQUIRED
+  problem: |
+    Small merchants selling online face a fork in the road: a full online
+    store with a payment gateway is the dream, but their customers
+    actually close deals in chat. Building one store per sales style —
+    or forcing chat-comfortable customers through a checkout — either
+    doubles the maintenance or loses the sale.
 
   whyItMattered: |
+    In the Egyptian market, a large share of orders still finish on
+    WhatsApp — but the catalogue, the prices, the discounts and the
+    order record belong in a system, not in a chat thread. A merchant
+    needs the professionalism of a real store with the closing channel
+    their customers already use — and the option to flip to online
+    payment when they're ready.
 
   solution: |
+    One store platform that adapts to how the merchant sells. Customers
+    get a bilingual storefront — catalogue with categories, product
+    variants and filterable attributes, reviews, wishlists and promo
+    codes. Ordering works two ways under one switch: a complete checkout
+    flow for the payment-gateway deployments, or WhatsApp ordering where
+    one tap opens a chat naming the exact product — and a setting
+    (orders_via_whatsapp_only) decides which mode a deployment runs in.
+    Guests can order without registering; shipping is organized by
+    Egyptian governorate; and the merchant runs everything from an admin
+    dashboard.
 
-  myRole: |           # REQUIRED
+  myRole: |
+    Backend, co-built with Omar Algamel who owned the frontend. I built
+    the API and the engine behind it: the cart, orders and guest-checkout
+    flow, promo codes, the product and attribute system, bulk product
+    importing, the admin endpoints, notifications and the deployment
+    settings that switch the store's selling mode.
 
-  whatIBuilt: |       # REQUIRED — include how payment is handled
+  whatIBuilt: |
+    The complete engine of a working online store.
+
+    For customers: a bilingual Arabic/English storefront — browse
+    categories, filter by product attributes, compare variants, read
+    reviews, save favourites into organised lists, apply promo codes,
+    and check out as a guest or a registered customer. In WhatsApp mode,
+    ordering is a single tap that opens a chat carrying the exact
+    product and its link.
+
+    For the merchant: a dashboard covering products and their variants,
+    categories and attribute sets, orders with status tracking, promo
+    codes and their usage, customer reviews, contact messages, shipping
+    governorates, site settings and policies — with role-based
+    permissions per staff member, an activity log, and push
+    notifications reaching the team the moment an order or message
+    arrives. Bulk product import onboards a whole catalogue from a
+    spreadsheet instead of item by item.
 
   challenges: |
+    Supporting two genuinely different ways of closing a sale inside one
+    codebase was the real challenge — the platform had to treat
+    "send a WhatsApp message" and "collect an online payment" as two
+    faces of the same order lifecycle, without duplicating the flow.
+    Guest ordering needed care too: carts and orders that belong to no
+    account yet still had to be tracked safely and merged if the shopper
+    later registers. And a store is only as good as its catalogue —
+    bulk import turned days of manual entry into a spreadsheet upload.
 
-  decisions: []       # REQUIRED ≥1 — add at least one real decision with its trade-off
+  decisions:
+    - id: dual-ordering-modes
+      title: One store, two ways of selling — WhatsApp or checkout
+      problem: Merchants split between customers who pay online and
+        customers who only ever buy through chat — one ordering model
+        serves half the market.
+      options:
+        - Classic checkout only
+        - WhatsApp ordering only
+        - One codebase with a deployment switch between both modes
+      choice: A single setting decides the store's mode — WhatsApp ordering or full checkout — while catalogue, orders and dashboard stay identical
+      tradeoff: Every order-related feature must respect both paths —
+        but one platform covers merchants at either end of the market.
+      featureOnHome: false
+    - id: guest-ordering
+      title: Ordering without an account
+      problem: Forcing registration before checkout loses the exact
+        impulse-buyers these stores live on.
+      options:
+        - Account required to order
+        - Guest carts and orders tracked by token, merged on later login
+      choice: Guests order freely; their history attaches to an account whenever they create one
+      tradeoff: Guest identity and merge logic to maintain — but nothing
+        stands between a visitor and a completed order.
+      featureOnHome: false
+    - id: bulk-catalogue-import
+      title: Spreadsheet import instead of manual entry
+      problem: A merchant's real catalogue is hundreds of products with
+        variants — entering them one by one delays launch by days and
+        invites errors.
+      options:
+        - Manual product entry in the dashboard
+        - A structured import pipeline for whole catalogues
+      choice: Products, variants and attributes import in bulk from a spreadsheet, tracked as reviewable import jobs
+      tradeoff: An import pipeline to validate and maintain — but a
+        store goes from empty to stocked in minutes.
+      featureOnHome: false
 
   outcome: |
+    Deployed and in live use for a client at avocado.cbatu.com. The
+    platform's numbers — orders, revenue — belong to the client, so I
+    can't quote them here.
 
-  evidence: |         # REQUIRED
+  evidence: |
+    The store is live at avocado.cbatu.com — storefront, checkout and
+    dashboard are visible in the screenshots above. The codebase carries
+    automated tests covering ordering, products and the admin flows.
 
-  metrics: []
+  metrics: []           # no access to the client's real figures
 
 seo:
   title: E-Commerce — case study
-  description: ""
+  description: A single-merchant e-commerce platform — catalogue, cart, guest checkout and order tracking, deployable in WhatsApp-ordering or payment-gateway mode. Live at avocado.cbatu.com.
   shareImage: images/og/e-commerce.webp
