@@ -1,0 +1,190 @@
+# ════════════════════════════════════════════════════════════
+# Security Cameras — "Services 4K" live platform (services-4k.com)
+# Client in Saudi Arabia — camera installation services + sales.
+# Live site + private repo → badge "Live", no "View code" button
+# Copy drafted from the codebase — verify it matches reality.
+# NOTE: the codebase has NO cart/checkout/orders — ordering runs
+# through WhatsApp. Earlier draft claimed otherwise; corrected.
+# ════════════════════════════════════════════════════════════
+
+name: Security Cameras    # ← public display name — adjust as you want it to appear
+access: live            # live | source | private — live site shown; repo: null hides "View code"
+
+featuredRank:             # empty = not on home page — set 1–3 to promote it
+order: 8
+
+card:
+  headline: An online showroom for a Saudi security-camera company — visitors browse cameras and systems, compare specifications and active offers, save favourites into organised lists, then order or request installation over WhatsApp — all run from one admin dashboard.
+  role: Backend — co-built with Omar Algamel, who owned the frontend
+  layers: [api, interface]
+  technologies:
+    - Laravel 12
+    - Vue 3
+    - Tailwind CSS
+    - MySQL
+  image:
+    src: images/projects/security-cameras/card.webp   # ← real screenshot of the live site
+    alt: Services 4K — security camera products and offers
+    redacted: false
+
+links:
+  live: https://services-4k.com/
+  repo: null            # private repo → no "View code" button
+  demoVideo: null
+demoAccount: null       # ← provide one if reviewing the dashboard needs login
+
+media:                  # ← real screenshots: storefront, product page, wishlist, admin dashboard
+  - type: image
+    src: ""
+    alt: ""
+  - type: image
+    src: ""
+    alt: ""
+
+caseStudy:
+  summary: |
+    A Saudi company selling and installing surveillance cameras needed an
+    online showroom worthy of its products — not just a phone number. In a
+    two-week build, I owned the backend and Omar Algamel owned the frontend:
+    together we shipped a storefront where customers compare cameras, specs
+    and offers then order over WhatsApp, plus an admin dashboard running the
+    catalogue, reviews, promotions and team permissions. The site is live at
+    services-4k.com.
+
+  problem: |
+    Selling security cameras is a considered purchase — customers want to
+    compare resolutions, night-vision ranges and prices before they commit,
+    and often buy a full setup rather than a single unit. A phone number and
+    a social page can't carry that: no way to browse a catalogue, compare
+    specifications side by side, or see which offers are currently running.
+    Every interested customer started from zero, in a chat or a call.
+
+  whyItMattered: |
+    Security is a trust business. A company that can't present its products
+    professionally online looks less credible than competitors who can — and
+    every customer who has to ask "what do you have and what does it cost?"
+    is friction between interest and sale. The company needed a storefront
+    that does the explaining before the first conversation even starts.
+
+  solution: |
+    A live storefront at services-4k.com that works as the company's public
+    face and sales assistant combined. Customers browse the full catalogue —
+    each product with its variants, specifications, stock and active
+    discounts — read verified reviews, and save what interests them into
+    organised favourite lists. When they're ready, one tap opens WhatsApp
+    with a pre-written message naming the exact product, and it reaches the
+    right sales contact — each product line and even each category can
+    carry its own contact number, so enquiries land with the right person
+    the first time. Behind it all, a dashboard lets the team run the whole
+    operation without touching code.
+
+  myRole: |
+    A two-person build finished in two weeks — Omar Algamel owned the
+    frontend, I owned everything behind it. I designed the data model and
+    built the entire API: the catalogue with its variants and scheduled
+    discounts, favourites and review flows, contact-message handling, the
+    notification system (in-app and browser push), role-based permissions
+    for the dashboard, and every admin endpoint the dashboard consumes.
+
+  whatIBuilt: |
+    A showroom and a back office that work as one system — with WhatsApp as
+    the checkout counter, which is how this business actually sells. The
+    storefront screens are Omar's work; everything they call is mine.
+
+    For customers: a storefront where they can browse cameras and security
+    systems by category, filter and compare detailed specifications, see
+    live prices with time-limited discounts clearly marked, and read
+    star-rated reviews from other buyers. A favourites system lets them
+    organise saved products into their own lists — one list per site or
+    project, ready to discuss with the sales team. Ordering is one tap:
+    WhatsApp opens with a ready message quoting the exact product.
+
+    For the business: a dashboard where staff manage the catalogue —
+    products with their variants, colours and stock levels, scheduled
+    discounts that switch on and off automatically — moderate incoming
+    reviews, run the promotional banner and sponsor strip, handle contact
+    messages through a tracked status flow, and control exactly what each
+    team member can see and do through roles and permissions. In-app and
+    browser push notifications alert the team the moment a customer reaches
+    out.
+
+  challenges: |
+    The store had to sell like a shop while behaving like the business it
+    serves — orders close on WhatsApp, not a checkout page. That meant the
+    catalogue had to carry enough detail (specs, variants, real stock,
+    honest discounts) that a WhatsApp conversation could start from "I want
+    this one" instead of "what do you have?". Routing mattered too: a
+    company with several product lines needs each enquiry to reach the
+    right sales contact, so contact numbers are configurable per category
+    and per product variant. And discounts needed to start and end on
+    schedule without anyone babysitting them.
+
+  decisions:
+    - id: whatsapp-as-checkout
+      title: WhatsApp as the ordering channel instead of a checkout page
+      problem: The company's customers already buy through chat — forcing
+        them into a cart-and-payment flow the business wasn't staffed to
+        fulfil would add friction, not remove it.
+      options:
+        - Classic cart + online checkout
+        - Catalogue as a showroom, orders over WhatsApp with pre-filled messages
+      choice: A showroom that hands off to WhatsApp — each product page opens a chat naming the exact item
+      tradeoff: Orders aren't recorded inside the platform — but every
+        enquiry arrives with product details attached, and nothing blocks a
+        customer used to buying by message.
+      featureOnHome: false
+    - id: per-variant-contact-routing
+      title: Contact numbers at the category and product level
+      problem: One shared WhatsApp number meant every enquiry had to be
+        manually forwarded to whoever handles that product line.
+      options:
+        - One contact number for the whole store
+        - Configurable contacts per category and per product variant
+      choice: Enquiries route themselves — each category and variant can carry its own sales contact
+      tradeoff: More fields for the team to maintain — but the first person
+        to read a message is the person who can answer it.
+      featureOnHome: false
+    - id: scheduled-discounts
+      title: Discounts that schedule and expire themselves
+      problem: Sales campaigns need clear start and end times; manually
+        editing prices at midnight is how mistakes happen.
+      options:
+        - Staff toggle discounts on and off by hand
+        - Discounts carry start/end dates; expired ones are removed automatically
+      choice: Every discount is scheduled — a cleanup command clears expired ones, and the storefront only ever shows live offers
+      tradeoff: Slightly more logic in pricing — but a customer never sees
+        a deal that's already over.
+      featureOnHome: false
+    - id: spatie-ecosystem
+      title: Permissions, media and activity logging on proven packages
+      problem: Two weeks and a two-person team can't hand-build role-based
+        permissions, image handling and an audit trail — each is a small
+        project on its own, and a buggy version of any of them is worse than
+        none.
+      options:
+        - Custom-built authorization, media handling and logging
+        - Spatie packages for all three
+      choice: Spatie Laravel Permission, Media Library and Activity Log
+      tradeoff: The platform depends on three third-party packages — but
+        they bring years of battle-tested behaviour (role checks, image
+        conversions, an activity trail) that we could never have built and
+        debugged inside the deadline.
+      featureOnHome: false
+
+  outcome: |
+    The site is live and in use at services-4k.com — the company's
+    storefront, offers and contact channels all run through the platform,
+    managed day to day from the dashboard. Commercial figures sit with the
+    client; I don't have access to their numbers.
+
+  evidence: |
+    The platform is live at services-4k.com — the storefront, product pages,
+    favourites and dashboard are all visible in the screenshots above.
+    Automated tests cover the authentication flows.
+
+  metrics: []           # no access to the client's real figures
+
+seo:
+  title: Security Cameras — case study
+  description: Services 4K — an online showroom for a Saudi security-camera company. Browse cameras, compare specs and offers, order over WhatsApp — with a full admin dashboard behind it.
+  shareImage: images/og/security-cameras.webp

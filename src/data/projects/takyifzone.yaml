@@ -1,0 +1,184 @@
+# ════════════════════════════════════════════════════════════
+# TakyifZone — AC e-commerce & service platform (takyifzone.com)
+# Live site + private repo → badge "Live", no "View code" button
+# Tone: promotional, written for non-technical visitors.
+# Facts grounded in the codebase; business copy drafted from
+# the owner's answers — verify before publishing.
+# ════════════════════════════════════════════════════════════
+
+name: TakyifZone      # ← public display name — adjust as you want it to appear
+access: live          # live | source | private — live site shown; repo: null hides "View code"
+
+featuredRank: 1       # strongest project — NOTE: smart-car.yaml currently holds 1; renumber if you keep both
+order: 9
+
+card:
+  headline: A complete digital home for a Saudi air-conditioning company — customers browse and order cooling products, book installation or maintenance, and compare yearly care plans, while the team runs it all from one bilingual dashboard.
+  role: Solo full-stack build — every part of it, from database to dashboard
+  layers: [api, interface]
+  technologies:
+    - Laravel 12
+    - Vue 3
+    - Tailwind CSS
+    - MySQL
+  image:
+    src: images/projects/takyifzone/card.webp   # ← real screenshot of the live site
+    alt: TakyifZone storefront — air-conditioning products and services
+    redacted: false
+
+links:
+  live: https://takyifzone.com
+  repo: null            # private repo → no "View code" button
+  demoVideo: null
+demoAccount: null       # not available
+
+media:                  # ← real screenshots: storefront, product page, subscription plans, dashboard
+  - type: image
+    src: ""
+    alt: ""
+  - type: image
+    src: ""
+    alt: ""
+
+caseStudy:
+  summary: |
+    TakyifZone is a Saudi air-conditioning and cooling company — and this is
+    its complete digital storefront. I designed and built the platform alone,
+    end to end: a bilingual shop for cooling products, online booking for
+    installation and maintenance, yearly care plans, and a back-office
+    dashboard. What was once a stream of unstructured WhatsApp chats is now
+    a website that promotes the brand, answers customers' questions, and
+    records every order.
+
+  problem: |
+    Before the site, the company's entire customer funnel ran through
+    WhatsApp. Anyone interested in an air conditioner or a maintenance visit
+    sent a message — and from there, staff answered the same questions over
+    and over, passed conversations back and forth between the maintenance
+    team and the sales team, and tried to keep track of what each chat had
+    promised. Nothing was recorded anywhere. Orders lived — and were often
+    lost — inside message threads.
+
+  whyItMattered: |
+    In Saudi Arabia's climate, air conditioning isn't a luxury — demand is
+    constant and competition is fierce. A business whose whole digital
+    presence was an unmanaged inbox couldn't show what it sells, couldn't
+    quote a correctly configured unit, and couldn't promote its maintenance
+    plans to anyone outside a chat window. Every unanswered or buried
+    message was a customer quietly going elsewhere. The company needed a
+    storefront that works around the clock — even when nobody is holding
+    the phone.
+
+  solution: |
+    Takyifzone.com gives the company a permanent, bilingual showroom. The
+    site now does the work those chats used to do: it presents every product
+    and service clearly, answers the questions customers used to ask by
+    hand, and guides each visitor to the right place — the right service
+    team, the marketing team, or straight to checkout. WhatsApp is still
+    there for customers who prefer it, but it has become a guided front door
+    into an organised system rather than the entire business. Every order
+    now arrives as a clean, trackable record instead of a message that can
+    be buried or forgotten.
+
+  myRole: |
+    A solo build, full stack — from an empty repository to a live production
+    site. I designed the data model, built the API that powers everything,
+    developed the bilingual customer storefront and the admin dashboard,
+    styled the interface, and took it through to deployment. Every screen a
+    customer or staff member touches is my work.
+
+  whatIBuilt: |
+    A storefront and a back office designed as one system, so nothing a
+    customer does is invisible to the team running the business.
+
+    For customers: a bilingual shop in Arabic and English where they can
+    browse air conditioners by category, compare specifications, pick the
+    options and extras that suit their space, and check out in a few
+    clicks — no account required. They can follow their order afterwards,
+    ask about a product over WhatsApp, explore the company's services —
+    installation, maintenance, emergency repair, duct cleaning, energy
+    audits — or compare the yearly care plans and choose the tier that fits
+    their home or business.
+
+    For the business: a dashboard where the team manages products, services,
+    cities, subscription plans, orders and customers — with each staff
+    member seeing only what their role allows. New orders, cancellations and
+    low-stock warnings reach the right people automatically, discount codes
+    support marketing campaigns, and the site's pages and policies can be
+    edited without touching a line of code.
+
+    And underneath it all, the details that make it feel effortless: prices
+    that are always correct no matter how a unit is configured, pages that
+    load fast even on a weak connection, and a storefront that can be
+    installed on a phone like a native app.
+
+  challenges: |
+    The hardest part wasn't the code — it was changing a habit. Customers
+    were used to ordering through chat, so checkout had to be easier than
+    sending a message: no forced accounts, clear product options, and
+    WhatsApp always within reach rather than taken away. On the catalogue
+    side, air conditioners are not simple products — each unit can carry
+    different capacities, options and extras that all affect the price — so
+    the store needed a configuration system flexible enough to handle that
+    without ever confusing the buyer. And every screen, storefront and
+    dashboard alike, had to read naturally in both Arabic and English.
+
+  decisions:
+    - id: guest-checkout
+      title: Order first, register later — or never
+      problem: Forcing visitors to create an account before buying would
+        have repeated the exact friction the company was trying to escape —
+        one more reason for a customer to give up and go back to sending a
+        message.
+      options:
+        - Require an account before checkout
+        - Let anyone order as a guest, then merge their cart if they sign in later
+      choice: Guest-friendly ordering — visitors can buy immediately, and create an account whenever it suits them
+      tradeoff: More work behind the scenes to keep guest and member carts
+        in sync — but nothing stands between a visitor and a completed
+        order.
+      featureOnHome: false
+    - id: central-pricing-engine
+      title: One pricing engine behind every quote
+      problem: Air conditioners can be configured many ways — capacities,
+        options and extras all change the price, and a wrong quote costs
+        either the customer's trust or the company's money.
+      options:
+        - Calculate the price wherever it happens to be needed
+        - Route every quote through one calculator that validates each selection
+      choice: A single pricing engine that validates every chosen option and add-on before quoting a total
+      tradeoff: An extra layer to maintain — but one source of truth, so the
+        price shown on screen is always the price charged.
+      featureOnHome: false
+    - id: whatsapp-kept-not-replaced
+      title: WhatsApp kept and guided — not removed
+      problem: Customers were already comfortable on WhatsApp; cutting it
+        off would have pushed them away from the business instead of onto
+        the site.
+      options:
+        - Replace WhatsApp with contact forms only
+        - Keep WhatsApp, but let the site answer the common questions and route each visitor to the right team
+      choice: The site carries the load — WhatsApp becomes a guided front door, not the whole shop
+      tradeoff: Two contact paths to maintain — but the site now filters and
+        organises enquiries before they ever reach a phone.
+      featureOnHome: false
+
+  outcome: |
+    The platform is live and in real use. Orders that once disappeared into
+    chat threads now arrive as clean, trackable records, and the site
+    answers the repeated questions on its own — day and night. The
+    commercial results, like order volumes and revenue, belong to the
+    client, so I can't quote figures here.
+
+  evidence: |
+    The platform is live at takyifzone.com — the storefront, service pages,
+    maintenance plans and dashboard are all visible in the screenshots
+    above. Behind the scenes, automated tests keep ordering, products and
+    page performance working correctly with every change.
+
+  metrics: []           # no access to the client's real figures
+
+seo:
+  title: TakyifZone — case study
+  description: TakyifZone — a bilingual online store and service platform for a Saudi air-conditioning company. Products, installation booking and yearly maintenance plans — designed and built solo, live at takyifzone.com.
+  shareImage: images/og/takyifzone.webp
