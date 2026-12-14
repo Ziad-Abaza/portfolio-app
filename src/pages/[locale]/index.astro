@@ -1,0 +1,167 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  getDirection,
+  getMessages,
+  getOtherLocale,
+  LOCALES,
+  LOCALE_STORAGE_KEY,
+  THEME_STORAGE_KEY,
+  type Locale,
+} from '../../i18n';
+import {
+  getExperienceEntries,
+  getProjects,
+  getSiteConfig,
+} from '../../lib/content';
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({
+    params: { locale },
+  }));
+}
+
+const locale = Astro.params.locale as Locale;
+const dir = getDirection(locale);
+const t = getMessages(locale);
+const otherLocale = getOtherLocale(locale);
+
+const [site, experience, projects] = await Promise.all([
+  getSiteConfig(),
+  getExperienceEntries(),
+  getProjects(),
+]);
+---
+
+<BaseLayout
+  locale={locale}
+  title={t.site.title}
+  description={t.site.description}
+>
+  <main class="mx-auto max-w-3xl px-5 py-12">
+    <div class="rounded-xl border border-border bg-surface p-6 sm:p-8">
+      <p class="text-sm font-medium text-accent-text">
+        {t.skeleton.badge}
+      </p>
+
+      <h1 class="mt-2 text-3xl font-bold text-ink">
+        {t.skeleton.heading}
+      </h1>
+      <p class="mt-2 text-base text-text-secondary">
+        {t.skeleton.subtitle}
+      </p>
+
+      <dl class="mt-6 grid grid-cols-1 gap-4 border-y border-border py-4 sm:grid-cols-3">
+        <div>
+          <dt class="text-xs font-medium text-text-muted">
+            {t.skeleton.localeLabel}
+          </dt>
+          <dd class="mt-1 font-mono text-sm text-ink">{locale}</dd>
+        </div>
+        <div>
+          <dt class="text-xs font-medium text-text-muted">
+            {t.skeleton.directionLabel}
+          </dt>
+          <dd class="mt-1 font-mono text-sm text-ink">{dir}</dd>
+        </div>
+        <div>
+          <dt class="text-xs font-medium text-text-muted">
+            {t.skeleton.themeLabel}
+          </dt>
+          <dd id="theme-status" class="mt-1 font-mono text-sm text-ink">—</dd>
+        </div>
+      </dl>
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a
+          href={`/${otherLocale}/`}
+          data-locale-switch={otherLocale}
+          class="inline-flex min-h-11 items-center rounded-lg bg-accent px-6 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover active:bg-accent-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        >
+          {t.skeleton.switchLanguage}
+        </a>
+
+        <button
+          id="theme-toggle"
+          type="button"
+          class="inline-flex min-h-11 items-center rounded-lg border border-border-strong bg-transparent px-6 text-sm font-medium text-ink transition-colors hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        >
+          {t.skeleton.toggleTheme}
+        </button>
+      </div>
+
+      <section class="mt-8 rounded-lg bg-surface-alt p-4">
+        <h2 class="text-sm font-semibold text-ink">
+          {t.skeleton.collectionsHeading}
+        </h2>
+        <ul class="mt-2 space-y-1 text-sm text-text-secondary">
+          <li>
+            {t.skeleton.projectsCount}: <span class="font-mono text-ink">{projects.length}</span>
+          </li>
+          <li>
+            {t.skeleton.experienceCount}: <span class="font-mono text-ink">{experience.length}</span>
+          </li>
+          <li>
+            {t.skeleton.siteLoaded}: <span class="font-mono text-ink">{site.contact.email ? 'OK' : '—'}</span>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <script
+    is:inline
+    define:vars={{
+      locale,
+      LOCALE_STORAGE_KEY,
+      THEME_STORAGE_KEY,
+      lightLabel: t.skeleton.themeLight,
+      darkLabel: t.skeleton.themeDark,
+    }}
+  >
+    (function () {
+      try {
+        localStorage.setItem(LOCALE_STORAGE_KEY, locale);
+      } catch (e) {}
+
+      var switchLinks = document.querySelectorAll('[data-locale-switch]');
+      switchLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          var next = link.getAttribute('data-locale-switch');
+          if (next) {
+            try {
+              localStorage.setItem(LOCALE_STORAGE_KEY, next);
+            } catch (e) {}
+          }
+        });
+      });
+
+      var statusEl = document.getElementById('theme-status');
+      var toggleBtn = document.getElementById('theme-toggle');
+
+      function syncThemeUI() {
+        var current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+        if (statusEl) {
+          statusEl.textContent = current === 'dark' ? darkLabel : lightLabel;
+        }
+        if (toggleBtn) {
+          toggleBtn.setAttribute('aria-pressed', String(current === 'dark'));
+        }
+      }
+
+      syncThemeUI();
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          var current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+          var next = current === 'dark' ? 'light' : 'dark';
+          document.documentElement.dataset.theme = next;
+          try {
+            localStorage.setItem(THEME_STORAGE_KEY, next);
+          } catch (e) {}
+          syncThemeUI();
+        });
+      }
+    })();
+  </script>
+</BaseLayout>

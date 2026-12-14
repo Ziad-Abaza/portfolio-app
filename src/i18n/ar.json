@@ -1,0 +1,22 @@
+{
+  "site": {
+    "title": "زياد حسن — مهندس برمجيات",
+    "description": "المعرض الشخصي لزياد حسن، مهندس برمجيات."
+  },
+  "skeleton": {
+    "badge": "هيكل التأسيس وتعدد اللغات",
+    "heading": "Ziad Hassan",
+    "subtitle": "مهندس برمجيات — بنية ثنائية اللغة والمظهر",
+    "directionLabel": "الاتجاه",
+    "localeLabel": "اللغة",
+    "themeLabel": "المظهر",
+    "switchLanguage": "English",
+    "toggleTheme": "تبديل المظهر",
+    "themeLight": "فاتح",
+    "themeDark": "داكن",
+    "collectionsHeading": "مجموعات المحتوى المحمّلة",
+    "projectsCount": "المشاريع",
+    "experienceCount": "عناصر الخبرة",
+    "siteLoaded": "تم تحميل إعدادات الموقع"
+  }
+}

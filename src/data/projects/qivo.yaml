@@ -68,10 +68,10 @@ media:
     alt: Dashboard — referral system with per-user links, stats and rewards tracking
   - type: image
     src: images/projects/qivo/dashboard-promo-code.webp
-    alt: Dashboard — promo code creation: type, value, usage limits and validity window
+    alt: "Dashboard — promo code creation: type, value, usage limits and validity window"
   - type: image
     src: images/projects/qivo/dashboard-settings.webp
-    alt: Dashboard — typed settings groups: logo, favicon and branding managed without code
+    alt: "Dashboard — typed settings groups: logo, favicon and branding managed without code"
   - type: image
     src: images/projects/qivo/dashboard-policies.webp
     alt: Dashboard — legal pages (privacy policy, terms) editable from the panel
@@ -168,7 +168,8 @@ caseStudy:
         - Custom build per client
         - One codebase where domain, branding and content are settings
       choice: The booking engine knows nothing about Quran or law — domains, terminology and page content live in the dashboard
-      tradeoff: More abstraction and admin surface up front — but the
+      tradeoff: >
+        More abstraction and admin surface up front — but the
         Itqan deployment proves the bet: same code, different business.
       featureOnHome: true
     - id: availability-model

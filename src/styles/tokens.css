@@ -1,0 +1,57 @@
+/*
+ * Design tokens — single source: .agents/knowledge/design-system.md §2
+ * Palette: B-NavyOrange (CONFIRMED D-21)
+ * Mode binding: data-theme="light" | "dark" (CONFIRMED D-22, R-40)
+ */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --color-bg: #F2EFE9;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #E6E1D6;
+  --color-tag-bg: #E6E1D6;
+  --color-evidence-bg: #E6E1D6;
+  --color-ink: #14213D;
+  --color-text: #1A2430;
+  --color-text-secondary: #3D4B5C;
+  --color-text-muted: #525E6B;
+  --color-border: #D5CFC3;
+  --color-border-strong: #6E685E;
+  --color-accent: #FF6B1A;
+  --color-on-accent: #14213D;
+  --color-accent-text: #A63E00;
+  --color-accent-hover: #8C360A;
+  --color-accent-active: #742C07;
+  --color-success: #1F6B45;
+  --color-warning: #7A5300;
+  --color-error: #A32020;
+  --color-focus: #1D5FBF;
+}
+
+[data-theme="dark"],
+.dark-section {
+  color-scheme: dark;
+
+  --color-bg: #14213D;
+  --color-surface: #1D2E52;
+  --color-surface-alt: #1D2E52;
+  --color-tag-bg: #1D2E52;
+  --color-evidence-bg: #1D2E52;
+  --color-ink: #F2EFE9;
+  --color-text: #F2EFE9;
+  --color-text-secondary: #CBD3DF;
+  --color-text-muted: #CBD3DF;
+  --color-border: #2E436E;
+  --color-border-strong: #7889A8;
+  --color-accent: #FF6B1A;
+  --color-on-accent: #14213D;
+  --color-accent-text: #FF8F4D;
+  --color-accent-hover: #FF8F4D;
+  --color-accent-active: #E8904F;
+  --color-success: #7FD1A3;
+  --color-warning: #E8C268;
+  --color-error: #FF9B94;
+  --color-focus: #8AB8FF;
+}

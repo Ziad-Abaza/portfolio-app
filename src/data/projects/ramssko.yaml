@@ -244,7 +244,7 @@ caseStudy:
 # ── fill this block ONLY if access: private ────────────────
 private:
   permissionConfirmed: true    # client (Ramssko) approves showcasing
-  industry: geotechnical engineering — soil investigation and laboratory testing (client: Ramssko, Saudi Arabia)
+  industry: "geotechnical engineering — soil investigation and laboratory testing (client: Ramssko, Saudi Arabia)"
   scale: ~13 modules, ~150 controllers, 450+ screens, multi-tenant
 
 seo:

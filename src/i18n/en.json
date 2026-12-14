@@ -1,0 +1,22 @@
+{
+  "site": {
+    "title": "Ziad Hassan — Software Engineer",
+    "description": "Personal portfolio of Ziad Hassan, Software Engineer."
+  },
+  "skeleton": {
+    "badge": "Scaffold & i18n skeleton",
+    "heading": "Ziad Hassan",
+    "subtitle": "Software Engineer — bilingual & dual-theme foundation",
+    "directionLabel": "Direction",
+    "localeLabel": "Language",
+    "themeLabel": "Theme",
+    "switchLanguage": "العربية",
+    "toggleTheme": "Toggle theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "collectionsHeading": "Loaded Content Collections",
+    "projectsCount": "Projects",
+    "experienceCount": "Experience entries",
+    "siteLoaded": "Site config loaded"
+  }
+}

@@ -1,0 +1,28 @@
+---
+import { DEFAULT_LOCALE, LOCALE_STORAGE_KEY } from '../i18n';
+---
+
+<!doctype html>
+<html lang={DEFAULT_LOCALE} dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0;url=/${DEFAULT_LOCALE}/`} />
+    <title>Ziad Hassan</title>
+    <script is:inline define:vars={{ DEFAULT_LOCALE, LOCALE_STORAGE_KEY }}>
+      (function () {
+        try {
+          var saved = localStorage.getItem(LOCALE_STORAGE_KEY);
+          var target = saved === 'ar' || saved === 'en' ? saved : DEFAULT_LOCALE;
+          window.location.replace('/' + target + '/');
+        } catch (e) {
+          window.location.replace('/' + DEFAULT_LOCALE + '/');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <p>
+      <a href="/en/">English</a> · <a href="/ar/">العربية</a>
+    </p>
+  </body>
+</html>
