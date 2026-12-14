@@ -25,7 +25,7 @@ card:
     - TypeScript
   image:
     src: images/projects/ramssko/card.webp
-    alt: ""
+    alt: Ramssko landing — Arabic RTL hero with WhatsApp and quote-request calls to action
     redacted: false   # ← true if data replaced — and bake the redaction into the pixels (PR-07)
 
 links:
@@ -34,7 +34,23 @@ links:
   demoVideo: null
 demoAccount: null
 
-media: []             # ← redacted screenshots / abstract architecture diagram
+# Public landing rendered from the design file (dashboard shots to follow)
+media:
+  - type: image
+    src: images/projects/ramssko/landing-services.webp
+    alt: Services section — soil testing, field and lab tests, lab equipment
+  - type: image
+    src: images/projects/ramssko/landing-about.webp
+    alt: Why-choose band with stats, plus the about section — vision, mission, goal
+  - type: image
+    src: images/projects/ramssko/landing-gallery.webp
+    alt: Equipment and devices gallery plus projects gallery
+  - type: image
+    src: images/projects/ramssko/landing-footer.webp
+    alt: Partners strip, call-to-action band and footer with contact channels
+  - type: image
+    src: images/projects/ramssko/landing-en-dark.webp
+    alt: English dark-mode variant of the same landing — bilingual theming
 
 caseStudy:
   summary: |
