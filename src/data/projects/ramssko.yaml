@@ -34,8 +34,56 @@ links:
   demoVideo: null
 demoAccount: null
 
-# Public landing rendered from the design file (dashboard shots to follow)
+# Public landing rendered from the design file + dashboard captures.
+# IMPORTANT: every record, company name, amount and person visible in the
+# dashboard shots is mock/demo data seeded for showcase — no real client
+# data is exposed, to preserve client confidentiality.
 media:
+  - type: image
+    src: images/projects/ramssko/dashboard-workspaces.webp
+    alt: Dashboard — workspace units overview with departments, branches and today's tasks
+  - type: image
+    src: images/projects/ramssko/dashboard-workspaces-dark.webp
+    alt: The same dashboard in dark mode — theme switching across the whole panel
+  - type: image
+    src: images/projects/ramssko/dashboard-tasks.webp
+    alt: Open work board — overdue, pending and in-progress items with owners and due dates
+  - type: image
+    src: images/projects/ramssko/dashboard-pipeline.webp
+    alt: Sales pipeline — soil-testing and lab quotations moving through kanban stages
+  - type: image
+    src: images/projects/ramssko/dashboard-clients.webp
+    alt: Clients registry — companies, contacts, responsible engineers and quote stage
+  - type: image
+    src: images/projects/ramssko/dashboard-projects.webp
+    alt: Projects list — sites, clients and statuses with Excel export
+  - type: image
+    src: images/projects/ramssko/dashboard-support.webp
+    alt: Support requests inbox — field-access issues filed as trackable tickets
+  - type: image
+    src: images/projects/ramssko/doc-template-designer.webp
+    alt: Document template designer — work-order layout editable for PDF and DOCX output
+  - type: image
+    src: images/projects/ramssko/dashboard-tax-rates.webp
+    alt: Finance settings — VAT rates scoped by country and transaction type
+  - type: image
+    src: images/projects/ramssko/dashboard-users.webp
+    alt: User management — staff, roles and statuses across branches
+  - type: image
+    src: images/projects/ramssko/dashboard-roles.webp
+    alt: Roles and permissions — tenant role detail with granular assigned permissions
+  - type: image
+    src: images/projects/ramssko/dashboard-settings.webp
+    alt: Workspace settings — branding, sections and grouped configuration
+  - type: image
+    src: images/projects/ramssko/dashboard-settings-zatca.webp
+    alt: ZATCA e-invoicing settings — Saudi compliance toggle and seller identity
+  - type: image
+    src: images/projects/ramssko/account-api-tokens.webp
+    alt: API token creation — scoped permissions per integration (field sync, quotations, identity)
+  - type: image
+    src: images/projects/ramssko/account-profile.webp
+    alt: Personal profile — identity, locale, timezone and contact details
   - type: image
     src: images/projects/ramssko/landing-services.webp
     alt: Services section — soil testing, field and lab tests, lab equipment
@@ -178,8 +226,9 @@ caseStudy:
   evidence: |
     The codebase itself is the evidence: 13 modules, ~150 controllers and
     400+ automated test files covering the business flows end to end.
-    Screenshots and diagrams are redacted where they would reveal client
-    data.
+    Dashboard screenshots show the real interface running on mock/demo
+    data — every company, amount and person visible is seeded for
+    showcase, so no client information is exposed.
 
   metrics:
     - label: Business modules
