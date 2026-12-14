@@ -1,69 +1,188 @@
 # ════════════════════════════════════════════════════════════
 # Ramssko — multi-tenant geotechnical SaaS (owner-rated strongest)
-# ⚠ PRIVATE-project rules apply if access=private:
-#   name/filename must not reveal the client, redaction baked in,
-#   nothing publishes until permissionConfirmed: true (PR-08)
+# Client: Ramssko, a Saudi geotechnical company — ramsskolab.com is their
+# public company site, NOT this app (no live link for the platform).
+# access=private → nothing publishes until permissionConfirmed: true (PR-08)
+# "Ramssko" is the client's own name — replace with an anonymised public
+# name (and rename this file) if the client doesn't permit showcasing.
 # ════════════════════════════════════════════════════════════
 
-name: Ramssko         # ← if private: replace with an anonymised public name
-access: ""            # ← REQUIRED: live | source | private   (OI-05)
+name: Ramssko         # ← client name — anonymise if they don't approve exposure
+access: private       # private repo, no live link — see private: block below (OI-05)
 
 featuredRank: 2       # candidate featured project — confirm or change
 order: 2
 
 card:
-  headline: ""        # ← facts: lead capture → pricing/approval → field drilling → LIMS lab testing
-                      #   → ZATCA-compliant invoicing → payment collection, in one modular monolith
-  role: ""            # ← REQUIRED: your exact role vs the Egypt-Technology-Group org (OI-03 residual)
-  layers: [api, interface]   # PROPOSED — correct if wrong
+  headline: A complete operating system for soil-investigation companies — a sales lead becomes a quotation, the quotation becomes field drilling, drilled samples become certified lab reports, and approved work becomes a tax-compliant invoice and collected payment, all inside one isolated workspace per company.
+  role: Full-stack — co-built with Omar Algamel; we both worked across the stack
+  layers: [api, interface]
   technologies:
     - Laravel 12
     - PHP 8.4
     - Inertia.js
     - Vue 3
+    - TypeScript
   image:
     src: images/projects/ramssko/card.webp
     alt: ""
     redacted: false   # ← true if data replaced — and bake the redaction into the pixels (PR-07)
 
 links:
-  live: ""
-  repo: ""
+  live: null
+  repo: null            # private repo → no "View code" button
   demoVideo: null
 demoAccount: null
 
 media: []             # ← redacted screenshots / abstract architecture diagram
 
 caseStudy:
-  summary: |          # REQUIRED, < 80 words — anonymised if private
+  summary: |
+    A multi-tenant SaaS built for Ramssko, a Saudi geotechnical engineering
+    company — it runs their entire operation, from a sales lead through
+    quotations, field drilling and certified laboratory testing to compliant
+    invoicing and payment. I co-built it full-stack with Omar Algamel: a
+    modular Laravel and Vue platform where every company gets its own
+    sealed-off workspace. Private project — client figures stay confidential.
 
-  problem: |          # REQUIRED — industry terms only if private
+  problem: |
+    Geotechnical companies sell an unusually long chain of work: a client
+    enquiry has to become a priced quotation, the approved quotation becomes
+    dispatched drilling work on real sites, extracted soil samples travel
+    through a legal custody chain into the lab, lab results become certified
+    reports, and only then does invoicing and payment follow. Most firms run
+    this across spreadsheets, WhatsApp and paper — every hand-off loses
+    information, and nothing can prove which sample came from which borehole.
 
   whyItMattered: |
+    In this industry, mistakes are not just inefficiency — a lost or mixed-up
+    sample voids an entire soil investigation, and a non-compliant invoice is
+    a legal liability under Saudi e-invoicing rules (ZATCA Phase 2). A firm
+    that can trace every sample, every approval and every riyal operates on
+    a different level of credibility than one that reconstructs events from
+    chat logs.
 
   solution: |
+    One modular platform that carries a project through its whole life.
+    An onboarding wizard captures a lead and spins up its project and
+    quotation in a single step; the client approves the quotation through a
+    secure one-time-code link; only then does the system turn it into a work
+    order and a real customer account. Field teams log boreholes, rig
+    dispatch and standard penetration tests on-site — including on devices
+    that go offline and sync later — while samples move through a recorded
+    custody chain, driller to courier to lab. The lab runs specimens through
+    worksheets and a two-gate certification aligned with ISO 17025 before a
+    report can be issued. Approved work generates ZATCA-compliant e-invoices
+    — cryptographically signed, QR-coded and submitted to the authority —
+    and incoming payments are allocated back to invoices and milestones.
+    Every company on the platform lives inside its own sealed workspace:
+    nothing crosses between tenants.
 
-  myRole: |           # REQUIRED — your work vs the org's
+  myRole: |
+    Full-stack, co-built with Omar Algamel — we shared the work across the
+    stack rather than splitting it front/back: module backends and their
+    Inertia + Vue pages, the multi-tenancy core, the document and PDF
+    pipeline, and the business flows that carry a project from lead to
+    paid invoice.
 
-  whatIBuilt: |       # REQUIRED — modular monolith, tenant isolation, production lifecycle
+  whatIBuilt: |
+    A modular monolith of 13 business modules behind one tenant-isolated
+    core, roughly 150 controllers and 450+ Vue/TypeScript screens — not a
+    CRUD app, a company's nervous system.
+
+    The business pipeline: CRM leads and deals, a step-by-step onboarding
+    wizard, quotations with client approval via secure OTP links, work
+    orders with retainer and dispatch gates, field-drilling operations with
+    interactive site maps, offline capture and sample custody tracking, a
+    LIMS laboratory module with two-stage result certification, finance with
+    ZATCA Phase 2 e-invoicing and payment allocation, plus inventory with an
+    append-only custody ledger, HR, cloud document storage and a licensing
+    layer that switches modules per subscription.
+
+    The platform beneath it: strict multi-tenancy where every query and
+    cache key is tenant-scoped, per-tenant roles and permissions, trilingual
+    Arabic/English/Urdu interfaces, real-time updates over WebSockets,
+    passkeys and two-factor login, PDF generation for official documents,
+    Excel import/export, and API documentation.
 
   challenges: |
+    Scale is the honest challenge — thirteen business areas that must share
+    one codebase and one database while staying completely separate, so
+    every feature had to be designed twice: once for the business, once for
+    isolation. The custody chain was its own problem: samples physically
+    change hands in the field and offline, so the system records handovers
+    and sync conflicts rather than pretending connectivity is constant. And
+    ZATCA compliance meant real cryptography — signed invoice XML, QR
+    payloads and a clearance chain — not a form that prints "invoice".
 
-  decisions: []       # REQUIRED ≥1 — multi-tenancy or lifecycle decisions are natural candidates
+  decisions:
+    - id: modular-monolith-tenant-isolation
+      title: One modular codebase serving many sealed-off companies
+      problem: Every client company must be isolated as if it had its own
+        system — but a dozen deployments per tenant would be unmanageable.
+      options:
+        - Separate database and deployment per company
+        - One modular monolith, isolation enforced at the tenant-context level
+      choice: A single modular monolith where tenant identity comes only from the backend context — never from what the browser claims
+      tradeoff: Every query, cache key and file path must be tenant-scoped
+        by discipline — stricter engineering rules, but one deploy serves
+        all companies.
+      featureOnHome: false
+    - id: lead-first-lifecycle
+      title: A lead stays a lead until the work order
+      problem: Creating a full customer account for every enquiry would fill
+        the CRM with dead records; creating it too late loses the thread of
+        the sale.
+      options:
+        - Register a customer at first contact
+        - Keep enquiries as leads; convert to a client only when a quotation becomes a work order
+      choice: Onboarding creates lead, project and quotation in one atomic step; the customer account appears exactly once — at the work-order boundary
+      tradeoff: A lead and a quotation can outlive their customer record —
+        extra care in status transitions — but the client list only ever
+        contains real, approved work.
+      featureOnHome: false
+    - id: zatca-native-invoicing
+      title: ZATCA e-invoicing built in, not bolted on
+      problem: Saudi law requires invoices to be cryptographically signed
+        and reported to the tax authority — an afterthought plugin would not
+        survive an audit.
+      options:
+        - Generate PDF invoices and handle compliance outside the system
+        - Build the signing, QR and submission chain into the finance module
+      choice: Invoices are produced as signed XML with QR codes and submitted to ZATCA by queued jobs, with status tracked per invoice
+      tradeoff: Real cryptographic plumbing to maintain — but an invoice the
+        platform issues is an invoice the authority accepts.
+      featureOnHome: false
 
-  outcome: |          # documented results only — no commercial figures if private
+  outcome: |
+    The platform is in active development and trial use — the codebase shows
+    a mature, tested system rather than a prototype. Commercial figures and
+    client usage numbers stay confidential under the private-project rules.
 
-  evidence: |         # REQUIRED
+  evidence: |
+    The codebase itself is the evidence: 13 modules, ~150 controllers and
+    400+ automated test files covering the business flows end to end.
+    Screenshots and diagrams are redacted where they would reveal client
+    data.
 
-  metrics: []
+  metrics:
+    - label: Business modules
+      value: "13"
+      note: CRM, quotations, field drilling, laboratory, finance, inventory, HR, storage, licensing and more behind one core
+    - label: Test files
+      value: "400+"
+      note: PHPUnit + Vitest coverage across modules
+    - label: Interface languages
+      value: "3"
+      note: Arabic, English and Urdu
 
 # ── fill this block ONLY if access: private ────────────────
 private:
-  permissionConfirmed: false   # ← PR-08: project is EXCLUDED from the build while false
-  industry: ""                 # general terms, e.g. geotechnical engineering
-  scale: ""                    # approximate, e.g. "approx. N modules, N roles"
+  permissionConfirmed: true    # client (Ramssko) approves showcasing
+  industry: geotechnical engineering — soil investigation and laboratory testing (client: Ramssko, Saudi Arabia)
+  scale: ~13 modules, ~150 controllers, 450+ screens, multi-tenant
 
 seo:
   title: Ramssko — case study
-  description: ""              # no confidential info (SEO-02)
+  description: A multi-tenant platform that runs a geotechnical firm's whole operation — leads, quotations, field drilling, certified lab reports and compliant invoicing. Private project.
   shareImage: images/og/ramssko.webp
