@@ -12,9 +12,10 @@
   },
   "about": {
     "paragraphs": [
-      "",
-      ""
+      "I'm a full-stack developer focused on building software that solves real business problems. I've worked on different types of projects, including education platforms, ERP systems, SaaS products, e-commerce websites, and the admin panels behind them. I mainly work with Laravel and PHP on the backend, and Vue.js on the frontend.",
+      "I enjoy being involved in the whole process, not just writing code. That means understanding what the business needs, figuring out how the system should work, designing the right structure, and building it through to deployment and testing.",
+      "I care about building software that's practical and easy to manage. The people using it should be able to handle their day-to-day work through a clear admin panel without depending on a developer for every small change. I also try to keep the code clean and well-structured, so it's easy to maintain and build on as the project grows."
     ],
-    "availability": ""
+    "availability": "Open to full-time software engineering roles."
   }
 }

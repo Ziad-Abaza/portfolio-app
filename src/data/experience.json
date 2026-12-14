@@ -2,23 +2,45 @@
   {
     "organisation": "Scope Code",
     "url": "https://scope-code.com",
-    "role": "Full-Stack Developer",
+    "role": "Web Developer",
     "employmentType": "Part-time",
     "kind": "work",
     "start": "2025-01",
-    "end": null,
-    "summary": "End-to-end web solutions for client projects: backend, frontend, REST APIs.",
+    "end": "2026-10",
+    "summary": "Web applications and digital solutions for a startup's client projects, from requirements to working software.",
     "achievement": null
   },
   {
-    "organisation": "Hatf",
+    "organisation": "Freelance",
     "url": null,
-    "role": "Back-End Developer",
-    "employmentType": "Part-time",
+    "role": "Full-Stack Web Developer",
+    "employmentType": "Freelance",
     "kind": "work",
-    "start": "",
-    "end": "",
-    "summary": "Server architecture, database schemas, API documentation, validation, authentication.",
+    "start": null,
+    "end": null,
+    "summary": "Corporate websites, e-commerce platforms, custom admin systems and SaaS/ERP solutions for business clients.",
+    "achievement": null
+  },
+  {
+    "organisation": "HATF",
+    "url": null,
+    "role": "Web Developer",
+    "employmentType": "Hourly contract",
+    "kind": "work",
+    "start": "2025-04",
+    "end": "2025-06",
+    "summary": "Client websites plus the company's own site, platforms and applications for advertising and marketing clients.",
+    "achievement": null
+  },
+  {
+    "organisation": "Borg El-Arab Technological University",
+    "url": "https://batechu.com",
+    "role": "Web Developer & IT Team Member",
+    "employmentType": null,
+    "kind": "work",
+    "start": null,
+    "end": null,
+    "summary": "The university's official website plus internal platforms — inventory management, online exams, an LMS, a grades portal and an AI chatbot.",
     "achievement": null
   },
   {
@@ -27,20 +49,31 @@
     "role": "Technical Instructor",
     "employmentType": null,
     "kind": "teaching",
-    "start": "",
-    "end": "",
+    "start": null,
+    "end": null,
     "summary": "Training, mentoring, and evaluating graduation projects, across two cohorts.",
+    "achievement": null
+  },
+  {
+    "organisation": "University IT Club",
+    "url": null,
+    "role": "Co-Founder & IT Team Lead",
+    "employmentType": null,
+    "kind": "volunteer",
+    "start": null,
+    "end": null,
+    "summary": "Co-founded the club and led its IT team; helped organize technology exhibitions, student activities and university events.",
     "achievement": null
   },
   {
     "organisation": "Borg El-Arab Technological University",
     "url": null,
-    "role": "B.Sc. Information Technology",
+    "role": "Professional Bachelor's Degree in Information Technology",
     "employmentType": null,
     "kind": "education",
     "start": null,
     "end": "2026-06",
-    "summary": "Led Smart City 2027: team of 35, 12 subsystems.",
-    "achievement": null
+    "summary": "Department of Information Technology, Faculty of Industry and Energy.",
+    "achievement": "Led Smart City 2027: a team of 35 across 12 subsystems."
   }
 ]
