@@ -56,13 +56,7 @@ const caseStudySchema = z.object({
   metrics: z.array(metricSchema).nullable().optional(),
 });
 
-const projects = defineCollection({
-  loader: glob({
-    pattern: '*.yaml',
-    base: './src/data/projects',
-    generateId: ({ entry }) => entry.replace(/\.ya?ml$/i, ''),
-  }),
-  schema: z.object({
+const projectSchema = z.object({
     name: z.string().min(1),
     access: accessEnum,
     featuredRank: z.number().int().min(1).max(3).nullable().optional(),
@@ -105,14 +99,18 @@ const projects = defineCollection({
       description: z.string().min(1),
       shareImage: z.string().min(1).nullable().optional(),
     }),
-  }),
+  });
+
+const projects = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: './src/data/projects', generateId: ({ entry }) => entry.replace(/\.ya?ml$/i, '') }),
+  schema: projectSchema,
+});
+const projectsAr = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: './src/data/ar/projects', generateId: ({ entry }) => entry.replace(/\.ya?ml$/i, '') }),
+  schema: projectSchema,
 });
 
-const site = defineCollection({
-  loader: file('src/data/site.json', {
-    parser: (text) => ({ site: JSON.parse(text) }),
-  }),
-  schema: z.object({
+const siteSchema = z.object({
     contact: z.object({
       whatsapp: z.string().regex(/^\d+$/).nullable().optional(),
       email: z.string().email(),
@@ -134,22 +132,18 @@ const site = defineCollection({
       })
       .nullable()
       .optional(),
-  }),
+  });
+
+const site = defineCollection({
+  loader: file('src/data/site.json', { parser: (text) => ({ site: JSON.parse(text) }) }),
+  schema: siteSchema,
+});
+const siteAr = defineCollection({
+  loader: file('src/data/ar/site.json', { parser: (text) => ({ site: JSON.parse(text) }) }),
+  schema: siteSchema,
 });
 
-const experience = defineCollection({
-  loader: file('src/data/experience.json', {
-    parser: (text) => {
-      const items = JSON.parse(text) as Array<Record<string, unknown>>;
-      return items.map((item, idx) => ({
-        id: `${String(item.kind ?? 'item')}-${String(item.organisation ?? idx)
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, '-')}-${idx}`,
-        ...item,
-      }));
-    },
-  }),
-  schema: z.object({
+const experienceSchema = z.object({
     organisation: z.string().min(1),
     url: z.string().url().nullable().optional(),
     role: z.string().min(1),
@@ -159,7 +153,29 @@ const experience = defineCollection({
     end: z.string().regex(/^\d{4}-\d{2}$/).nullable().optional(),
     summary: z.string().min(1),
     achievement: z.string().min(1).nullable().optional(),
-  }),
+  });
+
+function experienceLoader(path: string, prefix = '') {
+  return file(path, {
+    parser: (text) => {
+      const items = JSON.parse(text) as Array<Record<string, unknown>>;
+      return items.map((item, idx) => ({
+        id: `${prefix}${String(item.kind ?? 'item')}-${String(item.organisation ?? idx)
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')}-${idx}`,
+        ...item,
+      }));
+    },
+  });
+}
+
+const experience = defineCollection({
+  loader: experienceLoader('src/data/experience.json'),
+  schema: experienceSchema,
+});
+const experienceAr = defineCollection({
+  loader: experienceLoader('src/data/ar/experience.json', 'ar-'),
+  schema: experienceSchema,
 });
 
-export const collections = { projects, site, experience };
+export const collections = { projects, projectsAr, site, siteAr, experience, experienceAr };

@@ -1,0 +1,79 @@
+[
+  {
+    "organisation": "Scope Code",
+    "url": "https://scope-code.com",
+    "role": "مطور ويب",
+    "employmentType": "دوام جزئي",
+    "kind": "work",
+    "start": "2025-01",
+    "end": "2026-10",
+    "summary": "تطوير تطبيقات ويب وحلول رقمية لمشاريع عملاء شركة ناشئة، من فهم المتطلبات لحد تسليم برنامج شغال.",
+    "achievement": null
+  },
+  {
+    "organisation": "عمل حر",
+    "url": null,
+    "role": "مطور ويب Full-Stack",
+    "employmentType": "عمل حر",
+    "kind": "work",
+    "start": null,
+    "end": null,
+    "summary": "مواقع شركات، ومتاجر إلكترونية، وأنظمة إدارة مخصصة، وحلول SaaS وERP لعملاء من الشركات.",
+    "achievement": null
+  },
+  {
+    "organisation": "HATF",
+    "url": null,
+    "role": "مطور ويب",
+    "employmentType": "تعاقد بالساعة",
+    "kind": "work",
+    "start": "2025-04",
+    "end": "2025-06",
+    "summary": "مواقع للعملاء، وموقع الشركة ومنصاتها وتطبيقاتها لعملاء الإعلان والتسويق.",
+    "achievement": null
+  },
+  {
+    "organisation": "جامعة برج العرب التكنولوجية",
+    "url": "https://batechu.com",
+    "role": "مطور ويب وعضو فريق تكنولوجيا المعلومات",
+    "employmentType": null,
+    "kind": "work",
+    "start": null,
+    "end": null,
+    "summary": "الموقع الرسمي للجامعة ومنصاتها الداخلية، ومنها إدارة المخزون والامتحانات الإلكترونية وLMS وبوابة الدرجات وAI chatbot.",
+    "achievement": null
+  },
+  {
+    "organisation": "جامعة برج العرب التكنولوجية",
+    "url": null,
+    "role": "مدرب تقني",
+    "employmentType": null,
+    "kind": "teaching",
+    "start": null,
+    "end": null,
+    "summary": "تدريب الطلاب ومتابعتهم وتقييم مشاريع التخرج على مدار دفعتين.",
+    "achievement": null
+  },
+  {
+    "organisation": "نادي تكنولوجيا المعلومات بالجامعة",
+    "url": null,
+    "role": "شريك في التأسيس وقائد فريق تكنولوجيا المعلومات",
+    "employmentType": null,
+    "kind": "volunteer",
+    "start": null,
+    "end": null,
+    "summary": "شاركت في تأسيس النادي وقيادة فريق تكنولوجيا المعلومات، وساعدت في تنظيم معارض تقنية وأنشطة طلابية وفعاليات جامعية.",
+    "achievement": null
+  },
+  {
+    "organisation": "جامعة برج العرب التكنولوجية",
+    "url": null,
+    "role": "بكالوريوس مهني في تكنولوجيا المعلومات",
+    "employmentType": null,
+    "kind": "education",
+    "start": null,
+    "end": "2026-06",
+    "summary": "قسم تكنولوجيا المعلومات، كلية الصناعة والطاقة.",
+    "achievement": "قدت مشروع Smart City 2027 مع فريق من 35 شخصاً موزعين على 12 نظاماً فرعياً."
+  }
+]

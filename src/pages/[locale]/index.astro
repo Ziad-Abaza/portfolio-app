@@ -27,9 +27,9 @@ const t = getMessages(locale);
 const otherLocale = getOtherLocale(locale);
 
 const [site, experience, projects] = await Promise.all([
-  getSiteConfig(),
-  getExperienceEntries(),
-  getProjects(),
+  getSiteConfig(locale),
+  getExperienceEntries(locale),
+  getProjects(locale),
 ]);
 ---
 
