@@ -23,8 +23,8 @@ card:
     - Vue 3
     - Paymob
   image:
-    src: images/projects/qivo/card.webp   # ← real screenshot (Itqan deployment or showcase)
-    alt: QIVO booking platform — teacher profiles and session booking
+    src: images/projects/qivo/card.webp
+    alt: QIVO landing — the law-firm showcase deployment built entirely from dashboard settings
     redacted: false
 
 links:
@@ -33,13 +33,48 @@ links:
   demoVideo: null
 demoAccount: null       # ← a demo login to the dashboard would showcase customization
 
-media:                  # ← screenshots: landing, booking flow, teacher availability, dashboard
+# Shots from the law-firm showcase deployment — same codebase as Itqan,
+# re-skinned through dashboard settings only (the product's core pitch)
+media:
   - type: image
-    src: ""
-    alt: ""
+    src: images/projects/qivo/home.webp
+    alt: Showcase landing — hero, trust stats and WhatsApp contact (law-firm vertical)
   - type: image
-    src: ""
-    alt: ""
+    src: images/projects/qivo/packages.webp
+    alt: Consultation packages catalog — session length, count, price and inclusions per package
+  - type: image
+    src: images/projects/qivo/packages-pricing.webp
+    alt: Packages pricing page — transparency policy and how booking works
+  - type: image
+    src: images/projects/qivo/about.webp
+    alt: About page — vision, values and mission managed as site content
+  - type: image
+    src: images/projects/qivo/contact.webp
+    alt: Contact page — form routed to WhatsApp plus direct channels
+  - type: image
+    src: images/projects/qivo/login.webp
+    alt: Sign-in — email and Google social login
+  - type: image
+    src: images/projects/qivo/dashboard.webp
+    alt: Admin dashboard home — stats and managed sections in Arabic
+  - type: image
+    src: images/projects/qivo/dashboard-packages.webp
+    alt: Dashboard — packages management with pricing, duration and session counts
+  - type: image
+    src: images/projects/qivo/dashboard-users.webp
+    alt: Dashboard — user management with roles, statuses and search
+  - type: image
+    src: images/projects/qivo/dashboard-referrals.webp
+    alt: Dashboard — referral system with per-user links, stats and rewards tracking
+  - type: image
+    src: images/projects/qivo/dashboard-promo-code.webp
+    alt: Dashboard — promo code creation: type, value, usage limits and validity window
+  - type: image
+    src: images/projects/qivo/dashboard-settings.webp
+    alt: Dashboard — typed settings groups: logo, favicon and branding managed without code
+  - type: image
+    src: images/projects/qivo/dashboard-policies.webp
+    alt: Dashboard — legal pages (privacy policy, terms) editable from the panel
 
 caseStudy:
   summary: |

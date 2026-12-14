@@ -24,7 +24,7 @@ card:
     - Tailwind CSS
   image:
     src: images/projects/coffeeos/card.webp
-    alt: CoffeeOS — multi-branch café operations dashboard
+    alt: CoffeeOS — customer storefront home (Arabic RTL design)
     redacted: false
 
 links:
@@ -33,7 +33,51 @@ links:
   demoVideo: null
 demoAccount: null
 
-media: []             # ← screenshots: POS, QR menu, KDS display, company dashboard
+# Screens rendered from our own UI/UX design file (the product is not deployed,
+# so these are the designed screens, not live-site captures)
+media:
+  - type: image
+    src: images/projects/coffeeos/pos-login.webp
+    alt: POS terminal login — quick cashier switch with PIN lockout state
+  - type: image
+    src: images/projects/coffeeos/pos-register.webp
+    alt: POS main register — active order, category rail, barcode/HID search, modifier buttons
+  - type: image
+    src: images/projects/coffeeos/pos-tables.webp
+    alt: POS table management — floor plan, QR merge and transfer
+  - type: image
+    src: images/projects/coffeeos/pos-tender.webp
+    alt: Payment tender modal — multi-tender collection and ECR card integration
+  - type: image
+    src: images/projects/coffeeos/pos-receipt.webp
+    alt: Thermal 80mm receipt with ETA B2C e-invoice and printer fallback state
+  - type: image
+    src: images/projects/coffeeos/pos-offline.webp
+    alt: POS offline mode — sync outbox queue and conflict alerts while disconnected
+  - type: image
+    src: images/projects/coffeeos/kds-board.webp
+    alt: Kitchen display — three-lane ticket board (confirmed / preparing / ready) with timers and allergy flags
+  - type: image
+    src: images/projects/coffeeos/kds-ticket.webp
+    alt: KDS ticket detail — allergy warning, item list and preparation timeline
+  - type: image
+    src: images/projects/coffeeos/kds-offline.webp
+    alt: KDS offline mode — kitchen keeps working over the local hub when internet drops
+  - type: image
+    src: images/projects/coffeeos/menu.webp
+    alt: Digital menu with cart sidebar — desktop browsing experience
+  - type: image
+    src: images/projects/coffeeos/qr-ordering.webp
+    alt: QR dine-in ordering on mobile — table welcome and quick menu
+  - type: image
+    src: images/projects/coffeeos/order-tracking.webp
+    alt: Order tracking — lookup and live status on desktop
+  - type: image
+    src: images/projects/coffeeos/order-status-mobile.webp
+    alt: Mobile order tracking — confirmed state, live status and rating
+  - type: image
+    src: images/projects/coffeeos/branches.webp
+    alt: Branch directory — multi-branch browsing and details
 
 caseStudy:
   summary: |
