@@ -23,8 +23,8 @@ card:
     - Alpine.js
     - Tailwind
   image:
-    src: images/projects/crm-khalyha-mashya/card.webp   # ← real screenshot
-    alt: Khalyha Mashya — dynamic corporate site with lead dashboard
+    src: images/projects/crm-khalyha-mashya/card.webp
+    alt: Khalyha Mashya storefront — hero with WhatsApp consult CTA and telemetry card
     redacted: false
 
 links:
@@ -33,13 +33,58 @@ links:
   demoVideo: null
 demoAccount: null       # ← a demo admin login would showcase the lead dashboard
 
-media:                  # ← screenshots: homepage, services/pricing, lead analytics dashboard
+# Real captures from a local run seeded with demo content ("Aegis" brand) —
+# the product is white-label: every brand, text, price and colour seen here
+# is admin-managed, which is the product's core selling point.
+media:
   - type: image
-    src: ""
-    alt: ""
+    src: images/projects/crm-khalyha-mashya/home.webp
+    alt: Storefront hero — badge, headline, WhatsApp consult CTA and live telemetry card (light)
   - type: image
-    src: ""
-    alt: ""
+    src: images/projects/crm-khalyha-mashya/home-dark.webp
+    alt: The same storefront in dark mode with headline stats band
+  - type: image
+    src: images/projects/crm-khalyha-mashya/services.webp
+    alt: Services section — practice areas with feature bullets and contact CTAs
+  - type: image
+    src: images/projects/crm-khalyha-mashya/service-detail.webp
+    alt: Service detail page — methodology, deliverables and a WhatsApp consult sidebar
+  - type: image
+    src: images/projects/crm-khalyha-mashya/pricing-testimonials.webp
+    alt: Pricing tiers with retainer CTAs plus client testimonials
+  - type: image
+    src: images/projects/crm-khalyha-mashya/portfolio.webp
+    alt: Case studies — categorized portfolio cards with tech tags and contact CTA
+  - type: image
+    src: images/projects/crm-khalyha-mashya/admin-leads.webp
+    alt: Lead inbox — every WhatsApp click logged with button location, source page, referrer and IP
+  - type: image
+    src: images/projects/crm-khalyha-mashya/admin-dashboard.webp
+    alt: Admin overview — KPIs, latest WhatsApp inquiries and the auth audit log
+  - type: image
+    src: images/projects/crm-khalyha-mashya/admin-branding.webp
+    alt: Branding manager — light/dark palettes, brand colour and logo without code
+  - type: image
+    src: images/projects/crm-khalyha-mashya/admin-hero-edit.webp
+    alt: Hero section editor — bilingual fields incl. the WhatsApp message template
+  - type: image
+    src: images/projects/crm-khalyha-mashya/admin-about-edit.webp
+    alt: About/vision editor — Arabic RTL and English LTR content side by side
+  - type: image
+    src: images/projects/crm-khalyha-mashya/admin-services.webp
+    alt: Services manager — ordered practice areas with feature counts (light)
+  - type: image
+    src: images/projects/crm-khalyha-mashya/admin-services-dark.webp
+    alt: The same services manager in dark mode
+  - type: image
+    src: images/projects/crm-khalyha-mashya/admin-portfolio-dark.webp
+    alt: Case studies manager — featured flags, categories and tech tags (dark)
+  - type: image
+    src: images/projects/crm-khalyha-mashya/admin-pricing.webp
+    alt: Pricing plans manager — tiers, features and featured flag (light)
+  - type: image
+    src: images/projects/crm-khalyha-mashya/admin-login.webp
+    alt: Admin login — branded portal with bilingual toggle
 
 caseStudy:
   summary: |
