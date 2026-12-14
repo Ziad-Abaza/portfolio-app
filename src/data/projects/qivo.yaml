@@ -1,0 +1,186 @@
+# ════════════════════════════════════════════════════════════
+# QIVO — sellable product: expert-booking / 1:1-session platform.
+# An EgyiTech product (not a client job). Sold deployments include
+# Itqan (Quran-teaching platform) — same codebase, fully reskinned
+# and re-purposed through dashboard settings, no code fork. A
+# lawyer-consultation deployment exists purely as a showcase demo.
+# Laravel 12 + Vue 3 SPA + Sanctum + Paymob + Socialite + Spatie.
+# Repo private → repo: null hides "View code".
+# ════════════════════════════════════════════════════════════
+
+name: QIVO
+access: live            # live buyer deployment (Itqan) shown; repo stays private
+
+featuredRank:
+order: 7
+
+card:
+  headline: A booking platform sold as a product — experts, availability calendars, session packages and online payment — that becomes a different business for every buyer. One codebase runs a Quran-teaching platform today and a legal-consultation demo tomorrow; what changes is the dashboard, not the code.
+  role: Backend — co-built with Omar Algamel, who owned the frontend
+  layers: [api, interface]
+  technologies:
+    - Laravel
+    - Vue 3
+    - Paymob
+  image:
+    src: images/projects/qivo/card.webp   # ← real screenshot (Itqan deployment or showcase)
+    alt: QIVO booking platform — teacher profiles and session booking
+    redacted: false
+
+links:
+  live: https://itqanquraneg.com    # a buyer's live deployment running QIVO
+  repo: null            # private repo → no "View code" button
+  demoVideo: null
+demoAccount: null       # ← a demo login to the dashboard would showcase customization
+
+media:                  # ← screenshots: landing, booking flow, teacher availability, dashboard
+  - type: image
+    src: ""
+    alt: ""
+  - type: image
+    src: ""
+    alt: ""
+
+caseStudy:
+  summary: |
+    QIVO is a sellable booking platform we built at EgyiTech — experts
+    sell their time, buyers book sessions, and the platform handles
+    availability, packages, payments and referrals end to end. Its proof
+    is already a paying customer: the Itqan Quran-teaching platform runs
+    on QIVO with a completely different identity and domain, re-purposed
+    entirely through its admin panel. Co-built with Omar Algamel — I
+    owned the backend.
+
+  problem: |
+    Selling sessions online is the same business wearing different
+    clothes — a Quran teacher, a lawyer and a tutor all need the same
+    machine: a profile, a calendar, packages, payment and reviews.
+    Building that machine from scratch for every client repeats months
+    of work and prices out the smaller businesses who need it most.
+
+  whyItMattered: |
+    For an agency, a proven booking platform that a new client can wear
+    in days — instead of a rebuild that takes months — is the difference
+    between selling a product and selling the same project twice. And
+    for the buyer, launching on a platform already running in production
+    is safer than betting on fresh code.
+
+  solution: |
+    One platform that serves any expertise-as-a-service business.
+    Sellers get profiles with skills and features, an availability
+    engine — weekly schedules plus date-level overrides — earnings
+    tracking and their own dashboard. Buyers browse and filter experts,
+    build an order of sessions or packages, apply promo codes, pay
+    through Paymob with a logged trail and PDF invoices, subscribe for
+    recurring access, earn referral rewards and leave reviews. The admin
+    runs it all: users, teachers, packages, bookings, sessions,
+    payments, earnings, referrals, policies and every page of site
+    content — bilingual, with social login — and the whole domain
+    identity (terminology, content, policies) is configuration, which is
+    how the same code became a Quran academy and a legal showcase.
+
+  myRole: |
+    Backend, co-built with Omar Algamel who owned the frontend. My side
+    covered the domain engine: the booking and availability model,
+    order building and payment integration with its invoice trail,
+    subscriptions, referrals and promo codes, teacher earnings, the
+    admin APIs, and the settings layer that makes each deployment a
+    different business without touching code.
+
+  whatIBuilt: |
+    The machinery of a marketplace for human time.
+
+    The scheduling core: every expert carries a weekly availability
+    template plus date-specific overrides, and the platform turns that
+    into bookable slots — protecting against double-booking while orders
+    assemble packages and sessions through a dedicated order-builder
+    flow.
+
+    The money: Paymob payment integration with a full payment log and
+    generated PDF invoices, promo codes with usage tracking,
+    subscriptions for recurring access, teacher earnings accounting, and
+    a referral program with configurable rewards.
+
+    The operations: an admin dashboard managing teachers, students,
+    packages, bookings, sessions — filterable by teacher, date and
+    status, with bulk actions — plus reviews and their rating
+    distribution, referrals, promo codes, policies and site content.
+    Beneath it sits a typed settings system: organised groups of text,
+    number, choice, flag, JSON, image and file values that the site
+    actually consumes at runtime — which is what makes re-skinning the
+    product a settings job, not a development job. Role-based
+    permissions, activity logging, notifications, bilingual content and
+    social sign-in complete the surface.
+
+  challenges: |
+    Availability sounds simple until real schedules arrive: weekly
+    patterns colliding with exceptions, slot generation that must stay
+    consistent with what buyers actually booked, and packages that
+    spread one purchase across many sessions. Money needed equal care —
+    every payment attempt logged, every invoice reproducible — because
+    a product sold to strangers can't debug a missing payment by
+    intuition. And the deepest challenge was discipline: keeping every
+    business-specific word, colour and rule out of the engine, so that
+    selling it again costs configuration, not code.
+
+  decisions:
+    - id: product-not-project
+      title: Build once, sell as many businesses
+      problem: Clients in different domains ask for the same booking
+        platform — rebuilding it per client is wasted months; the
+        difference is always vocabulary and skin, never the machinery.
+      options:
+        - Custom build per client
+        - One codebase where domain, branding and content are settings
+      choice: The booking engine knows nothing about Quran or law — domains, terminology and page content live in the dashboard
+      tradeoff: More abstraction and admin surface up front — but the
+        Itqan deployment proves the bet: same code, different business.
+      featureOnHome: true
+    - id: availability-model
+      title: Weekly templates + date overrides for scheduling
+      problem: Experts' real calendars are routines with exceptions —
+        "every Saturday except this one" — and slot accuracy is the
+        product's core promise.
+      options:
+        - Free-form slot entry per day
+        - Recurring weekly availability layered with date-level overrides
+      choice: Weekly patterns define the baseline; date overrides carve
+        out the exceptions; bookings consume real slots
+      tradeoff: A more complex scheduling model — but data entry is
+        minutes per expert instead of maintaining calendars by hand.
+      featureOnHome: false
+    - id: paymob-integration
+      title: Local payment gateway with a full audit trail
+      problem: The buyers are Egyptian businesses — their customers pay
+        through local channels — and a sold product can't afford
+        untraceable money.
+      options:
+        - Cash-on-delivery only
+        - Payment gateway behind a pluggable interface
+      choice: Paymob behind a payment-gateway interface, every attempt
+        logged, invoices generated as PDFs
+      tradeoff: Gateway-specific integration work — but the interface
+        leaves room for a second provider, and no payment is a mystery.
+      featureOnHome: false
+
+  outcome: |
+    The product was sold and is live in production — the Itqan
+    Quran-learning platform (itqanquraneg.com) is a paying deployment
+    running this codebase with its own identity, terminology and flows,
+    configured through the dashboard rather than a fork. A
+    legal-consultation deployment exists purely to showcase that same
+    re-skinning power. Usage numbers belong to the buyers, so they
+    aren't quoted here.
+
+  evidence: |
+    Itqan's live site at itqanquraneg.com is the product in production;
+    the showcase deployment demonstrates the identical engine wearing a
+    different business. Screenshots above show the booking flow and the
+    customization dashboard.
+
+  metrics: []           # no access to buyers' real figures
+
+seo:
+  title: QIVO — case study
+  description: A sellable expert-booking platform — availability scheduling, packages, Paymob payments, subscriptions and referrals — reskinned per buyer through its dashboard. Live in production as the Itqan Quran platform.
+  shareImage: images/og/qivo.webp

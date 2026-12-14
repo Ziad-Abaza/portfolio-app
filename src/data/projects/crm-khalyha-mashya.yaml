@@ -1,0 +1,158 @@
+# ════════════════════════════════════════════════════════════
+# Khalyha Mashya ("خلّيها ماشية") — sellable product: dynamic corporate
+# website + WhatsApp lead-capture CRM. An EgyiTech product (not a client
+# job); name is a working codename. Laravel 13 + PHP 8.3, Blade +
+# Tailwind 4 + Alpine.js, bilingual ar/en.
+# Repo private; not yet sold or deployed → no live link.
+# access=private → excluded from build until permissionConfirmed.
+# ════════════════════════════════════════════════════════════
+
+name: Khalyha Mashya
+access: private
+
+featuredRank:
+order: 6
+
+card:
+  headline: A ready-to-sell business website with a brain — a fully editable corporate site that captures every interested visitor as a tracked WhatsApp lead, so a business knows exactly which visitor, from which page, asked about what.
+  role: Backend — co-built with Omar Algamel, who owned the frontend
+  layers: [api, interface]
+  technologies:
+    - Laravel
+    - Blade
+    - Alpine.js
+    - Tailwind
+  image:
+    src: images/projects/crm-khalyha-mashya/card.webp   # ← real screenshot
+    alt: Khalyha Mashya — dynamic corporate site with lead dashboard
+    redacted: false
+
+links:
+  live: null            # ← set if a live deployment/demo exists
+  repo: null            # private repo → no "View code" button
+  demoVideo: null
+demoAccount: null       # ← a demo admin login would showcase the lead dashboard
+
+media:                  # ← screenshots: homepage, services/pricing, lead analytics dashboard
+  - type: image
+    src: ""
+    alt: ""
+  - type: image
+    src: ""
+    alt: ""
+
+caseStudy:
+  summary: |
+    Khalyha Mashya is a sellable product we built at EgyiTech: a dynamic
+    corporate website a business can brand and edit entirely on its own,
+    with a built-in lead engine that turns every visitor click into a
+    tracked WhatsApp inquiry the owner can measure. Co-built with Omar
+    Algamel.
+
+  problem: |
+    Most small businesses buy a website that is really a static poster:
+    every text change needs a developer, and the "contact us" moment is
+    a black hole — a visitor taps WhatsApp, leaves, and the owner never
+    learns they existed, which page convinced them, or which service
+    they asked about.
+
+  whyItMattered: |
+    For an agency selling websites, a site that can't be edited without
+    calling the developer is support tickets forever — and for the
+    business buying it, leads that arrive untracked through chat can't
+    be measured, compared or improved. A product that solves both is one
+    an agency can sell again and again.
+
+  solution: |
+    A corporate site where everything is content-managed: services with
+    detail pages, pricing plans, portfolio work by category,
+    testimonials, team members, animated stats, FAQs, policies and even
+    the branding itself — the owner edits it all from an admin panel,
+    in Arabic and English. Underneath, a WhatsApp lead engine watches
+    every inquiry: which button was clicked, from which page, about
+    which service — feeding an analytics dashboard that shows the owner
+    exactly what their site is selling. Every admin action is recorded
+    in an audit log.
+
+  myRole: |
+    Backend, co-built with Omar Algamel who owned the frontend. My side
+    covered the data model, the admin panel and content-management
+    backend, the WhatsApp lead-tracking engine with its analytics
+    dashboard and CSV export, and the audit logging.
+
+  whatIBuilt: |
+    A product a business runs itself, and measures itself.
+
+    The site: homepage, service pages, pricing, portfolio by category,
+    testimonials, team, stats and FAQs — every section editable from the
+    admin panel, with branding controls so each deployment takes on its
+    client's identity, and bilingual content for Arabic and English
+    visitors.
+
+    The engine: every WhatsApp inquiry is captured as a tracked lead —
+    click location (hero CTA, floating widget, service card), source
+    page, referrer, country and pre-filled inquiry text. The lead
+    dashboard turns that into answers: totals for today, this week and
+    this month, the best-converting button, a per-location breakdown, a
+    fourteen-day trend, and a searchable, filterable log the owner can
+    export to CSV for their own follow-up. An audit log records what the
+    team changes, and the site ships with SEO files, sitemap and
+    policies out of the box.
+
+  challenges: |
+    The product had to serve two people at once: the business owner, who
+    needs to edit and measure without a developer, and the visitor, who
+    must reach WhatsApp in one tap. Building lead tracking that is
+    useful but honest — anonymized IPs, only what a sales conversation
+    needs — mattered as much as the tracking itself. And because it's a
+    product sold repeatedly, every piece of content and branding had to
+    be configuration, not code.
+
+  decisions:
+    - id: whatsapp-lead-engine
+      title: WhatsApp as the lead channel — but tracked
+      problem: The product's buyers sell through chat, so contact had to
+        be WhatsApp — yet plain "click to chat" buttons give the owner
+        zero visibility into their funnel.
+      options:
+        - Classic contact form + email
+        - Plain WhatsApp links
+        - WhatsApp links instrumented as tracked lead events
+      choice: Every inquiry click is recorded — source page, button location, referrer, inquiry text — before opening WhatsApp
+      tradeoff: A telemetry pipeline and analytics dashboard to build —
+        but the site sells its own value by showing owners their leads.
+      featureOnHome: false
+    - id: content-managed-everything
+      title: Every section editable, including branding
+      problem: A product sold to many businesses can't have its copy or
+        identity baked into code — each client changes it all.
+      options:
+        - Edit templates per client
+        - Content-managed sections with per-deployment branding
+      choice: Services, plans, portfolio, testimonials, team, stats, FAQs, policies and branding all live in the database, editable from admin
+      tradeoff: More admin surface to build — but a new deployment takes
+        content entry, not development.
+      featureOnHome: false
+
+  outcome: |
+    Completed and ready to sell — the product hasn't been sold or
+    deployed for a client yet, so there are no usage numbers to quote.
+    What it proves is the build itself: a reusable product where a new
+    client's site is configuration, not development.
+
+  evidence: |
+    The admin panel and lead-analytics dashboard are shown in the
+    screenshots above; the codebase carries feature tests covering the
+    models, public pages and lead tracking.
+
+  metrics: []
+
+private:
+  permissionConfirmed: true   # EgyiTech's own product — no client consent needed
+  industry: Digital agencies & small businesses (product by EgyiTech)
+  scale: sellable product — one codebase, many client deployments
+
+seo:
+  title: Khalyha Mashya — case study
+  description: A sellable dynamic corporate website with a built-in WhatsApp lead-capture CRM — fully content-managed, bilingual, with lead analytics. An EgyiTech product.
+  shareImage: images/og/crm-khalyha-mashya.webp
