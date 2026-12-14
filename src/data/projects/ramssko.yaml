@@ -10,8 +10,8 @@
 name: Ramssko         # ← client name — anonymise if they don't approve exposure
 access: private       # private repo, no live link — see private: block below (OI-05)
 
-featuredRank: 2       # candidate featured project — confirm or change
-order: 2
+featuredRank:         # empty = not on home page — set 1–3 to promote it
+order: 4
 
 card:
   headline: A complete operating system for soil-investigation companies — a sales lead becomes a quotation, the quotation becomes field drilling, drilled samples become certified lab reports, and approved work becomes a tax-compliant invoice and collected payment, all inside one isolated workspace per company.

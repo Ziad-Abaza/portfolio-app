@@ -1,0 +1,176 @@
+# ════════════════════════════════════════════════════════════
+# BATU — Borg El Arab Technological University official website
+# (batechu.com). Governmental university — a state institution; a
+# four-person build:
+#   Ziad = backend only · Omar Algamel + Ahmed El-Shantanawi =
+#   frontend · Ahmed Amr = UI/UX.
+# The LMS / student-services portal visible on the site today was
+# added by the university AFTER delivery — not part of our scope.
+# Repo is private and stays unshared (sensitive institution) →
+# repo: null hides "View code".
+# ════════════════════════════════════════════════════════════
+
+name: BATU
+access: live
+
+featuredRank: 3       # featured on home page — governmental university site
+order: 3
+
+card:
+  headline: The official website of a governmental technological university — faculties, programs, newsroom, events, a jobs portal with applications, study plans and student projects — all managed by the university's own team from a purpose-built admin panel.
+  role: Backend — team of four with Omar Algamel and Ahmed El-Shantanawi on frontend, Ahmed Amr on UI/UX
+  layers: [api, interface]
+  technologies:
+    - Laravel
+    - Vue 3
+    - Sanctum
+    - MySQL
+  image:
+    src: images/projects/batu/card.webp    # ← real screenshot of batechu.com
+    alt: Borg El Arab Technological University official website
+    redacted: false
+
+links:
+  live: https://batechu.com
+  repo: null            # private & sensitive — intentionally unshared
+  demoVideo: null
+demoAccount: null       # institution's panel — not shareable
+
+media:                  # ← screenshots: homepage, faculty/program pages, newsroom, admin
+  - type: image
+    src: ""
+    alt: ""
+  - type: image
+    src: ""
+    alt: ""
+
+caseStudy:
+  summary: |
+    The official website of Borg El Arab Technological University —
+    a governmental university serving students, staff, industry
+    partners and the public. A four-person build: I owned the backend,
+    Omar Algamel and Ahmed El-Shantanawi owned the frontend, and Ahmed
+    Amr designed the experience. The site is live and managed
+    day-to-day by the university's own media and administration teams.
+
+  problem: |
+    A new national university needs more than a brochure: faculties and
+    programs that grow, a newsroom that publishes daily, leadership
+    messages, partnership pages, student service entries and city
+    cooperation briefs — in Arabic and English. Without a real content
+    system, every update becomes a developer request, and a university
+    can't operate that way.
+
+  whyItMattered: |
+    This is the public face of a governmental institution — its first
+    impression for students choosing a program, parents checking it,
+    ministries reading it, and industry partners judging whether to
+    cooperate. It had to be credible, bilingual, searchable and
+    maintainable by non-technical staff from day one.
+
+  solution: |
+    A complete governmental website with a purpose-built admin panel.
+    The public side presents the university: faculties and their
+    departments and programs, a newsroom and events with media
+    galleries, faculty-member directories and supervisory teams, study
+    plans, student-project showcases, and a jobs portal where openings
+    are posted and applications submitted. The admin side puts all of
+    it — faculties, departments, articles, events, jobs, projects and
+    teams — in the hands of the university's staff, in both Arabic and
+    English. (The LMS and student-services portal reachable from the
+    site today were added by the university after delivery and are
+    outside our scope.)
+
+  myRole: |
+    Backend on a four-person team — the entire server side was mine:
+    the data model, the admin APIs, content management, bilingual
+    fields, media handling, authentication and the public endpoints
+    the frontend consumed. Omar Algamel and Ahmed El-Shantanawi built
+    the interface; Ahmed Amr designed it.
+
+  whatIBuilt: |
+    The engine behind a living institutional site.
+
+    A structured content model: faculties and their departments,
+    news articles, events with media galleries, faculty members,
+    supervisory teams, study plans and student projects — bilingual
+    (Arabic/English) so staff enter both versions once and the site
+    serves the visitor's language.
+
+    A working jobs portal: postings are created in the dashboard and
+    candidates apply through the site — the university's recruitment
+    lives on its own platform, not on third-party forms.
+
+    An admin panel where the university's media and administration
+    teams publish news, manage events, update faculty and program
+    content and handle applications without a developer — with a real
+    editorial role hierarchy (super-admin, admin, editor, publisher)
+    so a newsroom's permissions match its job titles, and the
+    authentication a governmental institution requires.
+
+    The public API the frontend renders: homepage sections, the
+    faculty and program catalogue, newsroom, events, jobs and the
+    supporting pages — built for a site that publishes daily, not a
+    brochure that ships once.
+
+  challenges: |
+    Governmental content is heavier than it looks: nested
+    faculty→department→program structures, news and events with media,
+    staff directories and supervisory teams, plus a jobs flow where
+    applications arrive from the public. The harder part was handing
+    it over — the panel had to be simple enough that PR staff, not
+    engineers, could publish confidently. And as the face of a
+    governmental university, the backend needed the access discipline
+    and stability a public institution expects.
+
+  decisions:
+    - id: cms-over-static
+      title: A managed content system, not hardcoded pages
+      problem: A university publishes constantly — news, program
+        changes, partnership announcements — and static pages would
+        make every update a support ticket.
+      options:
+        - Static pages updated by developers
+        - A structured content model with an admin panel for staff
+      choice: Faculties, programs, news, pages and media all live in
+        the database, editable by the university's own teams
+      tradeoff: More admin surface to build — but the site still
+        publishes daily, years later, without calling us.
+      featureOnHome: false
+    - id: bilingual-content-model
+      title: Arabic and English as first-class content
+      problem: An Egyptian state university serves an Arabic-speaking
+        public while presenting itself to international partners in
+        English — both are primary, neither is a translation.
+      options:
+        - One language only
+        - Bilingual fields on every content entry
+      choice: Every program, article and page carries both languages
+        from the content model up, with locale-aware APIs
+      tradeoff: Double the content-entry surface — but the
+        institution's bilingual presence is real, not machine-assisted.
+      featureOnHome: false
+
+  outcome: |
+    Live and in daily use at batechu.com — the university's teams
+    publish news and manage content themselves, and the platform was
+    solid enough that the institution built on it further after
+    delivery (the LMS and student services now linked from the site
+    are the university's own additions, outside our scope).
+
+  evidence: |
+    The site is live at batechu.com — the newsroom, faculties and
+    programs, jobs portal and bilingual interface are all running on
+    this build. Screenshots above include the admin panel our backend
+    serves.
+
+  metrics:
+    - 2 faculties · 9 bachelor programs managed as structured content
+    - 4-tier editorial roles — super-admin, admin, editor, publisher
+    - Bilingual — Arabic and English
+    - Team of 4 — backend, two frontend, UI/UX
+
+seo:
+  title: BATU — case study
+  description: The official website of Borg El Arab Technological University — a governmental university site with faculties, programs, newsroom, events and a jobs portal, all managed by the university's own teams. Backend built solo by Ziad Abaza.
+  shareImage: images/og/batu.webp

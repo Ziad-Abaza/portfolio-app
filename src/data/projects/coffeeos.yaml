@@ -9,8 +9,8 @@
 name: CoffeeOS        # our own product name — no anonymisation needed
 access: private       # private repo, no live link — private block below (OI-05)
 
-featuredRank: 3       # candidate featured project — confirm or change
-order: 3
+featuredRank: 1       # strongest project — featured on home page
+order: 1
 
 card:
   headline: An operations platform for café and restaurant groups — one company, many branches — where head office governs the catalog, suppliers and staff access, while each branch runs its own orders, kitchen displays, stock and cash registers. Customers order from their table by scanning a QR code.

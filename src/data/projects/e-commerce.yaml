@@ -10,7 +10,7 @@ name: E-Commerce
 access: live          # live client deployment shown; repo: null hides "View code"
 
 featuredRank:         # empty = not on home page — set 1–3 to promote it
-order: 5
+order: 6
 
 card:
   headline: A complete online store for a single merchant — catalogue, cart, checkout and order tracking — that can switch between two ways of selling: full checkout for customers who pay online, or one-tap WhatsApp ordering for customers who buy by chat.

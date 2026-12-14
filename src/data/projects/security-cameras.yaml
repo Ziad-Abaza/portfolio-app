@@ -11,7 +11,7 @@ name: Security Cameras    # ← public display name — adjust as you want it to
 access: live            # live | source | private — live site shown; repo: null hides "View code"
 
 featuredRank:             # empty = not on home page — set 1–3 to promote it
-order: 8
+order: 7
 
 card:
   headline: An online showroom for a Saudi security-camera company — visitors browse cameras and systems, compare specifications and active offers, save favourites into organised lists, then order or request installation over WhatsApp — all run from one admin dashboard.

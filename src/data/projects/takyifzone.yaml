@@ -9,8 +9,8 @@
 name: TakyifZone      # ← public display name — adjust as you want it to appear
 access: live          # live | source | private — live site shown; repo: null hides "View code"
 
-featuredRank: 1       # strongest project — NOTE: smart-car.yaml currently holds 1; renumber if you keep both
-order: 9
+featuredRank: 2       # featured on home page
+order: 2
 
 card:
   headline: A complete digital home for a Saudi air-conditioning company — customers browse and order cooling products, book installation or maintenance, and compare yearly care plans, while the team runs it all from one bilingual dashboard.
