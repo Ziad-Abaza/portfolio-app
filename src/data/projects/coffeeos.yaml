@@ -1,65 +1,183 @@
 # ════════════════════════════════════════════════════════════
-# CoffeeOS — café ordering & operations platform (owner-rated strongest)
-# ⚠ same private-project rules as Ramssko if access=private
-# NOTE: the stack is UNKNOWN — you must supply technologies below
+# CoffeeOS — café & restaurant operations platform (self-initiated)
+# NOT a client project: we defined the spec ourselves from market
+# research. Co-built with Omar Algamel — both full-stack.
+# access=private → no live link, private repo — but it's ours, so
+# permissionConfirmed: true.
 # ════════════════════════════════════════════════════════════
 
-name: CoffeeOS        # ← if private: replace with an anonymised public name
-access: ""            # ← REQUIRED: live | source | private   (OI-05)
+name: CoffeeOS        # our own product name — no anonymisation needed
+access: private       # private repo, no live link — private block below (OI-05)
 
 featuredRank: 3       # candidate featured project — confirm or change
 order: 3
 
 card:
-  headline: ""        # ← facts: online ordering, table-side experience, inventory, employees,
-                      #   loyalty, analytics, KDS — with production-readiness gates
-  role: ""            # ← REQUIRED: your exact role vs the org
-  layers: [api, interface]   # PROPOSED — correct if wrong
-  technologies: []    # ← REQUIRED, 3–5 — stack currently unknown (OI-06)
+  headline: An operations platform for café and restaurant groups — one company, many branches — where head office governs the catalog, suppliers and staff access, while each branch runs its own orders, kitchen displays, stock and cash registers. Customers order from their table by scanning a QR code.
+  role: Co-founder build — full-stack with Omar Algamel; we wrote the spec from market research
+  layers: [api, interface]
+  technologies:
+    - Laravel 12
+    - Inertia.js
+    - Vue 3
+    - TypeScript
+    - Tailwind CSS
   image:
     src: images/projects/coffeeos/card.webp
-    alt: ""
+    alt: CoffeeOS — multi-branch café operations dashboard
     redacted: false
 
 links:
-  live: ""
-  repo: ""
+  live: null
+  repo: null            # private repo → no "View code" button
   demoVideo: null
 demoAccount: null
 
-media: []             # ← screenshots / diagram — redacted if private
+media: []             # ← screenshots: POS, QR menu, KDS display, company dashboard
 
 caseStudy:
-  summary: |          # REQUIRED, < 80 words
+  summary: |
+    CoffeeOS is our own product — not a client job. After studying how café
+    and restaurant groups actually run, we designed and built it together
+    with Omar Algamel, both of us full-stack: one centralized system where
+    a company governs its branches — catalog, suppliers, staff access —
+    while every branch runs its own orders, kitchen, stock and cash. An
+    in-development product, self-funded and self-specified.
 
-  problem: |          # REQUIRED
+  problem: |
+    A café group with several branches runs on disconnected tools: a
+    register here, a spreadsheet for stock there, delivery apps alongside,
+    and WhatsApp for everything else. The owner can't answer simple
+    questions — which branch is selling, what's running out, where cash
+    went — and customers still wave for a waiter just to see a menu.
+    Off-the-shelf POS apps handle a single shop; none carry a company's
+    structure with real branch-level control.
 
   whyItMattered: |
+    The gap between "single-shop POS" and "enterprise ERP" is exactly where
+    growing café groups live — too big for a cash register, too small for
+    systems that cost more than the equipment. And every disconnected tool
+    is a place where money, stock or accountability quietly leaks.
 
   solution: |
+    One centralized system built around a simple truth: the company
+    governs, the branch executes. Head office owns the master catalog,
+    suppliers, pricing and access; each branch runs daily work — POS
+    orders, kitchen display screens, stock movements, tables and
+    reservations, staff, cash closing — inside exactly the scope it's
+    granted. Customers scan a QR code on the table to browse a digital
+    menu, order and track preparation themselves — and that order enters
+    the very same lifecycle the staff screens run on.
 
-  myRole: |           # REQUIRED
+  myRole: |
+    Our own product, co-built with Omar Algamel — we wrote the
+    specification ourselves after researching the market, then both worked
+    across the stack: module backends, Inertia + Vue screens, the
+    company/branch ownership model and the platform core.
 
-  whatIBuilt: |       # REQUIRED — include the production-readiness gates (tests, API security,
-                      #   webhooks, tracing, Playwright, CI/CD) — they are the differentiator
+  whatIBuilt: |
+    A modular platform of ~38 business modules — closer to a small ERP for
+    hospitality than to a point-of-sale app.
+
+    At the branch: a POS register with a live kitchen display system,
+    table management and reservations, stock and ingredient tracking,
+    employee scheduling and payroll, cash registers with daily closing,
+    delivery handling and promotions. At the company: a central catalog,
+    supplier and purchasing management, approvals, executive reporting and
+    analytics across authorized branches, and an access system where every
+    employee sees only the branches granted to them — never the whole
+    company by default.
+
+    For customers: a QR on the table opens the digital menu for that exact
+    branch, with ordering and live order tracking — no app download, no
+    waiter needed for the first step.
+
+    Under the hood: a strict company/branch ownership model where every
+    record has one owner and one source of truth, real-time updates over
+    WebSockets, a bilingual Arabic/English interface, offline-tolerant
+    screens backed by local storage, a NativePHP desktop build for POS
+    stations, and automated architecture tests that keep ~38 modules from
+    growing into each other.
 
   challenges: |
+    The hardest design problem wasn't any single feature — it was
+    ownership. Every record in the system had to answer "who owns this,
+    the company or the branch?" and get it wrong nowhere: a branch
+    employee must never silently see another branch's data, and "no branch
+    selected" must never quietly mean "all branches". QR ordering posed a
+    subtler trap — the easy path is a separate mini ordering system, which
+    would have duplicated the whole order lifecycle; instead every QR
+    order becomes a real order in the bound branch. And a café floor is a
+    hostile environment — dead zones and dropped Wi-Fi — so key screens
+    keep working offline and sync when the connection returns.
 
-  decisions: []       # REQUIRED ≥1
+  decisions:
+    - id: company-branch-ownership
+      title: One owner per record — the company governs, the branch executes
+      problem: Multi-branch systems usually leak — a manager in one branch
+        ends up seeing everything, or shared data gets edited from both
+        sides with no source of truth.
+      options:
+        - Global roles: a manager sees what managers see
+        - Explicit ownership: every data type belongs to either the company or a branch; access is granted per-branch, never implied
+      choice: The ownership model became the domain contract — every screen, query and write path is designed against it
+      tradeoff: Every feature must be designed twice — once for the
+        business, once for access scope — but no employee can ever cross a
+        branch boundary they weren't granted.
+      featureOnHome: false
+    - id: one-order-lifecycle
+      title: QR orders ride the same lifecycle as staff orders
+      problem: The easy way to add customer ordering is a separate, simpler
+        flow — which instantly becomes a second system to maintain and a
+        place where orders get lost between kitchen and payment.
+      options:
+        - A lightweight standalone QR ordering flow
+        - QR entry only; the order itself enters the real pipeline
+      choice: A customer order is a normal order in the bound branch — POS, kitchen and payment see it exactly like a staff-entered one
+      tradeoff: Public ordering had to satisfy the full domain rules —
+        harder to build, but there is one truth about every order.
+      featureOnHome: false
+    - id: modular-monolith
+      title: ~38 modules behind one deployable system
+      problem: A feature list this size can drown a small team — split into
+        services too early and you manage infrastructure instead of building
+        product.
+      options:
+        - Separate services/apps per domain
+        - One modular monolith with enforced module boundaries
+      choice: A single codebase where modules own their domain strictly — enforced by automated architecture checks
+      tradeoff: Discipline over convenience — boundaries are guarded by
+        tests, not trust — but one team can ship the whole thing.
+      featureOnHome: false
 
   outcome: |
+    In active development as a self-funded product — the platform exists,
+    runs and is documented end to end, ahead of its first commercial
+    deployment. No client figures exist yet; the codebase is the evidence.
 
-  evidence: |         # REQUIRED
+  evidence: |
+    The codebase itself: ~38 modules, ~220 Vue/TypeScript screens, a
+    documented domain contract, and multiple test suites — including
+    automated architecture checks that verify the module boundaries hold.
 
-  metrics: []
+  metrics:
+    - label: Business modules
+      value: "~38"
+      note: POS, kitchen displays, reservations, inventory, payroll, accounting, marketing, forecasting and more
+    - label: Interface languages
+      value: "2"
+      note: Arabic and English
+    - label: Test layers
+      value: "4"
+      note: Unit, feature, module and dedicated architecture/data suites
 
 # ── fill this block ONLY if access: private ────────────────
 private:
-  permissionConfirmed: false   # ← PR-08: project is EXCLUDED from the build while false
-  industry: ""                 # e.g. cafés and restaurants
-  scale: ""
+  permissionConfirmed: true    # our own product — no client gate needed
+  industry: cafés and restaurant groups (hospitality operations)
+  scale: ~38 modules, ~220 screens, company/branch multi-level model
 
 seo:
   title: CoffeeOS — case study
-  description: ""
+  description: CoffeeOS — an operations platform for café and restaurant groups. One company, many branches — POS, kitchen displays, QR table ordering, stock, payroll and cash, in one system.
   shareImage: images/og/coffeeos.webp
