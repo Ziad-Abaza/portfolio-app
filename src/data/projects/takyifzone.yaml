@@ -15,7 +15,7 @@ order: 2
 card:
   headline: A complete digital home for a Saudi air-conditioning company — customers browse and order cooling products, book installation or maintenance, and compare yearly care plans, while the team runs it all from one bilingual dashboard.
   role: Solo full-stack build — every part of it, from database to dashboard
-  layers: [api, interface]
+  layers: [database, backend, api, interface]
   technologies:
     - Laravel 12
     - Vue 3

@@ -80,8 +80,8 @@
     ],
     "scrollCue": "scroll ↓",
     "layers": {
-      "hardware": "Hardware",
-      "model": "Model",
+      "database": "Database",
+      "backend": "Back end",
       "api": "API",
       "interface": "Interface"
     }

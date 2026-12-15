@@ -15,7 +15,7 @@ order: 2
 card:
   headline: موقع متكامل لشركة تكييف سعودية؛ يتصفح العميل أجهزة التبريد ويطلبها، ويحجز تركيباً أو صيانة، ويقارن باقات العناية السنوية. والفريق يدير كل ذلك من لوحة واحدة بالعربية والإنجليزية.
   role: بنيته وحدي Full-Stack من قاعدة البيانات حتى لوحة الإدارة
-  layers: [api, interface]
+  layers: [database, backend, api, interface]
   technologies:
     - Laravel 12
     - Vue 3

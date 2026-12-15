@@ -19,7 +19,7 @@ order: 3
 card:
   headline: The official website of a governmental technological university — faculties, programs, newsroom, events, a jobs portal with applications, study plans and student projects — all managed by the university's own team from a purpose-built admin panel.
   role: Backend — team of four with Omar Algamel and Ahmed El-Shantanawi on frontend, Ahmed Amr on UI/UX
-  layers: [api, interface]
+  layers: [database, backend, api]
   technologies:
     - Laravel
     - Vue 3

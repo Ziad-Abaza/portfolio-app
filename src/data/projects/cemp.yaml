@@ -16,7 +16,7 @@ order: 8
 card:
   headline: A modular ERP core — CRM pipeline, the full sales cycle (quotation → order → invoice → payment), multi-warehouse inventory and double-entry accounting behind one Laravel API and a Vue SPA — with education, HR and asset modules scaffolded in the same shell.
   role: Co-built with Omar Algamel — we both worked across the stack
-  layers: [api, interface]
+  layers: [database, backend, api, interface]
   technologies:
     - Laravel 13
     - Vue 3 SPA

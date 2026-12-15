@@ -2,7 +2,7 @@ import { defineCollection } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-const layerEnum = z.enum(['hardware', 'model', 'api', 'interface']);
+const layerEnum = z.enum(['database', 'backend', 'api', 'interface']);
 const accessEnum = z.enum(['live', 'source', 'private']);
 
 const mediaItemSchema = z.object({

@@ -5,6 +5,7 @@ import Navbar from '../../components/Navbar.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import ContactSection from '../../components/ContactSection.astro';
 import FloatingWhatsApp from '../../components/FloatingWhatsApp.astro';
+import WhatsAppIcon from '../../components/WhatsAppIcon.astro';
 import avatarImg from '../../../assets/personal-images/avatar.png';
 import portraitImg from '../../../assets/personal-images/ziad-hassan-1024x935.png';
 import {
@@ -138,9 +139,10 @@ const personJsonLd = {
               href={whatsappHref}
               target={site.contact.whatsapp ? '_blank' : undefined}
               rel={site.contact.whatsapp ? 'noopener noreferrer' : undefined}
-              class="inline-flex min-h-11 items-center justify-center rounded-lg bg-whatsapp px-6 text-sm font-medium text-on-whatsapp transition-colors hover:bg-whatsapp-hover active:bg-whatsapp-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-whatsapp px-6 text-sm font-medium text-on-whatsapp transition-colors hover:bg-whatsapp-hover active:bg-whatsapp-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
             >
-              {t.hero.ctaSecondary}
+              <WhatsAppIcon class="h-4 w-4 shrink-0" />
+              <span>{t.hero.ctaSecondary}</span>
             </a>
 
             {site.cvPath && (
@@ -357,12 +359,12 @@ const personJsonLd = {
             </svg>
           </button>
 
-          <div id="cap-track" class="grid flex-1 grid-cols-3 gap-5">
+          <div id="cap-track" class="relative grid flex-1 grid-cols-[repeat(3,minmax(0,1fr))] items-stretch gap-5">
             {t.capabilities.items.map((item, idx) => (
               <article
                 data-cap-slide={idx}
                 class:list={[
-                  'flex flex-col justify-between rounded-2xl border bg-surface p-6 transition-all',
+                  'flex h-full min-w-0 flex-col justify-between rounded-2xl border bg-surface p-6 transition-colors',
                   idx > 2 ? 'hidden' : '',
                   idx === 1 ? 'border-border-strong shadow-md' : 'border-border opacity-90',
                 ]}
@@ -715,12 +717,47 @@ const personJsonLd = {
   <script is:inline>
     (function () {
       // Desktop Capabilities Carousel
+      var track = document.getElementById('cap-track');
       var slides = Array.from(document.querySelectorAll('[data-cap-slide]'));
       var dots = Array.from(document.querySelectorAll('[data-cap-dot]'));
       var prevBtn = document.getElementById('cap-prev');
       var nextBtn = document.getElementById('cap-next');
       var counter = document.getElementById('cap-counter');
       var startIdx = 0;
+
+      function syncTrackHeight() {
+        if (!track || slides.length === 0) return;
+        var refSlide = slides.find(function (el) {
+          return !el.classList.contains('hidden');
+        });
+        if (!refSlide) return;
+        var colWidth = refSlide.getBoundingClientRect().width;
+        if (colWidth <= 0) return;
+
+        track.style.minHeight = '';
+        var maxH = 0;
+        slides.forEach(function (el) {
+          var wasHidden = el.classList.contains('hidden');
+          el.style.height = 'auto';
+          if (wasHidden) {
+            el.style.position = 'absolute';
+            el.style.visibility = 'hidden';
+            el.style.width = colWidth + 'px';
+            el.classList.remove('hidden');
+          }
+          maxH = Math.max(maxH, el.getBoundingClientRect().height);
+          if (wasHidden) {
+            el.classList.add('hidden');
+            el.style.position = '';
+            el.style.visibility = '';
+            el.style.width = '';
+          }
+          el.style.height = '';
+        });
+        if (maxH > 0) {
+          track.style.minHeight = Math.ceil(maxH) + 'px';
+        }
+      }
 
       function renderCarousel() {
         if (slides.length === 0) return;
@@ -769,6 +806,16 @@ const personJsonLd = {
           startIdx = (idx - 1 + slides.length) % slides.length;
           renderCarousel();
         });
+      });
+
+      syncTrackHeight();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(syncTrackHeight);
+      }
+      var resizeRaf = 0;
+      window.addEventListener('resize', function () {
+        if (resizeRaf) window.cancelAnimationFrame(resizeRaf);
+        resizeRaf = window.requestAnimationFrame(syncTrackHeight);
       });
 
       if (prevBtn) {

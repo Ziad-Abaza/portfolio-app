@@ -16,7 +16,7 @@ order: 4
 card:
   headline: A complete operating system for soil-investigation companies — a sales lead becomes a quotation, the quotation becomes field drilling, drilled samples become certified lab reports, and approved work becomes a tax-compliant invoice and collected payment, all inside one isolated workspace per company.
   role: Full-stack — co-built with Omar Algamel; we both worked across the stack
-  layers: [api, interface]
+  layers: [database, backend, api, interface]
   technologies:
     - Laravel 12
     - PHP 8.4

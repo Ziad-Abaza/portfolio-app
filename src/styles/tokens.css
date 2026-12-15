@@ -28,10 +28,10 @@
   --color-warning: #7A5300;
   --color-error: #A32020;
   --color-focus: #1D5FBF;
-  --color-whatsapp: #25D366;
-  --color-on-whatsapp: #14213D;
-  --color-whatsapp-hover: #20BD5A;
-  --color-whatsapp-active: #1AA64E;
+  --color-whatsapp: #15803D;
+  --color-on-whatsapp: #FFFFFF;
+  --color-whatsapp-hover: #126E34;
+  --color-whatsapp-active: #0E5A2A;
 }
 
 [data-theme="dark"],
@@ -40,7 +40,7 @@
 
   --color-bg: #14213D;
   --color-surface: #1D2E52;
-  --color-surface-alt: #1D2E52;
+  --color-surface-alt: #263B66;
   --color-tag-bg: #1D2E52;
   --color-evidence-bg: #1D2E52;
   --color-ink: #F2EFE9;
@@ -58,8 +58,8 @@
   --color-warning: #E8C268;
   --color-error: #FF9B94;
   --color-focus: #8AB8FF;
-  --color-whatsapp: #25D366;
-  --color-on-whatsapp: #14213D;
-  --color-whatsapp-hover: #20BD5A;
-  --color-whatsapp-active: #1AA64E;
+  --color-whatsapp: #15803D;
+  --color-on-whatsapp: #FFFFFF;
+  --color-whatsapp-hover: #126E34;
+  --color-whatsapp-active: #0E5A2A;
 }

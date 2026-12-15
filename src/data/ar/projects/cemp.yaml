@@ -16,7 +16,7 @@ order: 8
 card:
   headline: نواة ERP بوحدات قابلة للتوسع، بها مسار CRM ودورة مبيعات كاملة من عرض السعر إلى الطلب والفاتورة والدفع، ومخزون متعدد المخازن ومحاسبة قيد مزدوج. كل ذلك خلفه Laravel API واحدة وVue SPA، ومعهما وحدات التعليم والموارد البشرية والأصول المجهزة على الهيكل نفسه.
   role: بنيناه أنا وعمر الجمل معاً، وعملنا على أجزاء الـ stack كلها
-  layers: [api, interface]
+  layers: [database, backend, api, interface]
   technologies:
     - Laravel 13
     - Vue 3 SPA

@@ -16,7 +16,7 @@ order: 7
 card:
   headline: معرض أونلاين لشركة سعودية لكاميرات المراقبة. يتصفح الزائر الكاميرات والأنظمة ويقارن المواصفات والعروض الحالية ويحفظ المنتجات في قوائم، ثم يطلب أو يستفسر عن التركيب على WhatsApp. كل ذلك يُدار من لوحة إدارة واحدة.
   role: Backend — بنيناه أنا وعمر الجمل، وهو تولى الـ frontend
-  layers: [api, interface]
+  layers: [database, backend, api]
   technologies:
     - Laravel 12
     - Vue 3

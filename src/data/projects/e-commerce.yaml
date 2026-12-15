@@ -15,7 +15,7 @@ order: 6
 card:
   headline: "A complete online store for a single merchant — catalogue, cart, checkout and order tracking — that can switch between two ways of selling: full checkout for customers who pay online, or one-tap WhatsApp ordering for customers who buy by chat."
   role: Backend — co-built with Omar Algamel, who owned the frontend
-  layers: [api, interface]
+  layers: [database, backend, api]
   technologies:
     - Laravel
     - Vue 3

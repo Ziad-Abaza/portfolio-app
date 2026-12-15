@@ -15,7 +15,7 @@ order: 6
 card:
   headline: "متجر إلكتروني كامل لتاجر واحد: كتالوج وسلة ودفع ومتابعة للطلبات، مع اختيار طريقة البيع. إما أن يكمل العميل الشراء ويدفع أونلاين، أو يطلب بضغطة على WhatsApp إذا كان معتاداً على الشراء بالشات."
   role: Backend — بنيناه أنا وعمر الجمل، وهو تولى الـ frontend
-  layers: [api, interface]
+  layers: [database, backend, api]
   technologies:
     - Laravel
     - Vue 3

@@ -16,7 +16,7 @@ order: 9
 card:
   headline: موقع جاهز للبيع لأي شركة، ومعه نظام يتابع العملاء المهتمين. تستطيع الشركة تعديل موقعها بنفسها، وكل زائر يضغط للتواصل عبر WhatsApp يُسجَّل كـ lead نعرف منه من تواصل، ومن أي صفحة، وعن أي خدمة كان يسأل.
   role: Backend — بنيناه أنا وعمر الجمل، وهو تولى الـ frontend
-  layers: [api, interface]
+  layers: [database, backend, api]
   technologies:
     - Laravel
     - Blade

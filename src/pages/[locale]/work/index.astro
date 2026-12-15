@@ -32,11 +32,11 @@ const featuredProjects = projects
   .filter((p) => p.featuredRank != null)
   .sort((a, b) => (a.featuredRank ?? 99) - (b.featuredRank ?? 99));
 
-const layerOrder: Array<'api' | 'interface' | 'hardware' | 'model'> = [
+const layerOrder: Array<'database' | 'backend' | 'api' | 'interface'> = [
+  'database',
+  'backend',
   'api',
   'interface',
-  'hardware',
-  'model',
 ];
 
 const layerCounts = layerOrder
@@ -92,7 +92,7 @@ const layerCounts = layerOrder
             type="button"
             data-layer-filter="all"
             aria-pressed="true"
-            class="min-h-10 rounded-lg border border-ink bg-ink px-4 py-2 font-mono text-xs font-medium text-bg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            class="min-h-10 rounded-lg border px-4 py-2 font-mono text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus aria-[pressed=true]:border-ink aria-[pressed=true]:bg-ink aria-[pressed=true]:text-bg aria-[pressed=true]:hover:opacity-90 aria-[pressed=false]:border-border-strong aria-[pressed=false]:bg-surface aria-[pressed=false]:text-ink aria-[pressed=false]:hover:border-accent aria-[pressed=false]:hover:bg-surface-alt"
           >
             ✓ {t.workPage.filterAll} ({projects.length})
           </button>
@@ -102,7 +102,7 @@ const layerCounts = layerOrder
               type="button"
               data-layer-filter={item.key}
               aria-pressed="false"
-              class="min-h-10 rounded-lg border border-border-strong bg-surface px-4 py-2 font-mono text-xs font-medium text-ink transition-colors hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              class="min-h-10 rounded-lg border px-4 py-2 font-mono text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus aria-[pressed=true]:border-ink aria-[pressed=true]:bg-ink aria-[pressed=true]:text-bg aria-[pressed=true]:hover:opacity-90 aria-[pressed=false]:border-border-strong aria-[pressed=false]:bg-surface aria-[pressed=false]:text-ink aria-[pressed=false]:hover:border-accent aria-[pressed=false]:hover:bg-surface-alt"
             >
               {item.label} ({item.count})
             </button>
@@ -152,13 +152,6 @@ const layerCounts = layerOrder
         filterBtns.forEach(function (btn) {
           var isSelected = btn.getAttribute('data-layer-filter') === layer;
           btn.setAttribute('aria-pressed', String(isSelected));
-          if (isSelected) {
-            btn.classList.remove('border-border-strong', 'bg-surface', 'text-ink');
-            btn.classList.add('border-ink', 'bg-ink', 'text-bg');
-          } else {
-            btn.classList.remove('border-ink', 'bg-ink', 'text-bg');
-            btn.classList.add('border-border-strong', 'bg-surface', 'text-ink');
-          }
         });
 
         var visible = 0;

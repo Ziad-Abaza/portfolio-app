@@ -17,7 +17,7 @@ order: 5
 card:
   headline: A booking platform sold as a product — experts, availability calendars, session packages and online payment — that becomes a different business for every buyer. One codebase runs a Quran-teaching platform today and a legal-consultation demo tomorrow; what changes is the dashboard, not the code.
   role: Backend — co-built with Omar Algamel, who owned the frontend
-  layers: [api, interface]
+  layers: [database, backend, api]
   technologies:
     - Laravel
     - Vue 3

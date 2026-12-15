@@ -80,10 +80,10 @@
     ],
     "scrollCue": "مرّر ↓",
     "layers": {
-      "hardware": "العتاد",
-      "model": "النموذج",
+      "database": "قواعد البيانات",
+      "backend": "الباك إند",
       "api": "API",
-      "interface": "الفرونت إند"
+      "interface": "الواجهة"
     }
   },
   "selectedWork": {

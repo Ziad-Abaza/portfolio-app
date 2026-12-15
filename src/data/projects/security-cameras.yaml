@@ -16,7 +16,7 @@ order: 7
 card:
   headline: An online showroom for a Saudi security-camera company — visitors browse cameras and systems, compare specifications and active offers, save favourites into organised lists, then order or request installation over WhatsApp — all run from one admin dashboard.
   role: Backend — co-built with Omar Algamel, who owned the frontend
-  layers: [api, interface]
+  layers: [database, backend, api]
   technologies:
     - Laravel 12
     - Vue 3

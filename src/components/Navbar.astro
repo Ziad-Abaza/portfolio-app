@@ -6,6 +6,7 @@ import {
   THEME_STORAGE_KEY,
   type Locale,
 } from '../i18n';
+import WhatsAppIcon from './WhatsAppIcon.astro';
 
 interface FeaturedCaseStudy {
   slug: string;
@@ -301,9 +302,10 @@ const whatsappHref = contact?.whatsapp ? `https://wa.me/${contact.whatsapp}` : n
           href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          class="flex min-h-11 w-full items-center justify-center rounded-lg bg-whatsapp px-4 text-sm font-medium text-on-whatsapp transition-colors hover:bg-whatsapp-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          class="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-whatsapp px-4 text-sm font-medium text-on-whatsapp transition-colors hover:bg-whatsapp-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
         >
-          {t.nav.drawer.continueWhatsapp}
+          <WhatsAppIcon class="h-4 w-4 shrink-0" />
+          <span>{t.nav.drawer.continueWhatsapp}</span>
         </a>
       )}
 

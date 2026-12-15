@@ -15,7 +15,7 @@ order: 1
 card:
   headline: An operations platform for café and restaurant groups — one company, many branches — where head office governs the catalog, suppliers and staff access, while each branch runs its own orders, kitchen displays, stock and cash registers. Customers order from their table by scanning a QR code.
   role: Co-founder build — full-stack with Omar Algamel; we wrote the spec from market research
-  layers: [api, interface]
+  layers: [database, backend, api, interface]
   technologies:
     - Laravel 12
     - Inertia.js
