@@ -1,0 +1,177 @@
+---
+import { getMessages, type Locale } from '../i18n';
+
+export interface ProjectCardData {
+  slug: string;
+  name: string;
+  access: 'live' | 'source' | 'private';
+  card: {
+    headline: string;
+    role: string;
+    layers: Array<'hardware' | 'model' | 'api' | 'interface'>;
+    technologies: string[];
+    image: {
+      src: string;
+      alt: string;
+      redacted?: boolean;
+    };
+  };
+  links: {
+    live?: string | null;
+    repo?: string | null;
+    demoVideo?: string | null;
+  };
+  caseStudy?: {
+    summary?: string;
+    outcome?: string | null;
+  } | null;
+}
+
+interface Props {
+  locale: Locale;
+  project: ProjectCardData;
+  featured?: boolean;
+}
+
+const { locale, project, featured = false } = Astro.props;
+const t = getMessages(locale);
+
+const imgSrc = project.card.image.src.startsWith('/')
+  ? project.card.image.src
+  : `/${project.card.image.src}`;
+
+const caseStudyHref = `/${locale}/work/${project.slug}/`;
+const accessLabel = t.projectCard.access[project.access];
+
+let secondaryAction: { label: string; href: string; external: boolean } | null = null;
+if (project.access === 'live' && project.links.live) {
+  secondaryAction = { label: t.projectCard.liveDemo, href: project.links.live, external: true };
+} else if (project.access === 'source' && project.links.repo) {
+  secondaryAction = { label: t.projectCard.viewCode, href: project.links.repo, external: true };
+} else if (project.access === 'private') {
+  secondaryAction = { label: t.projectCard.requestWalkthrough, href: '#contact', external: false };
+}
+
+const outcomePreview = project.caseStudy?.outcome
+  ? project.caseStudy.outcome.split('.')[0]
+  : null;
+---
+
+<article
+  data-project-card
+  data-layers={project.card.layers.join(',')}
+  class:list={[
+    'flex flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-colors hover:border-border-strong',
+    featured ? 'p-5 sm:p-7' : 'p-5 sm:p-6',
+  ]}
+>
+  <!-- Evidence Window Frame (matching Screens card schematic/preview box) -->
+  <div class="overflow-hidden rounded-xl border border-border bg-evidence-bg">
+    <div class="flex items-center justify-between gap-3 border-b border-border/70 px-3.5 py-2.5">
+      <span class="truncate font-mono text-[11px] text-text-muted">
+        fig — {project.card.image.alt}
+      </span>
+      <div class="flex shrink-0 items-center gap-1.5" aria-hidden="true">
+        <span class="h-2.5 w-2.5 rounded-full bg-[#EF4444]"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-[#F59E0B]"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-[#22C55E]"></span>
+      </div>
+    </div>
+
+    <div class:list={['relative overflow-hidden bg-surface-alt', featured ? 'aspect-[16/7]' : 'aspect-[16/10]']}>
+      <img
+        src={imgSrc}
+        alt={project.card.image.alt}
+        width="1200"
+        height="750"
+        loading="lazy"
+        decoding="async"
+        class="h-full w-full object-cover object-top"
+      />
+      {project.card.image.redacted && (
+        <span class="absolute bottom-2.5 end-2.5 rounded bg-ink/85 px-2 py-0.5 font-mono text-[10px] font-medium text-bg">
+          {t.caseStudy.sections.redactedBadge}
+        </span>
+      )}
+    </div>
+  </div>
+
+  <!-- Card Header: Title + Access Badge -->
+  <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+    <h3 class:list={['font-semibold tracking-tight text-ink', featured ? 'text-2xl' : 'text-xl']}>
+      <a
+        href={caseStudyHref}
+        class="hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
+      >
+        {project.name}
+      </a>
+    </h3>
+
+    <span class="inline-flex items-center gap-1.5 rounded-full bg-tag-bg px-3 py-1 font-mono text-xs text-text-secondary">
+      <span
+        class:list={[
+          'h-1.5 w-1.5 rounded-full',
+          project.access === 'live'
+            ? 'bg-whatsapp'
+            : project.access === 'source'
+              ? 'bg-accent'
+              : 'bg-text-muted',
+        ]}
+        aria-hidden="true"
+      ></span>
+      <span>{accessLabel}</span>
+    </span>
+  </div>
+
+  <!-- Headline -->
+  <p class="mt-3 line-clamp-3 text-sm leading-relaxed text-text-secondary sm:text-base">
+    {project.card.headline}
+  </p>
+
+  <!-- Role & Outcome -->
+  <div class="mt-4 space-y-1.5">
+    <p class="text-xs text-text-muted sm:text-sm">
+      {t.projectCard.myRolePrefix}{project.card.role}
+    </p>
+    {outcomePreview && (
+      <p class="line-clamp-1 font-mono text-xs text-accent-text">
+        <span class="inline-block rtl:rotate-180" aria-hidden="true">→</span> {outcomePreview}
+      </p>
+    )}
+  </div>
+
+  <!-- Layer + Tech Tags -->
+  <div class="mt-4 flex flex-wrap gap-1.5">
+    {project.card.layers.map((layer) => (
+      <span class="rounded border border-accent/25 bg-accent/10 px-2.5 py-1 font-mono text-xs font-medium text-accent-text">
+        {t.hero.layers[layer]}
+      </span>
+    ))}
+    {project.card.technologies.slice(0, 4).map((tech) => (
+      <span class="rounded bg-tag-bg px-2.5 py-1 font-mono text-xs text-text-secondary">
+        {tech}
+      </span>
+    ))}
+  </div>
+
+  <!-- Actions -->
+  <div class="mt-6 flex flex-wrap items-center gap-3 pt-1">
+    <a
+      href={caseStudyHref}
+      class="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover active:bg-accent-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+    >
+      {featured ? `${project.name} ${t.projectCard.caseStudySuffix}` : t.projectCard.readCaseStudy}
+    </a>
+
+    {secondaryAction && (
+      <a
+        href={secondaryAction.href}
+        target={secondaryAction.external ? '_blank' : undefined}
+        rel={secondaryAction.external ? 'noopener noreferrer' : undefined}
+        class="inline-flex min-h-11 items-center justify-center rounded-lg border border-border-strong bg-surface px-5 text-sm font-medium text-ink transition-colors hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      >
+        {secondaryAction.label}
+      </a>
+    )}
+  </div>
+</article>

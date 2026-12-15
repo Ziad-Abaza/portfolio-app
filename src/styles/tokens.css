@@ -28,6 +28,10 @@
   --color-warning: #7A5300;
   --color-error: #A32020;
   --color-focus: #1D5FBF;
+  --color-whatsapp: #25D366;
+  --color-on-whatsapp: #14213D;
+  --color-whatsapp-hover: #20BD5A;
+  --color-whatsapp-active: #1AA64E;
 }
 
 [data-theme="dark"],
@@ -54,4 +58,8 @@
   --color-warning: #E8C268;
   --color-error: #FF9B94;
   --color-focus: #8AB8FF;
+  --color-whatsapp: #25D366;
+  --color-on-whatsapp: #14213D;
+  --color-whatsapp-hover: #20BD5A;
+  --color-whatsapp-active: #1AA64E;
 }

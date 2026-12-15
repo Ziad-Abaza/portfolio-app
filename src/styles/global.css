@@ -25,4 +25,37 @@
   --color-warning: var(--color-warning);
   --color-error: var(--color-error);
   --color-focus: var(--color-focus);
+  --color-whatsapp: var(--color-whatsapp);
+  --color-on-whatsapp: var(--color-on-whatsapp);
+  --color-whatsapp-hover: var(--color-whatsapp-hover);
+  --color-whatsapp-active: var(--color-whatsapp-active);
+
+  --font-sans: "Inter", "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    font-family: var(--font-sans);
+  }
+
+  html[dir="rtl"] {
+    font-family: "IBM Plex Sans Arabic", "Inter", system-ui, -apple-system, sans-serif;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }

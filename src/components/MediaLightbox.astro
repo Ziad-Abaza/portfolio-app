@@ -1,0 +1,244 @@
+---
+import { getMessages, type Locale } from '../i18n';
+
+interface MediaItem {
+  type: 'image' | 'video' | 'diagram';
+  src: string;
+  alt: string;
+  caption?: string | null;
+}
+
+interface Props {
+  locale: Locale;
+  projectName: string;
+  items: MediaItem[];
+}
+
+const { locale, projectName, items } = Astro.props;
+const t = getMessages(locale);
+const serializedItems = JSON.stringify(
+  items.map((item) => ({
+    src: item.src.startsWith('/') ? item.src : `/${item.src}`,
+    alt: item.alt,
+    caption: item.caption || item.alt,
+    type: item.type,
+  }))
+);
+---
+
+<div
+  id="media-lightbox"
+  role="dialog"
+  aria-modal="true"
+  aria-label={t.a11y.lightboxLabel}
+  data-items={serializedItems}
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/80 p-3 backdrop-blur-xs sm:p-6"
+>
+  <div class="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-border bg-bg shadow-2xl">
+    <!-- Lightbox Header -->
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface px-4 py-3">
+      <div class="flex min-w-0 items-center gap-3">
+        <div class="hidden shrink-0 items-center gap-1.5 sm:flex" aria-hidden="true">
+          <span class="h-2.5 w-2.5 rounded-full bg-[#EF4444]"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-[#F59E0B]"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-[#22C55E]"></span>
+        </div>
+        <p id="lb-title" class="truncate font-mono text-xs text-ink sm:text-sm"></p>
+        <span class="hidden rounded border border-accent/30 bg-accent/10 px-2 py-0.5 font-mono text-[10px] font-medium text-accent-text sm:inline-block">
+          {projectName.toUpperCase()}
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div class="flex items-center rounded-lg border border-border bg-bg font-mono text-xs">
+          <button
+            id="lb-zoom-out"
+            type="button"
+            aria-label={t.a11y.lightboxZoomOut}
+            class="min-h-9 px-2.5 text-ink hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-focus"
+          >
+            -
+          </button>
+          <span id="lb-zoom-val" class="px-2 text-text-secondary">100%</span>
+          <button
+            id="lb-zoom-in"
+            type="button"
+            aria-label={t.a11y.lightboxZoomIn}
+            class="min-h-9 px-2.5 text-ink hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-focus"
+          >
+            +
+          </button>
+          <button
+            id="lb-zoom-fit"
+            type="button"
+            class="min-h-9 border-s border-border px-2.5 text-ink hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-focus"
+          >
+            {t.a11y.lightboxFit}
+          </button>
+        </div>
+
+        <button
+          id="lb-close"
+          type="button"
+          class="min-h-9 rounded-lg border border-border-strong bg-evidence-bg px-3 font-mono text-xs font-medium text-ink hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        >
+          {t.a11y.lightboxClose}
+        </button>
+      </div>
+    </div>
+
+    <!-- Image Viewport -->
+    <div class="flex-1 overflow-auto bg-evidence-bg p-4 sm:p-6">
+      <div class="flex min-h-[280px] items-center justify-center sm:min-h-[420px]">
+        <img
+          id="lb-img"
+          src=""
+          alt=""
+          class="max-h-[62vh] max-w-full rounded-lg border border-border object-contain transition-transform duration-150"
+        />
+      </div>
+    </div>
+
+    <!-- Lightbox Footer -->
+    <div class="flex flex-wrap items-center justify-between gap-4 border-t border-border bg-surface px-4 py-3">
+      <p id="lb-caption" class="min-w-0 flex-1 text-xs text-text-secondary sm:text-sm"></p>
+
+      <div class="flex items-center gap-3">
+        <span id="lb-counter" class="font-mono text-xs text-text-muted">01 / 01</span>
+        <button
+          id="lb-prev"
+          type="button"
+          class="min-h-9 rounded-lg border border-border-strong bg-bg px-3 font-mono text-xs font-medium text-ink hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-focus"
+        >
+          <span class="inline-block rtl:rotate-180" aria-hidden="true">←</span> {t.a11y.lightboxPrev}
+        </button>
+        <button
+          id="lb-next"
+          type="button"
+          class="min-h-9 rounded-lg border border-border-strong bg-bg px-3 font-mono text-xs font-medium text-ink hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-focus"
+        >
+          {t.a11y.lightboxNext} <span class="inline-block rtl:rotate-180" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var modal = document.getElementById('media-lightbox');
+    if (!modal) return;
+
+    var items = [];
+    try {
+      items = JSON.parse(modal.getAttribute('data-items') || '[]');
+    } catch (e) {}
+
+    var imgEl = document.getElementById('lb-img');
+    var titleEl = document.getElementById('lb-title');
+    var captionEl = document.getElementById('lb-caption');
+    var counterEl = document.getElementById('lb-counter');
+    var zoomValEl = document.getElementById('lb-zoom-val');
+    var closeBtn = document.getElementById('lb-close');
+    var prevBtn = document.getElementById('lb-prev');
+    var nextBtn = document.getElementById('lb-next');
+    var zoomInBtn = document.getElementById('lb-zoom-in');
+    var zoomOutBtn = document.getElementById('lb-zoom-out');
+    var zoomFitBtn = document.getElementById('lb-zoom-fit');
+
+    var currentIndex = 0;
+    var zoom = 1;
+    var lastTrigger = null;
+
+    function updateZoom() {
+      if (imgEl) imgEl.style.transform = 'scale(' + zoom + ')';
+      if (zoomValEl) zoomValEl.textContent = Math.round(zoom * 100) + '%';
+    }
+
+    function renderSlide() {
+      if (!items.length) return;
+      var item = items[currentIndex];
+      var num = String(currentIndex + 1).padStart(2, '0');
+      var total = String(items.length).padStart(2, '0');
+      if (imgEl) {
+        imgEl.src = item.src;
+        imgEl.alt = item.alt;
+      }
+      if (titleEl) titleEl.textContent = 'fig ' + num + ' — ' + item.caption;
+      if (captionEl) captionEl.textContent = item.alt;
+      if (counterEl) counterEl.textContent = num + ' / ' + total;
+      zoom = 1;
+      updateZoom();
+    }
+
+    function openLightbox(idx, trigger) {
+      if (!items.length) return;
+      currentIndex = Math.max(0, Math.min(idx, items.length - 1));
+      lastTrigger = trigger || null;
+      renderSlide();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeLightbox() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+    }
+
+    document.querySelectorAll('[data-lightbox-index]').forEach(function (trigger) {
+      trigger.addEventListener('click', function () {
+        var idx = parseInt(trigger.getAttribute('data-lightbox-index') || '0', 10);
+        openLightbox(idx, trigger);
+      });
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closeLightbox();
+    });
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function () {
+        currentIndex = (currentIndex - 1 + items.length) % items.length;
+        renderSlide();
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        currentIndex = (currentIndex + 1) % items.length;
+        renderSlide();
+      });
+    }
+    if (zoomInBtn) {
+      zoomInBtn.addEventListener('click', function () {
+        zoom = Math.min(2, zoom + 0.25);
+        updateZoom();
+      });
+    }
+    if (zoomOutBtn) {
+      zoomOutBtn.addEventListener('click', function () {
+        zoom = Math.max(0.5, zoom - 0.25);
+        updateZoom();
+      });
+    }
+    if (zoomFitBtn) {
+      zoomFitBtn.addEventListener('click', function () {
+        zoom = 1;
+        updateZoom();
+      });
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft' && prevBtn) prevBtn.click();
+      if (e.key === 'ArrowRight' && nextBtn) nextBtn.click();
+    });
+  })();
+</script>

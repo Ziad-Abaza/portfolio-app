@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import {
   getDirection,
+  getMessages,
   THEME_STORAGE_KEY,
   type Locale,
 } from '../i18n';
@@ -10,10 +11,17 @@ interface Props {
   locale: Locale;
   title: string;
   description: string;
+  shareImage?: string | null;
+  jsonLd?: Record<string, unknown> | null;
 }
 
-const { locale, title, description } = Astro.props;
+const { locale, title, description, shareImage, jsonLd } = Astro.props;
 const dir = getDirection(locale);
+const t = getMessages(locale);
+const canonicalUrl = Astro.url.href;
+const ogImageUrl = shareImage
+  ? new URL(shareImage.startsWith('/') ? shareImage : `/${shareImage}`, Astro.url.origin).href
+  : null;
 ---
 
 <!doctype html>
@@ -23,6 +31,29 @@ const dir = getDirection(locale);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+    <meta name="twitter:card" content={ogImageUrl ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    />
+
+    {jsonLd && (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    )}
+
     <script is:inline define:vars={{ THEME_STORAGE_KEY }}>
       (function () {
         try {
@@ -40,7 +71,13 @@ const dir = getDirection(locale);
       })();
     </script>
   </head>
-  <body class="min-h-screen bg-bg text-text antialiased">
+  <body class="min-h-screen bg-bg text-text antialiased selection:bg-accent selection:text-on-accent">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-on-accent focus:outline-2 focus:outline-offset-2 focus:outline-focus"
+    >
+      {t.a11y.skipToContent}
+    </a>
     <slot />
   </body>
 </html>

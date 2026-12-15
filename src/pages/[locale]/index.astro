@@ -1,12 +1,15 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import ContactSection from '../../components/ContactSection.astro';
+import FloatingWhatsApp from '../../components/FloatingWhatsApp.astro';
+import avatarImg from '../../../assets/personal-images/avatar.png';
+import portraitImg from '../../../assets/personal-images/ziad-hassan-1024x935.png';
 import {
-  getDirection,
   getMessages,
-  getOtherLocale,
   LOCALES,
-  LOCALE_STORAGE_KEY,
-  THEME_STORAGE_KEY,
   type Locale,
 } from '../../i18n';
 import {
@@ -22,146 +25,708 @@ export function getStaticPaths() {
 }
 
 const locale = Astro.params.locale as Locale;
-const dir = getDirection(locale);
 const t = getMessages(locale);
-const otherLocale = getOtherLocale(locale);
 
 const [site, experience, projects] = await Promise.all([
   getSiteConfig(locale),
   getExperienceEntries(locale),
   getProjects(locale),
 ]);
+
+const featuredProjects = projects
+  .filter((p) => p.featuredRank != null)
+  .sort((a, b) => (a.featuredRank ?? 99) - (b.featuredRank ?? 99));
+
+const leadProject = featuredProjects[0];
+const secondaryFeatured = featuredProjects.slice(1, 3);
+
+const featuredDecisions = projects.flatMap((p) =>
+  (p.caseStudy?.decisions ?? [])
+    .filter((d) => d.featureOnHome === true)
+    .map((d) => ({
+      projectName: p.name,
+      projectSlug: p.slug,
+      ...d,
+    }))
+);
+
+const portraitSrc = site.photo?.src
+  ? site.photo.src.startsWith('/')
+    ? site.photo.src
+    : `/${site.photo.src}`
+  : '/images/ziad-hassan-portrait.webp';
+
+const whatsappHref = site.contact.whatsapp
+  ? `https://wa.me/${site.contact.whatsapp}`
+  : '#contact';
+
+function formatPeriod(start?: string | null, end?: string | null) {
+  if (start && end) return `${start} — ${end}`;
+  if (start && !end) return `${start} — ${t.experience.present}`;
+  if (!start && end) return end;
+  return t.experience.independent;
+}
+
+const sameAs = [site.contact.github, site.contact.linkedin].filter(Boolean) as string[];
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Ziad Hassan',
+  jobTitle: 'Software Engineer',
+  url: Astro.url.origin,
+  ...(sameAs.length > 0 ? { sameAs } : {}),
+};
 ---
 
 <BaseLayout
   locale={locale}
   title={t.site.title}
   description={t.site.description}
+  shareImage={portraitSrc}
+  jsonLd={personJsonLd}
 >
-  <main class="mx-auto max-w-3xl px-5 py-12">
-    <div class="rounded-xl border border-border bg-surface p-6 sm:p-8">
-      <p class="text-sm font-medium text-accent-text">
-        {t.skeleton.badge}
-      </p>
+  <Navbar
+    locale={locale}
+    activeNav="home"
+    currentPath={`/${locale}/`}
+    totalProjects={projects.length}
+    featuredCaseStudies={featuredProjects.map((p) => ({
+      slug: p.slug,
+      name: p.name,
+      access: p.access,
+    }))}
+    cvPath={site.cvPath}
+    contact={site.contact}
+  />
 
-      <h1 class="mt-2 text-3xl font-bold text-ink">
-        {t.skeleton.heading}
-      </h1>
-      <p class="mt-2 text-base text-text-secondary">
-        {t.skeleton.subtitle}
-      </p>
+  <main id="main-content">
+    <!-- HERO -->
+    <section class="mx-auto max-w-[1320px] px-5 pt-10 pb-14 sm:px-8 sm:pt-14 lg:px-12 lg:pt-16 lg:pb-20">
+      <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+        <!-- Hero Left -->
+        <div class="lg:col-span-7">
+          <p class="font-mono text-xs font-medium tracking-[0.14em] text-accent-text sm:text-sm">
+            <span class="hidden sm:inline">{t.hero.eyebrow}</span>
+            <span class="sm:hidden">{t.hero.eyebrowMobile}</span>
+          </p>
 
-      <dl class="mt-6 grid grid-cols-1 gap-4 border-y border-border py-4 sm:grid-cols-3">
-        <div>
-          <dt class="text-xs font-medium text-text-muted">
-            {t.skeleton.localeLabel}
-          </dt>
-          <dd class="mt-1 font-mono text-sm text-ink">{locale}</dd>
-        </div>
-        <div>
-          <dt class="text-xs font-medium text-text-muted">
-            {t.skeleton.directionLabel}
-          </dt>
-          <dd class="mt-1 font-mono text-sm text-ink">{dir}</dd>
-        </div>
-        <div>
-          <dt class="text-xs font-medium text-text-muted">
-            {t.skeleton.themeLabel}
-          </dt>
-          <dd id="theme-status" class="mt-1 font-mono text-sm text-ink">—</dd>
-        </div>
-      </dl>
+          {site.about?.availability && (
+            <p class="mt-3 flex items-center gap-2 text-xs font-medium text-text-secondary sm:text-sm">
+              <span class="inline-block h-2 w-2 shrink-0 rounded-full bg-ink" aria-hidden="true"></span>
+              <span>{site.about.availability}</span>
+            </p>
+          )}
 
-      <div class="mt-6 flex flex-wrap gap-3">
+          <h1 class="mt-4 text-4xl font-semibold tracking-tight text-ink sm:text-5xl lg:text-[64px] lg:leading-[1.09]">
+            {t.hero.displayStart}<span class="text-accent-text">{t.hero.displayAccent1}</span>{t.hero.displayMid}<span class="text-accent-text">{t.hero.displayAccent2}</span>{t.hero.displayEnd}
+          </h1>
+
+          <p class="mt-5 max-w-xl text-base leading-relaxed text-text-secondary sm:text-xl">
+            {t.hero.supporting}
+          </p>
+
+          <!-- Hero CTAs -->
+          <div class="mt-7 flex flex-wrap items-center gap-3.5">
+            <a
+              href="#work"
+              class="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-6 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover active:bg-accent-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            >
+              {t.hero.ctaPrimary}
+            </a>
+
+            <a
+              href={whatsappHref}
+              target={site.contact.whatsapp ? '_blank' : undefined}
+              rel={site.contact.whatsapp ? 'noopener noreferrer' : undefined}
+              class="inline-flex min-h-11 items-center justify-center rounded-lg bg-whatsapp px-6 text-sm font-medium text-on-whatsapp transition-colors hover:bg-whatsapp-hover active:bg-whatsapp-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            >
+              {t.hero.ctaSecondary}
+            </a>
+
+            {site.cvPath && (
+              <a
+                href={site.cvPath}
+                download="Ziad-Hassan-CV.pdf"
+                class="inline-flex min-h-11 items-center px-2 text-sm font-medium text-text-secondary underline underline-offset-4 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >
+                {t.hero.linkCv}
+              </a>
+            )}
+          </div>
+
+          <!-- Stats Row -->
+          <dl class="mt-10 grid grid-cols-3 gap-4 border-t border-border pt-6 sm:gap-8">
+            {t.hero.stats.map((stat) => (
+              <div>
+                <dt class="font-mono text-[11px] leading-snug text-text-muted">{stat.label}</dt>
+                <dd class="mt-1 text-xl font-semibold text-ink sm:text-2xl" dir="ltr">
+                  {stat.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          <p class="mt-6 font-mono text-xs text-text-muted sm:text-sm" dir="ltr">
+            {t.hero.metaLine}
+          </p>
+        </div>
+
+        <!-- Hero Right: Portrait + Pipeline Panel -->
+        <div class="lg:col-span-5">
+          <figure class="overflow-hidden rounded-2xl border border-border bg-surface p-3">
+            <div class="overflow-hidden rounded-xl bg-surface-alt">
+              <Image
+                src={portraitImg}
+                alt={site.photo?.alt ?? 'Ziad Hassan, portrait'}
+                width={1024}
+                height={935}
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+                class="aspect-[6/5] w-full object-cover object-top"
+              />
+            </div>
+            <figcaption class="mt-2.5 font-mono text-[11px] text-text-muted">
+              {t.hero.photoCaption}
+            </figcaption>
+          </figure>
+
+          <!-- Pipeline Panel (Desktop: vertical spine; Mobile: horizontal flow — Portfolio.figcraft) -->
+          <div class="mt-4 hidden rounded-xl border border-border bg-surface p-6 sm:block">
+            <p class="font-mono text-[11px] font-medium tracking-[0.14em] text-text-muted">
+              {t.hero.pipelineTitle}
+            </p>
+
+            <ol class="relative mt-6 space-y-6 ps-7 before:absolute before:inset-y-2.5 before:start-[4.5px] before:w-px before:bg-border">
+              {t.hero.pipelineNodes.map((node) => (
+                <li class="relative grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-baseline gap-4">
+                  <span
+                    class="absolute -start-7 top-1/2 h-2.5 w-2.5 -translate-y-1/2 rotate-45 bg-accent"
+                    aria-hidden="true"
+                  ></span>
+                  <span class="text-sm font-semibold text-ink">
+                    {node.label}
+                  </span>
+                  <span class="font-mono text-[11px] text-text-muted">
+                    {node.stack}
+                  </span>
+                </li>
+              ))}
+            </ol>
+
+            <p class="mt-6 font-mono text-[11px] text-text-muted">
+              {t.hero.pipelineFootnote}
+            </p>
+          </div>
+
+          <div class="mt-4 rounded-lg border border-border bg-surface p-4 sm:hidden">
+            <p class="font-mono text-[11px] tracking-[0.11em] text-text-muted">
+              {t.hero.pipelineMobileTitle}
+            </p>
+
+            <ol class="mt-3.5 flex items-center gap-1 min-[375px]:gap-1.5">
+              {t.hero.pipelineNodes.map((node, idx) => {
+                const isLast = idx === t.hero.pipelineNodes.length - 1;
+                return (
+                  <>
+                    <li
+                      class:list={[
+                        'flex h-10 items-center justify-center rounded font-mono text-[10px] min-[375px]:text-[11px]',
+                        isLast
+                          ? 'shrink-0 bg-accent px-2.5 font-medium text-on-accent min-[375px]:px-3'
+                          : 'min-w-0 flex-1 border border-border bg-surface px-1.5 text-ink',
+                      ]}
+                    >
+                      {node.mobileLabel}
+                    </li>
+                    {!isLast && (
+                      <li class="shrink-0 text-sm text-accent-text" aria-hidden="true">
+                        <span class="inline-block rtl:rotate-180">→</span>
+                      </li>
+                    )}
+                  </>
+                );
+              })}
+            </ol>
+
+            <p class="mt-3.5 font-mono text-[11px] text-text-muted">
+              {t.hero.pipelineMobileFootnote}
+            </p>
+          </div>
+
+          <div class="mt-2.5 hidden justify-end sm:flex">
+            <a
+              href="#work"
+              class="font-mono text-xs text-text-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            >
+              {t.hero.scrollCue}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 SELECTED WORK -->
+    <section id="work" class="mx-auto max-w-[1320px] border-t border-border px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
+      <div class="flex flex-wrap items-baseline justify-between gap-4">
+        <div class="flex items-baseline gap-3">
+          <span class="font-mono text-sm font-medium text-accent-text">{t.selectedWork.num}</span>
+          <h2 class="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+            {t.selectedWork.title}
+          </h2>
+        </div>
+
         <a
-          href={`/${otherLocale}/`}
-          data-locale-switch={otherLocale}
-          class="inline-flex min-h-11 items-center rounded-lg bg-accent px-6 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover active:bg-accent-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          href={`/${locale}/work/`}
+          class="hidden text-sm font-medium text-accent-text underline underline-offset-4 hover:text-accent-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus sm:inline-flex"
         >
-          {t.skeleton.switchLanguage}
+          {t.selectedWork.allLink}
         </a>
-
-        <button
-          id="theme-toggle"
-          type="button"
-          class="inline-flex min-h-11 items-center rounded-lg border border-border-strong bg-transparent px-6 text-sm font-medium text-ink transition-colors hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-        >
-          {t.skeleton.toggleTheme}
-        </button>
       </div>
 
-      <section class="mt-8 rounded-lg bg-surface-alt p-4">
-        <h2 class="text-sm font-semibold text-ink">
-          {t.skeleton.collectionsHeading}
+      <p class="mt-2 max-w-2xl text-base text-text-secondary sm:text-lg">
+        {t.selectedWork.subtitle}
+      </p>
+
+      <div class="mt-8 space-y-6">
+        {leadProject && (
+          <ProjectCard locale={locale} project={leadProject} featured={true} />
+        )}
+
+        {secondaryFeatured.length > 0 && (
+          <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {secondaryFeatured.map((project) => (
+              <ProjectCard locale={locale} project={project} />
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div class="mt-6 sm:hidden">
+        <a
+          href={`/${locale}/work/`}
+          class="flex min-h-11 w-full items-center justify-center rounded-lg border border-border-strong bg-surface px-5 text-sm font-medium text-ink transition-colors hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        >
+          {t.selectedWork.allMobileBtn}
+        </a>
+      </div>
+    </section>
+
+    <!-- 02 WHAT I CAN BUILD -->
+    <section class="mx-auto max-w-[1320px] border-t border-border px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
+      <div class="flex items-baseline gap-3">
+        <span class="font-mono text-sm font-medium text-accent-text">{t.capabilities.num}</span>
+        <h2 class="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+          {t.capabilities.title}
         </h2>
-        <ul class="mt-2 space-y-1 text-sm text-text-secondary">
-          <li>
-            {t.skeleton.projectsCount}: <span class="font-mono text-ink">{projects.length}</span>
-          </li>
-          <li>
-            {t.skeleton.experienceCount}: <span class="font-mono text-ink">{experience.length}</span>
-          </li>
-          <li>
-            {t.skeleton.siteLoaded}: <span class="font-mono text-ink">{site.contact.email ? 'OK' : '—'}</span>
-          </li>
-        </ul>
+      </div>
+
+      <!-- Desktop 3-card Carousel -->
+      <div
+        class="mt-8 hidden md:block"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label={t.a11y.carouselLabel}
+      >
+        <div class="flex items-center gap-4">
+          <button
+            id="cap-prev"
+            type="button"
+            aria-label={t.a11y.previousSlide}
+            class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border-strong bg-surface font-mono text-base text-ink transition-colors hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          >
+            <span class="rtl:rotate-180" aria-hidden="true">←</span>
+          </button>
+
+          <div id="cap-track" class="grid flex-1 grid-cols-3 gap-5">
+            {t.capabilities.items.map((item, idx) => (
+              <article
+                data-cap-slide={idx}
+                class:list={[
+                  'flex flex-col justify-between rounded-2xl border bg-surface p-6 transition-all',
+                  idx > 2 ? 'hidden' : '',
+                  idx === 1 ? 'border-border-strong shadow-md' : 'border-border opacity-90',
+                ]}
+              >
+                <div>
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-xs text-text-muted">{item.num}</span>
+                    <span class="font-mono text-xs text-accent-text" aria-hidden="true">{'{ / }'}</span>
+                  </div>
+                  <h3 class="mt-4 text-lg font-semibold text-ink">{item.title}</h3>
+                  <p class="mt-2 text-sm leading-relaxed text-text-secondary">{item.body}</p>
+                  <ul class="mt-4 space-y-1.5 font-mono text-xs text-text-muted">
+                    {item.bullets.map((b) => (
+                      <li>· {b}</li>
+                    ))}
+                  </ul>
+                </div>
+                <p class="mt-5 font-mono text-xs text-accent-text">{item.proof}</p>
+              </article>
+            ))}
+          </div>
+
+          <button
+            id="cap-next"
+            type="button"
+            aria-label={t.a11y.nextSlide}
+            class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border-strong bg-surface font-mono text-base text-ink transition-colors hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          >
+            <span class="rtl:rotate-180" aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <p id="cap-counter" class="mt-4 text-center font-mono text-xs text-text-muted" aria-live="polite">
+          S.02 / S.06
+        </p>
+      </div>
+
+      <!-- Mobile Accordion -->
+      <div class="mt-6 space-y-2.5 md:hidden">
+        {t.capabilities.items.map((item, idx) => (
+          <div class="overflow-hidden rounded-xl border border-border bg-surface">
+            <button
+              type="button"
+              data-cap-acc-btn={idx}
+              aria-expanded={idx === 0 ? 'true' : 'false'}
+              class="flex min-h-12 w-full items-center justify-between gap-3 px-4 py-3 text-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            >
+              <span class="flex items-center gap-3">
+                <span class="font-mono text-xs text-accent-text">{item.shortNum}</span>
+                <span class="text-sm font-semibold text-ink">{item.title}</span>
+              </span>
+              <span class="font-mono text-base text-text-muted transition-transform rtl:rotate-180" aria-hidden="true">
+                ›
+              </span>
+            </button>
+            <div data-cap-acc-panel={idx} class:list={['border-t border-border px-4 py-3.5', idx === 0 ? '' : 'hidden']}>
+              <p class="text-sm leading-relaxed text-text-secondary">{item.body}</p>
+              <ul class="mt-2.5 space-y-1 font-mono text-xs text-text-muted">
+                {item.bullets.map((b) => (
+                  <li>· {b}</li>
+                ))}
+              </ul>
+              <p class="mt-3 font-mono text-xs text-accent-text">{item.proof}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-7">
+        <a
+          href="#contact"
+          class="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-6 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover active:bg-accent-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        >
+          {t.capabilities.cta}
+        </a>
+      </div>
+    </section>
+
+    <!-- 03 HOW I ENGINEER -->
+    {featuredDecisions.length > 0 && (
+      <section class="mx-auto max-w-[1320px] border-t border-border px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
+        <div class="flex items-baseline gap-3">
+          <span class="font-mono text-sm font-medium text-accent-text">{t.engineering.num}</span>
+          <h2 class="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+            {t.engineering.title}
+          </h2>
+        </div>
+
+        <!-- Desktop 4-row Decision Ledger -->
+        <div class="mt-8 hidden divide-y divide-border rounded-2xl border border-border bg-surface md:block">
+          {featuredDecisions.map((dec) => (
+            <div class="grid grid-cols-12 gap-6 p-6">
+              <div class="col-span-3">
+                <h3 class="text-base font-semibold text-ink">{dec.title}</h3>
+                <p class="mt-1 font-mono text-xs text-accent-text">{dec.projectName}</p>
+              </div>
+              <div class="col-span-3 border-s border-border ps-4">
+                <p class="font-mono text-[11px] font-medium text-accent-text">
+                  {t.engineering.labels.problem}
+                </p>
+                <p class="mt-1.5 text-sm leading-relaxed text-text-secondary">{dec.problem}</p>
+              </div>
+              <div class="col-span-3 border-s border-border ps-4">
+                <p class="font-mono text-[11px] font-medium text-accent-text">
+                  {t.engineering.labels.choice}
+                </p>
+                <p class="mt-1.5 text-sm leading-relaxed text-text-secondary">{dec.choice}</p>
+              </div>
+              <div class="col-span-3 border-s border-border ps-4">
+                <p class="font-mono text-[11px] font-medium text-accent-text">
+                  {t.engineering.labels.tradeoff}
+                </p>
+                <p class="mt-1.5 text-sm leading-relaxed text-text-secondary">{dec.tradeoff}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- Mobile Tabbed Decision View -->
+        <div class="mt-6 md:hidden">
+          <div class="flex gap-2 overflow-x-auto border-b border-border pb-2" role="tablist">
+            {featuredDecisions.map((dec, idx) => (
+              <button
+                type="button"
+                role="tab"
+                data-eng-tab={idx}
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                class:list={[
+                  'min-h-10 shrink-0 rounded-lg px-3 py-1.5 font-mono text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
+                  idx === 0
+                    ? 'bg-accent text-on-accent'
+                    : 'bg-surface text-text-secondary hover:bg-surface-alt',
+                ]}
+              >
+                0{idx + 1} {dec.projectName}
+              </button>
+            ))}
+          </div>
+
+          <div class="mt-4">
+            {featuredDecisions.map((dec, idx) => (
+              <div
+                role="tabpanel"
+                data-eng-panel={idx}
+                class:list={[
+                  'rounded-xl border border-border bg-surface p-5',
+                  idx === 0 ? '' : 'hidden',
+                ]}
+              >
+                <h3 class="text-base font-semibold text-ink">{dec.title}</h3>
+                <p class="mt-3 font-mono text-[11px] font-medium text-accent-text">
+                  {t.engineering.labels.problem}
+                </p>
+                <p class="mt-1 text-sm leading-relaxed text-text-secondary">{dec.problem}</p>
+
+                <p class="mt-4 font-mono text-[11px] font-medium text-accent-text">
+                  {t.engineering.labels.choiceTradeoff}
+                </p>
+                <p class="mt-1 text-sm leading-relaxed text-text-secondary">
+                  {dec.choice} — {dec.tradeoff}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
-    </div>
+    )}
+
+    <!-- 04 EXPERIENCE & EDUCATION -->
+    <section id="experience" class="mx-auto max-w-[1320px] border-t border-border px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
+      <div class="flex items-baseline gap-3">
+        <span class="font-mono text-sm font-medium text-accent-text">{t.experience.num}</span>
+        <h2 class="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+          {t.experience.title}
+        </h2>
+      </div>
+
+      <div class="mt-8 divide-y divide-border border-y border-border">
+        {experience.map((item) => (
+          <div class="grid grid-cols-1 gap-3 py-5 md:grid-cols-12 md:items-baseline md:gap-6">
+            <div class="md:col-span-4">
+              <h3 class="text-lg font-semibold text-ink">
+                {item.url ? (
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                  >
+                    {item.organisation} ↗
+                  </a>
+                ) : (
+                  item.organisation
+                )}
+              </h3>
+              <p class="mt-0.5 text-sm text-text-secondary">
+                {item.role}
+                {item.employmentType ? ` · ${item.employmentType}` : ''}
+              </p>
+            </div>
+
+            <div class="md:col-span-6">
+              <p class="text-sm leading-relaxed text-text-secondary sm:text-base">
+                {item.summary}
+              </p>
+              {item.achievement && (
+                <p class="mt-1.5 font-mono text-xs text-accent-text">
+                  · {item.achievement}
+                </p>
+              )}
+            </div>
+
+            <div class="md:col-span-2 md:text-end">
+              <span class="font-mono text-xs text-text-muted" dir="ltr">
+                {formatPeriod(item.start, item.end)}
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Toolbox Panel -->
+      <div class="mt-8 rounded-2xl border border-border bg-evidence-bg p-5 sm:p-6">
+        <p class="font-mono text-xs font-medium tracking-wider text-text-muted">
+          {t.experience.toolboxLabel}
+        </p>
+        <dl class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:gap-x-10">
+          {t.experience.toolbox.map((row) => (
+            <div class="flex flex-wrap items-baseline gap-2 font-mono text-xs sm:text-sm">
+              <dt class="font-semibold text-ink">{row.group}</dt>
+              <span class="text-text-muted" aria-hidden="true">—</span>
+              <dd class="text-text-secondary" dir="ltr">{row.items}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        {site.cvPath && (
+          <a
+            href={site.cvPath}
+            download="Ziad-Hassan-CV.pdf"
+            class="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          >
+            {t.experience.btnCv}
+          </a>
+        )}
+        {site.contact.linkedin && (
+          <a
+            href={site.contact.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-11 items-center justify-center rounded-lg border border-border-strong bg-surface px-5 text-sm font-medium text-ink transition-colors hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          >
+            {t.experience.btnLinkedin}
+          </a>
+        )}
+      </div>
+    </section>
+
+    <!-- 05 BEHIND THE WORK -->
+    {site.about && site.about.paragraphs.length > 0 && (
+      <section id="about" class="mx-auto max-w-[1320px] border-t border-border px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
+        <div class="flex items-baseline gap-3">
+          <span class="font-mono text-sm font-medium text-accent-text">{t.about.num}</span>
+          <h2 class="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+            {t.about.title}
+          </h2>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
+          <div class="space-y-4 text-base leading-relaxed text-text-secondary sm:text-lg lg:col-span-8">
+            {site.about.paragraphs.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </div>
+
+          <figure class="mx-auto w-full max-w-[260px] rounded-2xl border border-border bg-surface p-3 lg:col-span-4 lg:ms-auto lg:me-0">
+            <div class="overflow-hidden rounded-xl bg-surface-alt">
+              <Image
+                src={avatarImg}
+                alt={site.photo?.alt ?? 'Ziad Hassan'}
+                width={520}
+                height={520}
+                loading="lazy"
+                class="aspect-square w-full object-cover"
+              />
+            </div>
+            <figcaption class="mt-2 font-mono text-[11px] text-text-muted">
+              {t.about.avatarCaption}
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+    )}
   </main>
 
-  <script
-    is:inline
-    define:vars={{
-      locale,
-      LOCALE_STORAGE_KEY,
-      THEME_STORAGE_KEY,
-      lightLabel: t.skeleton.themeLight,
-      darkLabel: t.skeleton.themeDark,
-    }}
-  >
-    (function () {
-      try {
-        localStorage.setItem(LOCALE_STORAGE_KEY, locale);
-      } catch (e) {}
+  <ContactSection locale={locale} contact={site.contact} />
+  <FloatingWhatsApp locale={locale} whatsapp={site.contact.whatsapp} />
 
-      var switchLinks = document.querySelectorAll('[data-locale-switch]');
-      switchLinks.forEach(function (link) {
-        link.addEventListener('click', function () {
-          var next = link.getAttribute('data-locale-switch');
-          if (next) {
-            try {
-              localStorage.setItem(LOCALE_STORAGE_KEY, next);
-            } catch (e) {}
+  <script is:inline>
+    (function () {
+      // Desktop Capabilities Carousel
+      var slides = Array.from(document.querySelectorAll('[data-cap-slide]'));
+      var prevBtn = document.getElementById('cap-prev');
+      var nextBtn = document.getElementById('cap-next');
+      var counter = document.getElementById('cap-counter');
+      var startIdx = 0;
+
+      function renderCarousel() {
+        if (slides.length === 0) return;
+        var total = slides.length;
+        var visibleIndices = [
+          startIdx % total,
+          (startIdx + 1) % total,
+          (startIdx + 2) % total,
+        ];
+        slides.forEach(function (el) {
+          el.classList.add('hidden');
+          el.classList.remove('border-border-strong', 'shadow-md', 'order-1', 'order-2', 'order-3');
+          el.classList.add('border-border', 'opacity-90');
+        });
+        visibleIndices.forEach(function (idx, pos) {
+          var card = slides[idx];
+          card.classList.remove('hidden');
+          card.classList.add('order-' + (pos + 1));
+          if (pos === 1) {
+            card.classList.remove('border-border', 'opacity-90');
+            card.classList.add('border-border-strong', 'shadow-md');
+          }
+        });
+        if (counter) {
+          var centerNum = ((startIdx + 1) % total) + 1;
+          counter.textContent = 'S.0' + centerNum + ' / S.0' + total;
+        }
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function () {
+          startIdx = (startIdx - 1 + slides.length) % slides.length;
+          renderCarousel();
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          startIdx = (startIdx + 1) % slides.length;
+          renderCarousel();
+        });
+      }
+
+      // Mobile Capabilities Accordion
+      document.querySelectorAll('[data-cap-acc-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var idx = btn.getAttribute('data-cap-acc-btn');
+          var panel = document.querySelector('[data-cap-acc-panel="' + idx + '"]');
+          var expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
+          if (panel) {
+            panel.classList.toggle('hidden', expanded);
           }
         });
       });
 
-      var statusEl = document.getElementById('theme-status');
-      var toggleBtn = document.getElementById('theme-toggle');
+      // Mobile Engineering Tabs
+      var engTabs = document.querySelectorAll('[data-eng-tab]');
+      var engPanels = document.querySelectorAll('[data-eng-panel]');
+      engTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var idx = tab.getAttribute('data-eng-tab');
+          engTabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('bg-accent', 'text-on-accent');
+            t.classList.add('bg-surface', 'text-text-secondary');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.remove('bg-surface', 'text-text-secondary');
+          tab.classList.add('bg-accent', 'text-on-accent');
 
-      function syncThemeUI() {
-        var current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
-        if (statusEl) {
-          statusEl.textContent = current === 'dark' ? darkLabel : lightLabel;
-        }
-        if (toggleBtn) {
-          toggleBtn.setAttribute('aria-pressed', String(current === 'dark'));
-        }
-      }
-
-      syncThemeUI();
-
-      if (toggleBtn) {
-        toggleBtn.addEventListener('click', function () {
-          var current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
-          var next = current === 'dark' ? 'light' : 'dark';
-          document.documentElement.dataset.theme = next;
-          try {
-            localStorage.setItem(THEME_STORAGE_KEY, next);
-          } catch (e) {}
-          syncThemeUI();
+          engPanels.forEach(function (p) {
+            p.classList.toggle('hidden', p.getAttribute('data-eng-panel') !== idx);
+          });
         });
-      }
+      });
     })();
   </script>
 </BaseLayout>

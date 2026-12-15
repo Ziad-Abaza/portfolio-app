@@ -1,22 +1,356 @@
 {
   "site": {
     "title": "زياد حسن — مهندس برمجيات",
-    "description": "المعرض الشخصي لزياد حسن، مهندس برمجيات."
+    "description": "منصات ويب متكاملة بـ Laravel و Vue.js — أنظمة تعليمية وERP وتجارة إلكترونية وأنظمة إدارية."
   },
-  "skeleton": {
-    "badge": "هيكل التأسيس وتعدد اللغات",
-    "heading": "Ziad Hassan",
-    "subtitle": "مهندس برمجيات — بنية ثنائية اللغة والمظهر",
-    "directionLabel": "الاتجاه",
-    "localeLabel": "اللغة",
-    "themeLabel": "المظهر",
-    "switchLanguage": "English",
-    "toggleTheme": "تبديل المظهر",
+  "a11y": {
+    "skipToContent": "انتقل إلى المحتوى",
+    "primaryNav": "التنقل الرئيسي",
+    "mobileNav": "قائمة الهاتف",
+    "openMenu": "فتح قائمة التنقل",
+    "closeMenu": "إغلاق قائمة التنقل",
+    "switchLanguage": "Switch to English",
+    "toggleTheme": "تبديل المظهر الفاتح أو الداكن",
     "themeLight": "فاتح",
     "themeDark": "داكن",
-    "collectionsHeading": "مجموعات المحتوى المحمّلة",
-    "projectsCount": "المشاريع",
-    "experienceCount": "عناصر الخبرة",
-    "siteLoaded": "تم تحميل إعدادات الموقع"
+    "floatingWhatsapp": "راسل زياد عبر واتساب",
+    "previousSlide": "الشريحة السابقة",
+    "nextSlide": "الشريحة التالية",
+    "carouselLabel": "عارض القدرات",
+    "filterProjects": "تصفية المشاريع حسب الطبقة",
+    "lightboxLabel": "عارض الصور",
+    "lightboxClose": "إغلاق (Esc)",
+    "lightboxZoomIn": "تكبير",
+    "lightboxZoomOut": "تصغير",
+    "lightboxFit": "ملاءمة",
+    "lightboxPrev": "السابق",
+    "lightboxNext": "التالي",
+    "copied": "تم النسخ!"
+  },
+  "nav": {
+    "brand": "زياد حسن",
+    "brandMobile": "زياد حسن",
+    "work": "أعمالي",
+    "experience": "خبرتي",
+    "about": "عني",
+    "contact": "تواصل معي",
+    "message": "راسلني",
+    "langLabel": "EN",
+    "drawer": {
+      "status": "متاح للعمل · الإسكندرية / عن بُعد",
+      "navigationHeading": "التنقل",
+      "workSystemsSuffix": "أنظمة",
+      "experienceFull": "الخبرة والتعليم",
+      "caseStudiesHeading": "دراسات الحالة",
+      "messageMe": "راسلني",
+      "continueWhatsapp": "أكمل عبر واتساب",
+      "downloadCv": "تحميل الـ CV (PDF) ↓"
+    }
+  },
+  "hero": {
+    "eyebrow": "مطوّر Full-Stack · إسكندرية، مصر",
+    "eyebrowMobile": "مطوّر Full-Stack · إسكندرية، مصر",
+    "availability": "متاح للعمل · عن بُعد وهجين",
+    "availabilityMobile": "متاح للعمل · عن بُعد",
+    "displayStart": "بناء منصات ويب من ",
+    "displayAccent1": "الداتابيز",
+    "displayMid": " إلى ",
+    "displayAccent2": "الواجهة",
+    "displayEnd": ".",
+    "supporting": "منصات ويب متكاملة بـ Laravel و Vue.js — أنظمة تعليمية وERP وتجارة إلكترونية وأنظمة إدارية.",
+    "ctaPrimary": "شاهد أعمالي",
+    "ctaSecondary": "راسلني",
+    "linkCv": "تحميل الـ CV",
+    "metaLine": "// Laravel · Vue 3 · Inertia · MySQL",
+    "stats": [
+      { "value": "10+", "label": "أنظمة مُسلَّمة" },
+      { "value": "05", "label": "أدوار وفرق" },
+      { "value": "03", "label": "مجالات — تعليم · SaaS · تجارة" }
+    ],
+    "photoCaption": "شكل ٠١ — صورة شخصية",
+    "pipelineTitle": "نطاق العمل — من قواعد البيانات إلى الواجهة",
+    "pipelineMobileTitle": "شكل ٠١ — مسار الطبقات",
+    "pipelineFootnote": "الطبقات الأربع التي أعمل عليها",
+    "pipelineMobileFootnote": "من البيانات إلى الواجهة · مسؤولية كاملة من البداية للنهاية",
+    "pipelineNodes": [
+      { "label": "قواعد البيانات", "mobileLabel": "قواعد البيانات", "stack": "MySQL · تصميم الجداول" },
+      { "label": "الباك إند", "mobileLabel": "الباك إند", "stack": "Laravel · PHP" },
+      { "label": "API", "mobileLabel": "API", "stack": "REST · Auth · RBAC" },
+      { "label": "الواجهة", "mobileLabel": "الواجهة", "stack": "Vue 3 · Inertia" }
+    ],
+    "scrollCue": "مرّر ↓",
+    "layers": {
+      "hardware": "العتاد",
+      "model": "النموذج",
+      "api": "API",
+      "interface": "الفرونت إند"
+    }
+  },
+  "selectedWork": {
+    "num": "01",
+    "title": "أعمال مختارة",
+    "allLink": "جميع المشاريع ←",
+    "allMobileBtn": "عرض جميع المشاريع ←",
+    "subtitle": "ثلاثة أنظمة — ما تولّيته وكيف تعمل.",
+    "subtitleMobile": "أنظمة تولّيتها بالكامل — صفِّ أو استعرض."
+  },
+  "projectCard": {
+    "myRolePrefix": "دوري — ",
+    "caseStudySuffix": "دراسة الحالة",
+    "readCaseStudy": "اقرأ دراسة الحالة",
+    "liveDemo": "معاينة حية",
+    "viewCode": "عرض الكود",
+    "requestWalkthrough": "اطلب جولة توضيحية",
+    "access": {
+      "live": "متاح أونلاين",
+      "source": "الكود متاح",
+      "private": "خاص"
+    },
+    "accessShort": {
+      "live": "متاح",
+      "source": "الكود",
+      "private": "خاص"
+    }
+  },
+  "capabilities": {
+    "num": "02",
+    "title": "ما يمكنني بناؤه",
+    "cta": "أخبرني بما تحتاج",
+    "items": [
+      {
+        "num": "S.01",
+        "shortNum": "01",
+        "icon": "layers",
+        "title": "منصات الويب",
+        "body": "أنظمة إدارة ومتاجر إلكترونية، من قاعدة البيانات إلى الواجهة.",
+        "proof": "← CEMP · E-Commerce · Ramssko",
+        "bullets": [
+          "لوحات تحكم وإدارة",
+          "متاجر إلكترونية وحجوزات",
+          "تطبيقات SaaS متعددة المستأجرين"
+        ]
+      },
+      {
+        "num": "S.02",
+        "shortNum": "02",
+        "icon": "code",
+        "title": "الـ APIs والـ Back end",
+        "body": "نقاط نهاية موثّقة مع التحقق والمصادقة والصلاحيات.",
+        "proof": "← HATF · Scope Code",
+        "bullets": [
+          "واجهات REST API والتكاملات",
+          "المصادقة · RBAC · التحقق",
+          "الفوترة الإلكترونية ZATCA"
+        ]
+      },
+      {
+        "num": "S.03",
+        "shortNum": "03",
+        "icon": "grid",
+        "title": "الأنظمة التعليمية والأعمال",
+        "body": "منصات LMS والامتحانات وأنظمة ERP والتجارة الإلكترونية.",
+        "proof": "← BATU · LMS · CEMP",
+        "bullets": [
+          "محركات LMS والامتحانات",
+          "تصحيح بالـ AI وروبوتات محادثة",
+          "وحدات المخزون والـ ERP"
+        ]
+      },
+      {
+        "num": "S.04",
+        "shortNum": "04",
+        "icon": "boxes",
+        "title": "أدوات الأعمال والـ ERP",
+        "body": "إدارة المخزون ومسارات CRM والفوترة وتشغيل الفروع المتعددة.",
+        "proof": "← CoffeeOS · QIVO · Khalyha Mashya",
+        "bullets": [
+          "إدارة العملاء والمبيعات CRM",
+          "مخزون متعدد المستودعات",
+          "نقاط البيع POS وشاشات المطبخ KDS"
+        ]
+      },
+      {
+        "num": "S.05",
+        "shortNum": "05",
+        "icon": "plug",
+        "title": "التكاملات والأتمتة",
+        "body": "بوابات الدفع والفوترة الإلكترونية والـ webhooks وسير العمل الذكي.",
+        "proof": "← TakyifZone · Ramssko · CEMP",
+        "bullets": [
+          "تكامل الدفع والـ webhooks",
+          "فوترة ZATCA و ETA الإلكترونية",
+          "المهام الخلفية والطوابير"
+        ]
+      },
+      {
+        "num": "S.06",
+        "shortNum": "06",
+        "icon": "cart",
+        "title": "التجارة الإلكترونية والمتاجر",
+        "body": "كتالوجات المنتجات والسلة والدفع وتتبع الطلبات ولوحات التنفيذ.",
+        "proof": "← E-Commerce · TakyifZone · Security Cameras",
+        "bullets": [
+          "كتالوج المنتجات وسلة التسوق",
+          "إتمام الدفع وحالات الطلب",
+          "تتبع حالة الطلب لحظياً"
+        ]
+      }
+    ]
+  },
+  "engineering": {
+    "num": "03",
+    "title": "كيف أهندس الحل",
+    "labels": {
+      "problem": "المشكلة",
+      "choice": "الاختيار",
+      "tradeoff": "المقايضة",
+      "result": "النتيجة",
+      "choiceTradeoff": "الاختيار ← المقايضة"
+    }
+  },
+  "experience": {
+    "num": "04",
+    "title": "الخبرة والتعليم",
+    "present": "حتى الآن",
+    "independent": "مستقل",
+    "toolboxLabel": "صندوق الأدوات",
+    "toolbox": [
+      { "group": "الفرونت إند", "items": "JS · TS · Vue 3 · Inertia · responsive" },
+      { "group": "الباك إند", "items": "PHP · Laravel · REST · RBAC" },
+      { "group": "البيانات", "items": "SQL · MySQL · schema · query tuning" },
+      { "group": "المعمارية", "items": "modular monolith · multi-tenant · MVC" },
+      { "group": "الأمان", "items": "auth · RBAC · secure APIs" },
+      { "group": "الاختبار", "items": "PHPUnit · integration · static analysis" },
+      { "group": "الأدوات", "items": "Git · Vite · Postman · Workbench" },
+      { "group": "الممارسات", "items": "clean code · SOLID · debugging" }
+    ],
+    "btnCv": "تحميل الـ CV",
+    "btnLinkedin": "LinkedIn"
+  },
+  "about": {
+    "num": "05",
+    "title": "ما وراء العمل",
+    "avatarCaption": "شكل ٠٢ — الأفتار"
+  },
+  "contact": {
+    "num": "06",
+    "title": "لديك دور أو فكرة؟",
+    "titleCaseStudyPrefix": "مهتم بـ ",
+    "titleCaseStudySuffix": "؟",
+    "subtitle": "اكتب لي بضعة أسطر. أرد خلال يوم عمل.",
+    "subtitleCaseStudy": "اطلب جولة توضيحية أو اسأل عن البنية المعمارية.",
+    "fieldLabel": "رسالتك",
+    "fieldPlaceholder": "مثال: مرحباً زياد، لدينا دور Full-Stack...",
+    "chips": [
+      {
+        "label": "فرصة عمل",
+        "template": "مرحباً زياد، لدينا فرصة عمل لدور Full-Stack ونود التواصل معك."
+      },
+      {
+        "label": "مشروع",
+        "template": "مرحباً زياد، لدي مشروع أود مناقشته معك."
+      },
+      {
+        "label": "سؤال",
+        "template": "مرحباً زياد، لدي سؤال سريع حول أعمالك."
+      }
+    ],
+    "fieldNote": "ستراجعها وترسلها عبر واتساب — الموقع لا يطّلع عليها إطلاقاً.",
+    "btnWhatsapp": "أكمل عبر واتساب",
+    "btnEmail": "أرسل بالبريد",
+    "channels": {
+      "email": "البريد",
+      "whatsapp": "واتساب",
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "copy": "نسخ ⎘",
+      "open": "فتح ↗"
+    },
+    "location": "الإسكندرية، مصر"
+  },
+  "footer": {
+    "brand": "زياد حسن",
+    "fine": "صُنع بدليل · © 2026"
+  },
+  "workPage": {
+    "title": "جميع المشاريع — زياد حسن",
+    "description": "كل نظام بنيته أو قدته — منصات ويب وAPIs وبرمجيات تشغيل أعمال.",
+    "eyebrowPrefix": "فهرس الأعمال // ",
+    "eyebrowSuffix": " أنظمة",
+    "heading": "جميع المشاريع",
+    "subtitle": "كل نظام بنيته أو قدته — منصات ويب وAPIs وبرمجيات تشغيل أعمال.",
+    "filterAll": "الكل",
+    "showingPrefix": "عرض ",
+    "showingMid": " من ",
+    "showingSuffix": " أنظمة",
+    "emptyState": "لا توجد مشاريع تطابق الطبقة المحددة."
+  },
+  "caseStudy": {
+    "backLink": "→ جميع المشاريع",
+    "backToAll": "→ العودة لجميع المشاريع",
+    "nextProjectPrefix": "المشروع التالي: ",
+    "walkthroughBtn": "اطلب جولة توضيحية",
+    "messageBtn": "راسلني",
+    "summary": {
+      "myRole": "دوري",
+      "layers": "الطبقات",
+      "stack": "التقنيات",
+      "access": "الوصول",
+      "accessPrivate": "خاص (جولة عند الطلب)",
+      "accessLive": "منشور ومتاح أونلاين",
+      "accessSource": "الكود المصدري متاح"
+    },
+    "indexTitle": "في دراسة الحالة هذه",
+    "indexItems": [
+      { "id": "problem", "num": "01", "label": "المشكلة والحل" },
+      { "id": "media", "num": "02", "label": "الأدلة والصور" },
+      { "id": "role", "num": "03", "label": "دوري وما بنيته" },
+      { "id": "decisions", "num": "04", "label": "التحديات والقرارات" },
+      { "id": "outcome", "num": "05", "label": "النتائج والأدلة" }
+    ],
+    "confidentialityTitle": "تنبيه السرية",
+    "confidentialityBody": "الكود المصدري وبعض التفاصيل سرية. الشاشات والبيانات المعروضة إما من نسخة تجريبية أو مُخفاة التفاصيل.",
+    "scopeTitle": "نطاق النظام",
+    "sections": {
+      "s1": "01 // المشكلة وأهميتها",
+      "s2": "02 // الأدلة واللقطات",
+      "s3": "03 // دوري وما بنيته",
+      "s3RoleEyebrow": "الملكية",
+      "s3RoleTitle": "دوري",
+      "s3BuiltEyebrow": "المخرجات",
+      "s3BuiltTitle": "ما بنيته",
+      "s4": "04 // قرارات هندسية رئيسية",
+      "s4Eyebrow": "مقايضة معمارية",
+      "s4Problem": "المشكلة",
+      "s4ChoiceTradeoff": "الاختيار والمقايضة",
+      "s5": "05 // النتائج والأدلة",
+      "s5OutcomeEyebrow": "النتيجة المُسلَّمة",
+      "s5EvidenceLabel": "الدليل:",
+      "zoomLabel": "تكبير الصورة ←",
+      "diagramBadge": "مخطط",
+      "redactedBadge": "مُخفى البيانات"
+    }
+  },
+  "notFound": {
+    "title": "404 — الصفحة غير موجودة — زياد حسن",
+    "description": "تعذّر العثور على الصفحة المطلوبة.",
+    "eyebrow": "ERR 404 // المسار غير موجود",
+    "heading": "هذه الصفحة غير موجودة في الدفتر.",
+    "body": "ربما انتقل الرابط أو هناك خطأ في كتابة العنوان. يمكنك العودة للرئيسية أو تصفح المشاريع أو مراسلتي مباشرة.",
+    "btnHome": "العودة للرئيسية",
+    "btnWork": "تصفح جميع المشاريع",
+    "linkContact": "تواصل مع زياد ←",
+    "traceLabel": "تتبع التشخيص",
+    "traceRouter": "الموجّه الثابت",
+    "traceFallback": "احتياطي 404",
+    "routeMapHeader": "routes.index — المسارات النشطة",
+    "routeMapTip": "تلميح: تأكد من صحة الرابط أو انتقل مباشرة إلى إحدى دراسات الحالة أعلاه.",
+    "routes": [
+      { "path": "/ar/", "desc": "الصفحة الرئيسية", "badge": null },
+      { "path": "/ar/work/", "desc": "جميع المشاريع + تصفية الطبقات", "badge": null },
+      { "path": "/ar/work/coffeeos/", "desc": "دراسة حالة CoffeeOS", "badge": "خاص" },
+      { "path": "/ar/work/takyifzone/", "desc": "دراسة حالة TakyifZone", "badge": "متاح" },
+      { "path": "/ar/work/batu/", "desc": "دراسة حالة BATU", "badge": "متاح" }
+    ]
   }
 }

@@ -1,0 +1,22 @@
+---
+import NotFoundPage from '../components/NotFoundPage.astro';
+import { DEFAULT_LOCALE, LOCALE_STORAGE_KEY } from '../i18n';
+---
+
+<script is:inline define:vars={{ LOCALE_STORAGE_KEY }}>
+  (function () {
+    try {
+      var path = window.location.pathname || '';
+      var isArPath = path === '/ar' || path.indexOf('/ar/') === 0;
+      var isEnPath = path === '/en' || path.indexOf('/en/') === 0;
+      var saved = localStorage.getItem(LOCALE_STORAGE_KEY);
+      if (isArPath || (!isEnPath && saved === 'ar')) {
+        window.location.replace('/ar/404/?from=' + encodeURIComponent(path));
+      }
+    } catch (e) {
+      // Fall back to default locale 404
+    }
+  })();
+</script>
+
+<NotFoundPage locale={DEFAULT_LOCALE} />

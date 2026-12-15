@@ -1,22 +1,356 @@
 {
   "site": {
     "title": "Ziad Hassan — Software Engineer",
-    "description": "Personal portfolio of Ziad Hassan, Software Engineer."
+    "description": "Full-stack web platforms with Laravel and Vue.js — education systems, ERP, e-commerce and business apps."
   },
-  "skeleton": {
-    "badge": "Scaffold & i18n skeleton",
-    "heading": "Ziad Hassan",
-    "subtitle": "Software Engineer — bilingual & dual-theme foundation",
-    "directionLabel": "Direction",
-    "localeLabel": "Language",
-    "themeLabel": "Theme",
-    "switchLanguage": "العربية",
-    "toggleTheme": "Toggle theme",
+  "a11y": {
+    "skipToContent": "Skip to content",
+    "primaryNav": "Primary navigation",
+    "mobileNav": "Mobile navigation",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "switchLanguage": "Switch to Arabic",
+    "toggleTheme": "Toggle light or dark theme",
     "themeLight": "Light",
     "themeDark": "Dark",
-    "collectionsHeading": "Loaded Content Collections",
-    "projectsCount": "Projects",
-    "experienceCount": "Experience entries",
-    "siteLoaded": "Site config loaded"
+    "floatingWhatsapp": "Message Ziad on WhatsApp",
+    "previousSlide": "Previous slide",
+    "nextSlide": "Next slide",
+    "carouselLabel": "Capabilities carousel",
+    "filterProjects": "Filter projects by layer",
+    "lightboxLabel": "Media viewer",
+    "lightboxClose": "Close (Esc)",
+    "lightboxZoomIn": "Zoom in",
+    "lightboxZoomOut": "Zoom out",
+    "lightboxFit": "Fit",
+    "lightboxPrev": "Prev",
+    "lightboxNext": "Next",
+    "copied": "Copied!"
+  },
+  "nav": {
+    "brand": "ziad.hassan",
+    "brandMobile": "Ziad Hassan",
+    "work": "Work",
+    "experience": "Experience",
+    "about": "About",
+    "contact": "Contact",
+    "message": "Message",
+    "langLabel": "عربي",
+    "drawer": {
+      "status": "Available · Alexandria / Remote",
+      "navigationHeading": "NAVIGATION",
+      "workSystemsSuffix": "systems",
+      "experienceFull": "Experience & Education",
+      "caseStudiesHeading": "CASE STUDIES",
+      "messageMe": "Message me",
+      "continueWhatsapp": "Continue in WhatsApp",
+      "downloadCv": "Download CV (PDF) ↓"
+    }
+  },
+  "hero": {
+    "eyebrow": "FULL-STACK WEB DEVELOPER · ALEXANDRIA, EGYPT",
+    "eyebrowMobile": "FULL-STACK WEB DEV · ALEXANDRIA, EGYPT",
+    "availability": "Available for roles · Open to remote & hybrid",
+    "availabilityMobile": "Available for roles · Open to remote",
+    "displayStart": "I build web platforms from ",
+    "displayAccent1": "database",
+    "displayMid": " to ",
+    "displayAccent2": "UI",
+    "displayEnd": ".",
+    "supporting": "Full-stack web platforms with Laravel and Vue.js — education systems, ERP, e-commerce and business apps.",
+    "ctaPrimary": "See my work",
+    "ctaSecondary": "Message me",
+    "linkCv": "Download CV",
+    "metaLine": "// Laravel · Vue 3 · Inertia · MySQL",
+    "stats": [
+      { "value": "10+", "label": "systems shipped" },
+      { "value": "05", "label": "roles & teams" },
+      { "value": "03", "label": "sectors — edu · SaaS · commerce" }
+    ],
+    "photoCaption": "fig.01 — portrait",
+    "pipelineTitle": "STACK SPAN — DATABASE TO UI",
+    "pipelineMobileTitle": "FIG.01 — LAYER PIPELINE",
+    "pipelineFootnote": "the four layers I work across",
+    "pipelineMobileFootnote": "data in → pixel out · one owner, end to end",
+    "pipelineNodes": [
+      { "label": "Database", "mobileLabel": "Database", "stack": "MySQL · schema design" },
+      { "label": "Back end", "mobileLabel": "Back end", "stack": "Laravel · PHP" },
+      { "label": "API", "mobileLabel": "API", "stack": "REST · auth · RBAC" },
+      { "label": "Interface", "mobileLabel": "UI", "stack": "Vue 3 · Inertia" }
+    ],
+    "scrollCue": "scroll ↓",
+    "layers": {
+      "hardware": "Hardware",
+      "model": "Model",
+      "api": "API",
+      "interface": "Interface"
+    }
+  },
+  "selectedWork": {
+    "num": "01",
+    "title": "Selected work",
+    "allLink": "All projects →",
+    "allMobileBtn": "View all projects →",
+    "subtitle": "Three systems, what I owned, and how they work.",
+    "subtitleMobile": "Systems I owned end-to-end — filter or swipe."
+  },
+  "projectCard": {
+    "myRolePrefix": "My role — ",
+    "caseStudySuffix": "case study",
+    "readCaseStudy": "Read case study",
+    "liveDemo": "Live demo",
+    "viewCode": "View code",
+    "requestWalkthrough": "Request walkthrough",
+    "access": {
+      "live": "Live",
+      "source": "Source available",
+      "private": "Private"
+    },
+    "accessShort": {
+      "live": "Live",
+      "source": "Source",
+      "private": "Private"
+    }
+  },
+  "capabilities": {
+    "num": "02",
+    "title": "What I can build",
+    "cta": "Tell me what you need",
+    "items": [
+      {
+        "num": "S.01",
+        "shortNum": "01",
+        "icon": "layers",
+        "title": "Web platforms",
+        "body": "Management systems and online stores, from database to interface.",
+        "proof": "→ CEMP · E-Commerce · Ramssko",
+        "bullets": [
+          "admin panels & dashboards",
+          "e-commerce & booking flows",
+          "SaaS & multi-tenant apps"
+        ]
+      },
+      {
+        "num": "S.02",
+        "shortNum": "02",
+        "icon": "code",
+        "title": "APIs and back ends",
+        "body": "Documented endpoints with validation and authentication.",
+        "proof": "→ HATF · Scope Code",
+        "bullets": [
+          "REST APIs & integrations",
+          "auth · RBAC · validation",
+          "ZATCA e-invoicing"
+        ]
+      },
+      {
+        "num": "S.03",
+        "shortNum": "03",
+        "icon": "grid",
+        "title": "Education & business systems",
+        "body": "LMS, exam platforms, ERP and e-commerce.",
+        "proof": "→ BATU · LMS · CEMP",
+        "bullets": [
+          "LMS & exam engines",
+          "AI grading & chatbots",
+          "inventory & ERP modules"
+        ]
+      },
+      {
+        "num": "S.04",
+        "shortNum": "04",
+        "icon": "boxes",
+        "title": "Business & ERP tools",
+        "body": "Inventory, CRM pipelines, invoicing and multi-branch operations.",
+        "proof": "→ CoffeeOS · QIVO · Khalyha Mashya",
+        "bullets": [
+          "CRM & sales pipelines",
+          "multi-warehouse inventory",
+          "branch-level POS & KDS"
+        ]
+      },
+      {
+        "num": "S.05",
+        "shortNum": "05",
+        "icon": "plug",
+        "title": "Integrations & automation",
+        "body": "Payment gateways, e-invoicing, webhooks and AI-assisted workflows.",
+        "proof": "→ TakyifZone · Ramssko · CEMP",
+        "bullets": [
+          "payment & webhook sync",
+          "ZATCA / ETA e-invoicing",
+          "background queues & jobs"
+        ]
+      },
+      {
+        "num": "S.06",
+        "shortNum": "06",
+        "icon": "cart",
+        "title": "E-commerce & storefronts",
+        "body": "Catalogues, carts, checkouts, order tracking and admin fulfillment.",
+        "proof": "→ E-Commerce · TakyifZone · Security Cameras",
+        "bullets": [
+          "catalogue & cart flows",
+          "checkout & payment state",
+          "live order-status tracking"
+        ]
+      }
+    ]
+  },
+  "engineering": {
+    "num": "03",
+    "title": "How I engineer",
+    "labels": {
+      "problem": "PROBLEM",
+      "choice": "CHOICE",
+      "tradeoff": "TRADE-OFF",
+      "result": "RESULT",
+      "choiceTradeoff": "CHOICE → TRADE-OFF"
+    }
+  },
+  "experience": {
+    "num": "04",
+    "title": "Experience & education",
+    "present": "Present",
+    "independent": "Independent",
+    "toolboxLabel": "TOOLBOX",
+    "toolbox": [
+      { "group": "frontend", "items": "JS · TS · Vue 3 · Inertia · responsive" },
+      { "group": "backend", "items": "PHP · Laravel · REST · RBAC" },
+      { "group": "data", "items": "SQL · MySQL · schema · query tuning" },
+      { "group": "architecture", "items": "modular monolith · multi-tenant · MVC" },
+      { "group": "security", "items": "auth · RBAC · secure APIs" },
+      { "group": "testing", "items": "PHPUnit · integration · static analysis" },
+      { "group": "tools", "items": "Git · Vite · Postman · Workbench" },
+      { "group": "practices", "items": "clean code · SOLID · debugging" }
+    ],
+    "btnCv": "Download CV",
+    "btnLinkedin": "LinkedIn"
+  },
+  "about": {
+    "num": "05",
+    "title": "Behind the work",
+    "avatarCaption": "fig.02 — avatar"
+  },
+  "contact": {
+    "num": "06",
+    "title": "Have a role or an idea?",
+    "titleCaseStudyPrefix": "Interested in ",
+    "titleCaseStudySuffix": "?",
+    "subtitle": "Write a few lines. I reply within one business day.",
+    "subtitleCaseStudy": "Request a walkthrough or ask about the architecture.",
+    "fieldLabel": "Your message",
+    "fieldPlaceholder": "e.g. Hi Ziad, we're hiring for a full-stack role...",
+    "chips": [
+      {
+        "label": "A job opportunity",
+        "template": "Hi Ziad, we're hiring for a full-stack role and would like to connect."
+      },
+      {
+        "label": "A project",
+        "template": "Hi Ziad, I have a project I'd like to discuss with you."
+      },
+      {
+        "label": "A question",
+        "template": "Hi Ziad, I have a quick question about your work."
+      }
+    ],
+    "fieldNote": "You'll review and send it in WhatsApp — the site never sees it.",
+    "btnWhatsapp": "Continue in WhatsApp",
+    "btnEmail": "Send by email",
+    "channels": {
+      "email": "email",
+      "whatsapp": "whatsapp",
+      "linkedin": "linkedin",
+      "github": "github",
+      "copy": "copy ⎘",
+      "open": "open ↗"
+    },
+    "location": "Alexandria, EG"
+  },
+  "footer": {
+    "brand": "ziad.hassan",
+    "fine": "© 2026 · built with evidence"
+  },
+  "workPage": {
+    "title": "All projects — Ziad Hassan",
+    "description": "Every system I built or led — web platforms, APIs, and business operations software.",
+    "eyebrowPrefix": "PORTFOLIO INDEX // ",
+    "eyebrowSuffix": " SYSTEMS",
+    "heading": "All projects",
+    "subtitle": "Every system I built or led — web platforms, APIs, and business operations software.",
+    "filterAll": "All",
+    "showingPrefix": "Showing ",
+    "showingMid": " of ",
+    "showingSuffix": " systems",
+    "emptyState": "No projects match the selected layer."
+  },
+  "caseStudy": {
+    "backLink": "← All projects",
+    "backToAll": "← Back to all projects",
+    "nextProjectPrefix": "Next project: ",
+    "walkthroughBtn": "Request a walkthrough",
+    "messageBtn": "Message me",
+    "summary": {
+      "myRole": "MY ROLE",
+      "layers": "LAYERS",
+      "stack": "STACK",
+      "access": "ACCESS",
+      "accessPrivate": "Private (walkthrough on request)",
+      "accessLive": "Live deployment",
+      "accessSource": "Source available"
+    },
+    "indexTitle": "IN THIS CASE STUDY",
+    "indexItems": [
+      { "id": "problem", "num": "01", "label": "Problem & solution" },
+      { "id": "media", "num": "02", "label": "Evidence & gallery" },
+      { "id": "role", "num": "03", "label": "My role & what I built" },
+      { "id": "decisions", "num": "04", "label": "Challenges & decisions" },
+      { "id": "outcome", "num": "05", "label": "Outcome & evidence" }
+    ],
+    "confidentialityTitle": "CONFIDENTIALITY NOTICE",
+    "confidentialityBody": "Source code and some details are confidential. Screens and data shown are anonymised or run on demo data.",
+    "scopeTitle": "SYSTEM SCOPE",
+    "sections": {
+      "s1": "01 // PROBLEM & WHY IT MATTERED",
+      "s2": "02 // EVIDENCE & SCREENSHOTS",
+      "s3": "03 // MY ROLE & WHAT I BUILT",
+      "s3RoleEyebrow": "OWNERSHIP",
+      "s3RoleTitle": "My role",
+      "s3BuiltEyebrow": "DELIVERABLES",
+      "s3BuiltTitle": "What I built",
+      "s4": "04 // KEY ENGINEERING DECISIONS",
+      "s4Eyebrow": "ARCHITECTURE TRADE-OFF",
+      "s4Problem": "PROBLEM",
+      "s4ChoiceTradeoff": "CHOICE & TRADE-OFF",
+      "s5": "05 // OUTCOME & EVIDENCE",
+      "s5OutcomeEyebrow": "DELIVERED OUTCOME",
+      "s5EvidenceLabel": "EVIDENCE:",
+      "zoomLabel": "Zoom image →",
+      "diagramBadge": "DIAGRAM",
+      "redactedBadge": "ANONYMISED"
+    }
+  },
+  "notFound": {
+    "title": "404 — Page not found — Ziad Hassan",
+    "description": "The requested page could not be found.",
+    "eyebrow": "ERR 404 // ROUTE NOT FOUND",
+    "heading": "This page isn't in the notebook.",
+    "body": "The link may have moved or the URL has a typo. You can jump back to Home, browse all projects, or message me directly.",
+    "btnHome": "Back to Home",
+    "btnWork": "Browse all projects",
+    "linkContact": "Contact Ziad →",
+    "traceLabel": "DIAGNOSTIC TRACE",
+    "traceRouter": "Static Router",
+    "traceFallback": "404 Fallback",
+    "routeMapHeader": "routes.index — active paths",
+    "routeMapTip": "TIP: Check the URL spelling or jump straight to a case study above.",
+    "routes": [
+      { "path": "/en/", "desc": "Home overview", "badge": null },
+      { "path": "/en/work/", "desc": "All projects + layer filter", "badge": null },
+      { "path": "/en/work/coffeeos/", "desc": "CoffeeOS case study", "badge": "Private" },
+      { "path": "/en/work/takyifzone/", "desc": "TakyifZone case study", "badge": "Live" },
+      { "path": "/en/work/batu/", "desc": "BATU case study", "badge": "Live" }
+    ]
   }
 }

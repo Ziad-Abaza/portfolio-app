@@ -1,0 +1,462 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Navbar from '../../../components/Navbar.astro';
+import ContactSection from '../../../components/ContactSection.astro';
+import FloatingWhatsApp from '../../../components/FloatingWhatsApp.astro';
+import MediaLightbox from '../../../components/MediaLightbox.astro';
+import {
+  getMessages,
+  LOCALES,
+  type Locale,
+} from '../../../i18n';
+import {
+  getProjects,
+  getSiteConfig,
+} from '../../../lib/content';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const locale of LOCALES) {
+    const projects = await getProjects(locale);
+    for (const project of projects) {
+      if (project.caseStudy) {
+        paths.push({
+          params: { locale, slug: project.slug },
+        });
+      }
+    }
+  }
+  return paths;
+}
+
+const locale = Astro.params.locale as Locale;
+const slug = Astro.params.slug as string;
+const t = getMessages(locale);
+
+const [site, projects] = await Promise.all([
+  getSiteConfig(locale),
+  getProjects(locale),
+]);
+
+const currentIndex = projects.findIndex((p) => p.slug === slug);
+const project = projects[currentIndex];
+
+if (!project || !project.caseStudy) {
+  return Astro.redirect(`/${locale}/work/`);
+}
+
+const cs = project.caseStudy;
+const nextProject = projects[(currentIndex + 1) % projects.length];
+const featuredProjects = projects
+  .filter((p) => p.featuredRank != null)
+  .sort((a, b) => (a.featuredRank ?? 99) - (b.featuredRank ?? 99));
+
+const accessLabel = t.projectCard.access[project.access];
+const accessSummary =
+  project.access === 'private'
+    ? t.caseStudy.summary.accessPrivate
+    : project.access === 'live'
+      ? t.caseStudy.summary.accessLive
+      : t.caseStudy.summary.accessSource;
+
+let primaryCta: { label: string; href: string; external: boolean } = {
+  label: t.caseStudy.walkthroughBtn,
+  href: '#contact',
+  external: false,
+};
+if (project.access === 'live' && project.links.live) {
+  primaryCta = { label: t.projectCard.liveDemo, href: project.links.live, external: true };
+} else if (project.access === 'source' && project.links.repo) {
+  primaryCta = { label: t.projectCard.viewCode, href: project.links.repo, external: true };
+}
+
+const shareImg = project.seo.shareImage ?? project.card.image.src;
+---
+
+<BaseLayout
+  locale={locale}
+  title={project.seo.title}
+  description={project.seo.description}
+  shareImage={shareImg}
+>
+  <Navbar
+    locale={locale}
+    activeNav="work"
+    currentPath={`/${locale}/work/${project.slug}/`}
+    totalProjects={projects.length}
+    featuredCaseStudies={featuredProjects.map((p) => ({
+      slug: p.slug,
+      name: p.name,
+      access: p.access,
+    }))}
+    cvPath={site.cvPath}
+    contact={site.contact}
+  />
+
+  <main id="main-content">
+    <!-- Header Section -->
+    <section class="mx-auto max-w-[1320px] border-b border-border px-5 pt-8 pb-10 sm:px-8 sm:pt-12 lg:px-12 lg:pb-12">
+      <div class="flex flex-wrap items-center gap-4 font-mono text-xs text-text-muted sm:text-sm">
+        <a
+          href={`/${locale}/work/`}
+          class="text-accent-text hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
+        >
+          {t.caseStudy.backLink}
+        </a>
+        <span dir="ltr">/work/{project.slug}</span>
+      </div>
+
+      <div class="mt-4 flex flex-wrap items-start justify-between gap-4">
+        <h1 class="max-w-4xl text-3xl font-semibold tracking-tight text-ink sm:text-4xl lg:text-5xl">
+          {project.name}
+        </h1>
+
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-tag-bg px-3.5 py-1.5 font-mono text-xs text-text-secondary">
+          <span
+            class:list={[
+              'h-1.5 w-1.5 rounded-full',
+              project.access === 'live'
+                ? 'bg-whatsapp'
+                : project.access === 'source'
+                  ? 'bg-accent'
+                  : 'bg-text-muted',
+            ]}
+            aria-hidden="true"
+          ></span>
+          <span>{accessLabel}</span>
+        </span>
+      </div>
+
+      <p class="mt-4 max-w-3xl text-base leading-relaxed text-text-secondary sm:text-xl">
+        {cs.summary}
+      </p>
+
+      <!-- 4-column Summary Bar -->
+      <dl class="mt-8 grid grid-cols-1 gap-4 rounded-2xl border border-border bg-surface p-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+        <div>
+          <dt class="font-mono text-[11px] font-medium text-text-muted">
+            {t.caseStudy.summary.myRole}
+          </dt>
+          <dd class="mt-1 text-sm font-semibold text-ink">{project.card.role}</dd>
+        </div>
+        <div>
+          <dt class="font-mono text-[11px] font-medium text-text-muted">
+            {t.caseStudy.summary.layers}
+          </dt>
+          <dd class="mt-1 font-mono text-sm font-medium text-accent-text">
+            {project.card.layers.map((l) => t.hero.layers[l]).join(' · ')}
+          </dd>
+        </div>
+        <div>
+          <dt class="font-mono text-[11px] font-medium text-text-muted">
+            {t.caseStudy.summary.stack}
+          </dt>
+          <dd class="mt-1 text-sm font-medium text-ink" dir="ltr">
+            {project.card.technologies.slice(0, 4).join(' · ')}
+          </dd>
+        </div>
+        <div>
+          <dt class="font-mono text-[11px] font-medium text-text-muted">
+            {t.caseStudy.summary.access}
+          </dt>
+          <dd class="mt-1 text-sm font-medium text-ink">{accessSummary}</dd>
+        </div>
+      </dl>
+
+      <!-- Tag Strip -->
+      <div class="mt-5 flex flex-wrap gap-2">
+        {project.card.layers.map((layer) => (
+          <span class="rounded border border-accent/25 bg-accent/10 px-2.5 py-1 font-mono text-xs font-medium text-accent-text">
+            {t.hero.layers[layer]}
+          </span>
+        ))}
+        {project.card.technologies.map((tech) => (
+          <span class="rounded bg-tag-bg px-2.5 py-1 font-mono text-xs text-text-secondary">
+            {tech}
+          </span>
+        ))}
+      </div>
+
+      <!-- Header CTAs -->
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a
+          href={primaryCta.href}
+          target={primaryCta.external ? '_blank' : undefined}
+          rel={primaryCta.external ? 'noopener noreferrer' : undefined}
+          class="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-6 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        >
+          {primaryCta.label}
+        </a>
+        <a
+          href="#contact"
+          class="inline-flex min-h-11 items-center justify-center rounded-lg border border-border-strong bg-surface px-6 text-sm font-medium text-ink transition-colors hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        >
+          {t.caseStudy.messageBtn}
+        </a>
+      </div>
+    </section>
+
+    <!-- Case Study Body: Sticky Index + Content -->
+    <section class="mx-auto max-w-[1320px] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+        <!-- Left Sticky Index -->
+        <aside class="lg:col-span-4">
+          <div class="space-y-5 lg:sticky lg:top-24">
+            <nav aria-label={t.caseStudy.indexTitle} class="rounded-2xl border border-border bg-surface p-5">
+              <p class="font-mono text-[11px] font-medium tracking-wider text-text-muted">
+                {t.caseStudy.indexTitle}
+              </p>
+              <ul class="mt-3 space-y-2.5">
+                {t.caseStudy.indexItems.map((item) => (
+                  <li>
+                    <a
+                      href={`#${item.id}`}
+                      class="flex items-center gap-3 text-sm text-text-secondary transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                    >
+                      <span class="font-mono text-xs text-accent-text">{item.num}</span>
+                      <span>{item.label}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            {project.access === 'private' && (
+              <div class="rounded-2xl border border-border bg-evidence-bg p-5">
+                <p class="font-mono text-[11px] font-semibold tracking-wider text-ink">
+                  {t.caseStudy.confidentialityTitle}
+                </p>
+                <p class="mt-2 text-xs leading-relaxed text-text-secondary">
+                  {t.caseStudy.confidentialityBody}
+                </p>
+              </div>
+            )}
+
+            <div class="rounded-2xl border border-border bg-surface p-5">
+              <p class="font-mono text-[11px] font-medium tracking-wider text-text-muted">
+                {t.caseStudy.scopeTitle}
+              </p>
+              <p class="mt-2 text-sm font-semibold text-ink">{project.name}</p>
+              <p class="mt-1 font-mono text-xs text-text-secondary" dir="ltr">
+                {project.card.technologies.join(' · ')}
+              </p>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Body Column -->
+        <div class="space-y-12 lg:col-span-8">
+          <!-- 01 Problem & Why It Mattered -->
+          <section id="problem">
+            <h2 class="font-mono text-xs font-semibold tracking-wider text-accent-text sm:text-sm">
+              {t.caseStudy.sections.s1}
+            </h2>
+            <div class="mt-4 space-y-4 text-base leading-relaxed text-text-secondary sm:text-lg">
+              <p>{cs.problem}</p>
+              {cs.whyItMattered && <p>{cs.whyItMattered}</p>}
+              {cs.solution && <p class="text-ink">{cs.solution}</p>}
+            </div>
+          </section>
+
+          <!-- 02 Evidence & Screenshots -->
+          {project.media.length > 0 && (
+            <section id="media">
+              <h2 class="font-mono text-xs font-semibold tracking-wider text-accent-text sm:text-sm">
+                {t.caseStudy.sections.s2}
+              </h2>
+
+              <div class="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                {project.media.map((item, idx) => {
+                  const mediaSrc = item.src.startsWith('/') ? item.src : `/${item.src}`;
+                  return (
+                    <figure class="overflow-hidden rounded-2xl border border-border bg-evidence-bg p-3">
+                      <div class="mb-2.5 flex items-center justify-between gap-2">
+                        <span class="truncate font-mono text-[11px] text-text-muted">
+                          fig {String(idx + 1).padStart(2, '0')} — {item.caption ?? item.alt}
+                        </span>
+                        <button
+                          type="button"
+                          data-lightbox-index={idx}
+                          class="shrink-0 font-mono text-[11px] font-medium text-accent-text hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                        >
+                          {t.caseStudy.sections.zoomLabel}
+                        </button>
+                      </div>
+
+                      <button
+                        type="button"
+                        data-lightbox-index={idx}
+                        aria-label={`${t.caseStudy.sections.zoomLabel}: ${item.alt}`}
+                        class="group relative block w-full overflow-hidden rounded-xl border border-border bg-surface text-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                      >
+                        <img
+                          src={mediaSrc}
+                          alt={item.alt}
+                          width="1200"
+                          height="750"
+                          loading="lazy"
+                          decoding="async"
+                          class="aspect-[16/10] w-full object-cover object-top transition-transform duration-200 group-hover:scale-[1.02]"
+                        />
+                        {item.type === 'diagram' && (
+                          <span class="absolute top-2.5 end-2.5 rounded bg-ink/85 px-2 py-0.5 font-mono text-[10px] font-medium text-bg">
+                            {t.caseStudy.sections.diagramBadge}
+                          </span>
+                        )}
+                      </button>
+
+                      <figcaption class="mt-2.5 text-xs leading-relaxed text-text-secondary">
+                        {item.alt}
+                      </figcaption>
+                    </figure>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+
+          <!-- 03 My Role & What I Built -->
+          <section id="role">
+            <h2 class="font-mono text-xs font-semibold tracking-wider text-accent-text sm:text-sm">
+              {t.caseStudy.sections.s3}
+            </h2>
+
+            <div class="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div class="rounded-2xl border border-border bg-surface p-5 sm:p-6">
+                <p class="font-mono text-[11px] font-medium text-accent-text">
+                  {t.caseStudy.sections.s3RoleEyebrow}
+                </p>
+                <h3 class="mt-1.5 text-lg font-semibold text-ink">
+                  {t.caseStudy.sections.s3RoleTitle}
+                </h3>
+                <p class="mt-3 text-sm leading-relaxed text-text-secondary sm:text-base">
+                  {cs.myRole}
+                </p>
+              </div>
+
+              <div class="rounded-2xl border border-border bg-surface p-5 sm:p-6">
+                <p class="font-mono text-[11px] font-medium text-accent-text">
+                  {t.caseStudy.sections.s3BuiltEyebrow}
+                </p>
+                <h3 class="mt-1.5 text-lg font-semibold text-ink">
+                  {t.caseStudy.sections.s3BuiltTitle}
+                </h3>
+                <p class="mt-3 text-sm leading-relaxed text-text-secondary sm:text-base">
+                  {cs.whatIBuilt}
+                </p>
+              </div>
+            </div>
+
+            {cs.challenges && (
+              <div class="mt-5 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+                <p class="text-sm leading-relaxed text-text-secondary sm:text-base">
+                  {cs.challenges}
+                </p>
+              </div>
+            )}
+          </section>
+
+          <!-- 04 Key Engineering Decisions -->
+          <section id="decisions">
+            <h2 class="font-mono text-xs font-semibold tracking-wider text-accent-text sm:text-sm">
+              {t.caseStudy.sections.s4}
+            </h2>
+
+            <div class="mt-4 space-y-4">
+              {cs.decisions.map((dec) => (
+                <article class="rounded-2xl border border-border bg-surface p-5 sm:p-6">
+                  <p class="font-mono text-[11px] font-medium text-accent-text">
+                    {t.caseStudy.sections.s4Eyebrow}
+                  </p>
+                  <h3 class="mt-1.5 border-b border-border pb-3 text-lg font-semibold text-ink">
+                    {dec.title}
+                  </h3>
+
+                  <div class="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <div>
+                      <p class="font-mono text-[11px] font-medium text-accent-text">
+                        {t.caseStudy.sections.s4Problem}
+                      </p>
+                      <p class="mt-1.5 text-sm leading-relaxed text-text-secondary">
+                        {dec.problem}
+                      </p>
+                    </div>
+                    <div>
+                      <p class="font-mono text-[11px] font-medium text-accent-text">
+                        {t.caseStudy.sections.s4ChoiceTradeoff}
+                      </p>
+                      <p class="mt-1.5 text-sm leading-relaxed text-text-secondary">
+                        {dec.choice} — {dec.tradeoff}
+                      </p>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <!-- 05 Outcome & Evidence -->
+          <section id="outcome">
+            <h2 class="font-mono text-xs font-semibold tracking-wider text-accent-text sm:text-sm">
+              {t.caseStudy.sections.s5}
+            </h2>
+
+            <div class="mt-4 rounded-2xl border border-border border-s-4 border-s-accent bg-surface p-5 sm:p-6">
+              <p class="font-mono text-[11px] font-medium text-accent-text">
+                {t.caseStudy.sections.s5OutcomeEyebrow}
+              </p>
+              {cs.outcome && (
+                <p class="mt-2 text-base leading-relaxed text-ink">
+                  {cs.outcome}
+                </p>
+              )}
+              <p class="mt-4 font-mono text-xs leading-relaxed text-text-muted">
+                {t.caseStudy.sections.s5EvidenceLabel} {cs.evidence}
+              </p>
+
+              {cs.metrics && cs.metrics.length > 0 && (
+                <ul class="mt-4 grid grid-cols-1 gap-3 border-t border-border pt-4 sm:grid-cols-2">
+                  {cs.metrics.map((metric) => (
+                    <li class="rounded-lg bg-evidence-bg px-3.5 py-2.5 text-xs text-ink">
+                      {typeof metric === 'string' ? (
+                        metric
+                      ) : (
+                        <span>
+                          <strong class="font-mono text-accent-text">{metric.value}</strong> · {metric.label}
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </section>
+
+          <!-- Bottom Navigation -->
+          <div class="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6 text-sm font-medium">
+            <a
+              href={`/${locale}/work/`}
+              class="text-text-secondary hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
+            >
+              {t.caseStudy.backToAll}
+            </a>
+
+            {nextProject && nextProject.slug !== project.slug && (
+              <a
+                href={`/${locale}/work/${nextProject.slug}/`}
+                class="text-accent-text hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
+              >
+                {t.caseStudy.nextProjectPrefix}{nextProject.name}{' '}
+                <span class="inline-block rtl:rotate-180" aria-hidden="true">→</span>
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <MediaLightbox locale={locale} projectName={project.name} items={project.media} />
+  <ContactSection locale={locale} contact={site.contact} projectName={project.name} />
+  <FloatingWhatsApp locale={locale} whatsapp={site.contact.whatsapp} />
+</BaseLayout>

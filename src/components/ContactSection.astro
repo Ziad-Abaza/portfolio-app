@@ -1,0 +1,292 @@
+---
+import { getMessages, type Locale } from '../i18n';
+
+interface SiteContact {
+  whatsapp?: string | null;
+  email: string;
+  github?: string | null;
+  linkedin?: string | null;
+}
+
+interface Props {
+  locale: Locale;
+  contact: SiteContact;
+  projectName?: string;
+}
+
+const { locale, contact, projectName } = Astro.props;
+const t = getMessages(locale);
+
+const heading = projectName
+  ? `${t.contact.titleCaseStudyPrefix}${projectName}${t.contact.titleCaseStudySuffix}`
+  : t.contact.title;
+
+const subheading = projectName ? t.contact.subtitleCaseStudy : t.contact.subtitle;
+
+const placeholder = projectName
+  ? locale === 'ar'
+    ? `مرحباً زياد، أود طلب جولة توضيحية لمشروع ${projectName}...`
+    : `Hi Ziad, I'd like to request a walkthrough of ${projectName}...`
+  : t.contact.fieldPlaceholder;
+
+const formattedWhatsapp = contact.whatsapp
+  ? `+${contact.whatsapp.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})$/, '$1 $2 $3 $4')}`
+  : null;
+
+const linkedinLabel = contact.linkedin
+  ? contact.linkedin.replace(/^https?:\/\/(www\.)?linkedin\.com/, '')
+  : null;
+
+const githubLabel = contact.github
+  ? contact.github.replace(/^https?:\/\/(www\.)?/, '')
+  : null;
+
+const homeBase = `/${locale}/`;
+const workBase = `/${locale}/work/`;
+---
+
+<section id="contact" class="dark-section bg-bg text-text">
+  <div class="mx-auto max-w-[1320px] px-5 pt-16 pb-10 sm:px-8 lg:px-12 lg:pt-20">
+    <!-- Section Header -->
+    <div class="flex items-baseline gap-3">
+      <span class="font-mono text-sm font-medium text-accent-text">{t.contact.num}</span>
+      <h2 class="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+        {heading}
+      </h2>
+    </div>
+    <p class="mt-2 max-w-2xl text-base text-text-secondary sm:text-lg">
+      {subheading}
+    </p>
+
+    <!-- Two-column Contact Grid -->
+    <div class="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+      <!-- Left: Message Composer -->
+      <div class="lg:col-span-6">
+        <label for="contact-message" class="block text-sm font-medium text-ink">
+          {t.contact.fieldLabel}
+        </label>
+        <textarea
+          id="contact-message"
+          rows="5"
+          placeholder={placeholder}
+          class="mt-2 w-full rounded-lg border border-border-strong bg-surface px-4 py-3 text-sm text-ink placeholder:text-text-muted focus:border-focus focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        ></textarea>
+
+        <!-- Intent Chips -->
+        <div class="mt-3 flex flex-wrap gap-2" role="group" aria-label={t.contact.fieldLabel}>
+          {t.contact.chips.map((chip, idx) => (
+            <button
+              type="button"
+              data-intent-chip
+              data-template={chip.template}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class:list={[
+                'min-h-10 rounded-lg border px-3.5 py-2 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
+                idx === 0
+                  ? 'border-accent bg-accent text-on-accent'
+                  : 'border-border-strong bg-surface text-ink hover:bg-surface-alt',
+              ]}
+            >
+              {chip.label}
+            </button>
+          ))}
+        </div>
+
+        <p class="mt-3 text-xs text-text-muted">
+          {t.contact.fieldNote}
+        </p>
+      </div>
+
+      <!-- Right: Action Buttons & Direct Channels -->
+      <div class="lg:col-span-6">
+        <div class="space-y-3">
+          {contact.whatsapp && (
+            <button
+              id="contact-whatsapp-btn"
+              type="button"
+              data-whatsapp-number={contact.whatsapp}
+              data-default-msg={t.contact.chips[0].template}
+              class="flex min-h-12 w-full items-center justify-center rounded-lg bg-whatsapp px-6 text-sm font-semibold text-on-whatsapp transition-colors hover:bg-whatsapp-hover active:bg-whatsapp-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            >
+              {t.contact.btnWhatsapp}
+            </button>
+          )}
+
+          <button
+            id="contact-email-btn"
+            type="button"
+            data-email-address={contact.email}
+            data-default-msg={t.contact.chips[0].template}
+            class="flex min-h-12 w-full items-center justify-center rounded-lg bg-accent px-6 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover active:bg-accent-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          >
+            {t.contact.btnEmail}
+          </button>
+        </div>
+
+        <!-- Direct Channels Table -->
+        <div class="mt-7 border-t border-border pt-5 font-mono text-xs sm:text-sm">
+          <div class="flex items-center justify-between gap-3 py-2">
+            <span class="w-20 shrink-0 text-text-muted">{t.contact.channels.email}</span>
+            <span class="min-w-0 flex-1 truncate text-ink" dir="ltr">{contact.email}</span>
+            <button
+              id="copy-email-btn"
+              type="button"
+              data-copy-value={contact.email}
+              data-copy-label={t.contact.channels.copy}
+              data-copied-label={t.a11y.copied}
+              class="shrink-0 text-accent-text hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            >
+              {t.contact.channels.copy}
+            </button>
+          </div>
+
+          {contact.whatsapp && formattedWhatsapp && (
+            <div class="flex items-center justify-between gap-3 py-2">
+              <span class="w-20 shrink-0 text-text-muted">{t.contact.channels.whatsapp}</span>
+              <span class="min-w-0 flex-1 truncate text-ink" dir="ltr">{formattedWhatsapp}</span>
+              <a
+                href={`https://wa.me/${contact.whatsapp}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="shrink-0 text-accent-text hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >
+                {t.contact.channels.open}
+              </a>
+            </div>
+          )}
+
+          {contact.linkedin && linkedinLabel && (
+            <div class="flex items-center justify-between gap-3 py-2">
+              <span class="w-20 shrink-0 text-text-muted">{t.contact.channels.linkedin}</span>
+              <span class="min-w-0 flex-1 truncate text-ink" dir="ltr">{linkedinLabel}</span>
+              <a
+                href={contact.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="shrink-0 text-accent-text hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >
+                {t.contact.channels.open}
+              </a>
+            </div>
+          )}
+
+          {contact.github && githubLabel && (
+            <div class="flex items-center justify-between gap-3 py-2">
+              <span class="w-20 shrink-0 text-text-muted">{t.contact.channels.github}</span>
+              <span class="min-w-0 flex-1 truncate text-ink" dir="ltr">{githubLabel}</span>
+              <a
+                href={contact.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="shrink-0 text-accent-text hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >
+                {t.contact.channels.open}
+              </a>
+            </div>
+          )}
+        </div>
+
+        <div id="contact-live-region" class="sr-only" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <!-- Footer Bar -->
+    <footer class="mt-14 flex flex-col items-start justify-between gap-4 border-t border-border pt-6 sm:flex-row sm:items-center">
+      <a
+        href={homeBase}
+        class="font-mono text-sm font-semibold text-ink hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      >
+        {t.footer.brand}
+      </a>
+
+      <nav aria-label={t.a11y.primaryNav} class="flex flex-wrap items-center gap-6 text-xs text-text-secondary sm:text-sm">
+        <a href={workBase} class="hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+          {t.nav.work}
+        </a>
+        <a href={`${homeBase}#experience`} class="hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+          {t.nav.experience}
+        </a>
+        <a href={`${homeBase}#about`} class="hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+          {t.nav.about}
+        </a>
+        <a href="#contact" class="hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
+          {t.nav.contact}
+        </a>
+      </nav>
+
+      <p class="font-mono text-xs text-text-muted">
+        {t.footer.fine}
+      </p>
+    </footer>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var textarea = document.getElementById('contact-message');
+    var chips = document.querySelectorAll('[data-intent-chip]');
+    var waBtn = document.getElementById('contact-whatsapp-btn');
+    var emailBtn = document.getElementById('contact-email-btn');
+    var copyBtn = document.getElementById('copy-email-btn');
+    var liveRegion = document.getElementById('contact-live-region');
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        chips.forEach(function (c) {
+          c.setAttribute('aria-pressed', 'false');
+          c.classList.remove('border-accent', 'bg-accent', 'text-on-accent');
+          c.classList.add('border-border-strong', 'bg-surface', 'text-ink');
+        });
+        chip.setAttribute('aria-pressed', 'true');
+        chip.classList.remove('border-border-strong', 'bg-surface', 'text-ink');
+        chip.classList.add('border-accent', 'bg-accent', 'text-on-accent');
+
+        var tpl = chip.getAttribute('data-template');
+        if (textarea && tpl) {
+          textarea.value = tpl;
+          textarea.focus();
+        }
+      });
+    });
+
+    if (waBtn) {
+      waBtn.addEventListener('click', function () {
+        var number = waBtn.getAttribute('data-whatsapp-number');
+        var fallback = waBtn.getAttribute('data-default-msg') || '';
+        var text = (textarea && textarea.value.trim()) ? textarea.value.trim() : fallback;
+        if (number) {
+          window.open('https://wa.me/' + number + '?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
+        }
+      });
+    }
+
+    if (emailBtn) {
+      emailBtn.addEventListener('click', function () {
+        var email = emailBtn.getAttribute('data-email-address');
+        var fallback = emailBtn.getAttribute('data-default-msg') || '';
+        var body = (textarea && textarea.value.trim()) ? textarea.value.trim() : fallback;
+        if (email) {
+          window.location.href = 'mailto:' + email + '?subject=' + encodeURIComponent('Portfolio inquiry') + '&body=' + encodeURIComponent(body);
+        }
+      });
+    }
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var val = copyBtn.getAttribute('data-copy-value');
+        var copyLabel = copyBtn.getAttribute('data-copy-label') || 'copy';
+        var copiedLabel = copyBtn.getAttribute('data-copied-label') || 'Copied!';
+        if (!val) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(function () {
+            copyBtn.textContent = copiedLabel;
+            if (liveRegion) liveRegion.textContent = copiedLabel;
+            setTimeout(function () {
+              copyBtn.textContent = copyLabel;
+            }, 2000);
+          });
+        }
+      });
+    }
+  })();
+</script>

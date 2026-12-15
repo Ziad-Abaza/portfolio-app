@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from './Navbar.astro';
+import { getMessages, type Locale } from '../i18n';
+import { getProjects, getSiteConfig } from '../lib/content';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getMessages(locale);
+
+const [site, projects] = await Promise.all([
+  getSiteConfig(locale),
+  getProjects(locale),
+]);
+
+const featuredProjects = projects
+  .filter((p) => p.featuredRank != null)
+  .sort((a, b) => (a.featuredRank ?? 99) - (b.featuredRank ?? 99));
+---
+
+<BaseLayout
+  locale={locale}
+  title={t.notFound.title}
+  description={t.notFound.description}
+>
+  <div class="flex min-h-screen flex-col">
+    <Navbar
+      locale={locale}
+      activeNav="home"
+      currentPath={`/${locale}/404/`}
+      totalProjects={projects.length}
+      featuredCaseStudies={featuredProjects.map((p) => ({
+        slug: p.slug,
+        name: p.name,
+        access: p.access,
+      }))}
+      cvPath={site.cvPath}
+      contact={site.contact}
+    />
+
+    <main id="main-content" class="flex-1">
+      <section class="mx-auto max-w-[1320px] px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
+        <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
+          <!-- Left: 404 Message & Actions -->
+          <div class="lg:col-span-6">
+            <p class="font-mono text-xs font-medium tracking-[0.14em] text-accent-text sm:text-sm">
+              {t.notFound.eyebrow}
+            </p>
+            <h1 class="mt-3 text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
+              {t.notFound.heading}
+            </h1>
+            <p class="mt-4 max-w-lg text-base leading-relaxed text-text-secondary sm:text-lg">
+              {t.notFound.body}
+            </p>
+
+            <div class="mt-7 flex flex-wrap items-center gap-3.5">
+              <a
+                href={`/${locale}/`}
+                class="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-6 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >
+                {t.notFound.btnHome}
+              </a>
+              <a
+                href={`/${locale}/work/`}
+                class="inline-flex min-h-11 items-center justify-center rounded-lg border border-border-strong bg-surface px-6 text-sm font-medium text-ink transition-colors hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >
+                {t.notFound.btnWork}
+              </a>
+              <a
+                href={`/${locale}/#contact`}
+                class="inline-flex min-h-11 items-center px-2 font-mono text-xs font-medium text-accent-text hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >
+                {t.notFound.linkContact}
+              </a>
+            </div>
+
+            <!-- Diagnostic Trace -->
+            <div class="mt-10 rounded-xl border border-border bg-evidence-bg p-4">
+              <p class="font-mono text-[11px] font-medium text-text-muted">
+                {t.notFound.traceLabel}
+              </p>
+              <div class="mt-2.5 flex flex-wrap items-center gap-2 font-mono text-xs">
+                <span id="trace-path" class="rounded border border-border bg-surface px-2.5 py-1 text-ink" dir="ltr">
+                  GET /unknown-route
+                </span>
+                <span class="inline-block text-accent-text rtl:rotate-180" aria-hidden="true">→</span>
+                <span class="rounded border border-border bg-surface px-2.5 py-1 text-ink">
+                  {t.notFound.traceRouter}
+                </span>
+                <span class="inline-block text-accent-text rtl:rotate-180" aria-hidden="true">→</span>
+                <span class="rounded bg-ink px-2.5 py-1 font-medium text-bg">
+                  {t.notFound.traceFallback}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Route Map Card -->
+          <div class="lg:col-span-6">
+            <div class="overflow-hidden rounded-2xl border border-border bg-surface">
+              <div class="flex items-center gap-3 border-b border-border bg-evidence-bg px-4 py-3">
+                <div class="flex items-center gap-1.5" aria-hidden="true">
+                  <span class="h-2.5 w-2.5 rounded-full bg-[#EF4444]"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-[#F59E0B]"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-[#22C55E]"></span>
+                </div>
+                <span class="font-mono text-xs text-text-muted">{t.notFound.routeMapHeader}</span>
+              </div>
+
+              <ul class="divide-y divide-border">
+                {t.notFound.routes.map((route) => (
+                  <li>
+                    <a
+                      href={route.path}
+                      class="flex items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-focus"
+                    >
+                      <span class="font-mono text-xs font-medium text-accent-text sm:text-sm" dir="ltr">
+                        {route.path}
+                      </span>
+                      <span class="flex-1 text-xs text-text-secondary sm:text-sm">
+                        {route.desc}
+                      </span>
+                      <span class="flex items-center gap-2.5">
+                        {route.badge && (
+                          <span class="rounded bg-tag-bg px-2 py-0.5 font-mono text-[11px] text-text-secondary">
+                            {route.badge}
+                          </span>
+                        )}
+                        <span class="inline-block text-text-muted rtl:rotate-180" aria-hidden="true">→</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+
+              <div class="border-t border-border bg-bg/50 px-5 py-3 font-mono text-xs text-text-muted">
+                {t.notFound.routeMapTip}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Compact Footer -->
+    <footer class="dark-section bg-bg text-text">
+      <div class="mx-auto flex max-w-[1320px] flex-col items-start justify-between gap-4 px-5 py-6 sm:flex-row sm:items-center sm:px-8 lg:px-12">
+        <a href={`/${locale}/`} class="font-mono text-sm font-semibold text-ink hover:text-accent-text">
+          {t.footer.brand}
+        </a>
+        <nav aria-label={t.a11y.primaryNav} class="flex flex-wrap gap-6 text-xs text-text-secondary sm:text-sm">
+          <a href={`/${locale}/work/`} class="hover:text-ink">{t.nav.work}</a>
+          <a href={`/${locale}/#experience`} class="hover:text-ink">{t.nav.experience}</a>
+          <a href={`/${locale}/#about`} class="hover:text-ink">{t.nav.about}</a>
+          <a href={`/${locale}/#contact`} class="hover:text-ink">{t.nav.contact}</a>
+        </nav>
+        <p class="font-mono text-xs text-text-muted">{t.footer.fine}</p>
+      </div>
+    </footer>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var el = document.getElementById('trace-path');
+      if (!el || !window.location) return;
+      var params = new URLSearchParams(window.location.search);
+      var from = params.get('from');
+      var path = from || window.location.pathname;
+      if (path) {
+        el.textContent = 'GET ' + path;
+      }
+    })();
+  </script>
+</BaseLayout>

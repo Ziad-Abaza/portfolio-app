@@ -1,0 +1,192 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Navbar from '../../../components/Navbar.astro';
+import ProjectCard from '../../../components/ProjectCard.astro';
+import ContactSection from '../../../components/ContactSection.astro';
+import FloatingWhatsApp from '../../../components/FloatingWhatsApp.astro';
+import {
+  getMessages,
+  LOCALES,
+  type Locale,
+} from '../../../i18n';
+import {
+  getProjects,
+  getSiteConfig,
+} from '../../../lib/content';
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({
+    params: { locale },
+  }));
+}
+
+const locale = Astro.params.locale as Locale;
+const t = getMessages(locale);
+
+const [site, projects] = await Promise.all([
+  getSiteConfig(locale),
+  getProjects(locale),
+]);
+
+const featuredProjects = projects
+  .filter((p) => p.featuredRank != null)
+  .sort((a, b) => (a.featuredRank ?? 99) - (b.featuredRank ?? 99));
+
+const layerOrder: Array<'api' | 'interface' | 'hardware' | 'model'> = [
+  'api',
+  'interface',
+  'hardware',
+  'model',
+];
+
+const layerCounts = layerOrder
+  .map((layer) => ({
+    key: layer,
+    label: t.hero.layers[layer],
+    count: projects.filter((p) => p.card.layers.includes(layer)).length,
+  }))
+  .filter((item) => item.count > 0);
+---
+
+<BaseLayout
+  locale={locale}
+  title={t.workPage.title}
+  description={t.workPage.description}
+>
+  <Navbar
+    locale={locale}
+    activeNav="work"
+    currentPath={`/${locale}/work/`}
+    totalProjects={projects.length}
+    featuredCaseStudies={featuredProjects.map((p) => ({
+      slug: p.slug,
+      name: p.name,
+      access: p.access,
+    }))}
+    cvPath={site.cvPath}
+    contact={site.contact}
+  />
+
+  <main id="main-content">
+    <section class="mx-auto max-w-[1320px] px-5 pt-10 pb-16 sm:px-8 sm:pt-14 lg:px-12 lg:pb-20">
+      <p class="font-mono text-xs font-medium tracking-[0.14em] text-accent-text sm:text-sm">
+        {t.workPage.eyebrowPrefix}{String(projects.length).padStart(2, '0')}{t.workPage.eyebrowSuffix}
+      </p>
+
+      <h1 class="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl lg:text-5xl">
+        {t.workPage.heading}
+      </h1>
+
+      <p class="mt-3 max-w-2xl text-base text-text-secondary sm:text-lg">
+        {t.workPage.subtitle}
+      </p>
+
+      <!-- Filter Bar -->
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6">
+        <div
+          class="flex flex-wrap items-center gap-2.5"
+          role="group"
+          aria-label={t.a11y.filterProjects}
+        >
+          <button
+            type="button"
+            data-layer-filter="all"
+            aria-pressed="true"
+            class="min-h-10 rounded-lg border border-ink bg-ink px-4 py-2 font-mono text-xs font-medium text-bg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          >
+            ✓ {t.workPage.filterAll} ({projects.length})
+          </button>
+
+          {layerCounts.map((item) => (
+            <button
+              type="button"
+              data-layer-filter={item.key}
+              aria-pressed="false"
+              class="min-h-10 rounded-lg border border-border-strong bg-surface px-4 py-2 font-mono text-xs font-medium text-ink transition-colors hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            >
+              {item.label} ({item.count})
+            </button>
+          ))}
+        </div>
+
+        <p
+          id="work-filter-count"
+          aria-live="polite"
+          data-prefix={t.workPage.showingPrefix}
+          data-mid={t.workPage.showingMid}
+          data-suffix={t.workPage.showingSuffix}
+          data-total={projects.length}
+          class="font-mono text-xs text-text-muted"
+        >
+          {t.workPage.showingPrefix}{projects.length}{t.workPage.showingMid}{projects.length}{t.workPage.showingSuffix}
+        </p>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="work-grid" class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+        {projects.map((project) => (
+          <ProjectCard locale={locale} project={project} />
+        ))}
+      </div>
+
+      <p
+        id="work-empty-state"
+        class="mt-10 hidden rounded-xl border border-border bg-surface p-8 text-center text-sm text-text-secondary"
+      >
+        {t.workPage.emptyState}
+      </p>
+    </section>
+  </main>
+
+  <ContactSection locale={locale} contact={site.contact} />
+  <FloatingWhatsApp locale={locale} whatsapp={site.contact.whatsapp} />
+
+  <script is:inline>
+    (function () {
+      var filterBtns = document.querySelectorAll('[data-layer-filter]');
+      var cards = document.querySelectorAll('#work-grid [data-project-card]');
+      var countEl = document.getElementById('work-filter-count');
+      var emptyEl = document.getElementById('work-empty-state');
+
+      function applyFilter(layer) {
+        filterBtns.forEach(function (btn) {
+          var isSelected = btn.getAttribute('data-layer-filter') === layer;
+          btn.setAttribute('aria-pressed', String(isSelected));
+          if (isSelected) {
+            btn.classList.remove('border-border-strong', 'bg-surface', 'text-ink');
+            btn.classList.add('border-ink', 'bg-ink', 'text-bg');
+          } else {
+            btn.classList.remove('border-ink', 'bg-ink', 'text-bg');
+            btn.classList.add('border-border-strong', 'bg-surface', 'text-ink');
+          }
+        });
+
+        var visible = 0;
+        cards.forEach(function (card) {
+          var layers = (card.getAttribute('data-layers') || '').split(',');
+          var show = layer === 'all' || layers.indexOf(layer) !== -1;
+          card.classList.toggle('hidden', !show);
+          if (show) visible++;
+        });
+
+        if (countEl) {
+          var prefix = countEl.getAttribute('data-prefix') || '';
+          var mid = countEl.getAttribute('data-mid') || '';
+          var suffix = countEl.getAttribute('data-suffix') || '';
+          var total = countEl.getAttribute('data-total') || '';
+          countEl.textContent = prefix + visible + mid + total + suffix;
+        }
+        if (emptyEl) {
+          emptyEl.classList.toggle('hidden', visible > 0);
+        }
+      }
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var layer = btn.getAttribute('data-layer-filter') || 'all';
+          applyFilter(layer);
+        });
+      });
+    })();
+  </script>
+</BaseLayout>
