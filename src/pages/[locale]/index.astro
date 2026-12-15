@@ -209,22 +209,33 @@ const personJsonLd = {
               {t.hero.pipelineTitle}
             </p>
 
-            <ol class="relative mt-6 space-y-6 ps-7 before:absolute before:inset-y-2.5 before:start-[4.5px] before:w-px before:bg-border">
-              {t.hero.pipelineNodes.map((node) => (
-                <li class="relative grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-baseline gap-4">
-                  <span
-                    class="absolute -start-7 top-1/2 h-2.5 w-2.5 -translate-y-1/2 rotate-45 bg-accent"
-                    aria-hidden="true"
-                  ></span>
-                  <span class="text-sm font-semibold text-ink">
-                    {node.label}
-                  </span>
-                  <span class="font-mono text-[11px] text-text-muted">
-                    {node.stack}
-                  </span>
-                </li>
-              ))}
-            </ol>
+            <div class="pipeline-spine relative mt-6 before:absolute before:inset-y-2.5 before:start-[4.5px] before:w-px before:bg-border">
+              <span
+                class="pointer-events-none absolute inset-y-2.5 start-[4.5px] w-px overflow-hidden"
+                aria-hidden="true"
+              >
+                <span class="pipeline-signal-beam absolute inset-0 block h-full w-full"></span>
+              </span>
+              <ol class="space-y-6 ps-7">
+                {t.hero.pipelineNodes.map((node, idx) => (
+                  <li
+                    class="pipeline-row group relative grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-baseline gap-4"
+                    style={`--node-idx: ${idx};`}
+                  >
+                    <span
+                      class="pipeline-diamond absolute -start-7 top-1/2 h-2.5 w-2.5 -translate-y-1/2 rotate-45 bg-accent"
+                      aria-hidden="true"
+                    ></span>
+                    <span class="text-sm font-semibold text-ink transition-transform duration-200 ease-out group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5">
+                      {node.label}
+                    </span>
+                    <span class="font-mono text-[11px] text-text-muted transition-colors duration-200 group-hover:text-ink">
+                      {node.stack}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
 
             <p class="mt-6 font-mono text-[11px] text-text-muted">
               {t.hero.pipelineFootnote}
@@ -243,17 +254,25 @@ const personJsonLd = {
                   <>
                     <li
                       class:list={[
-                        'flex h-10 items-center justify-center rounded font-mono text-[10px] min-[375px]:text-[11px]',
+                        'pipeline-mobile-node flex h-10 items-center justify-center rounded font-mono text-[10px] transition-colors duration-200 min-[375px]:text-[11px]',
                         isLast
                           ? 'shrink-0 bg-accent px-2.5 font-medium text-on-accent min-[375px]:px-3'
-                          : 'min-w-0 flex-1 border border-border bg-surface px-1.5 text-ink',
+                          : 'min-w-0 flex-1 border border-border bg-surface px-1.5 text-ink hover:border-accent',
                       ]}
+                      style={`--node-idx: ${idx};`}
                     >
                       {node.mobileLabel}
                     </li>
                     {!isLast && (
                       <li class="shrink-0 text-sm text-accent-text" aria-hidden="true">
-                        <span class="inline-block rtl:rotate-180">→</span>
+                        <span class="inline-block rtl:rotate-180">
+                          <span
+                            class="pipeline-mobile-arrow inline-block"
+                            style={`--node-idx: ${idx};`}
+                          >
+                            →
+                          </span>
+                        </span>
                       </li>
                     )}
                   </>
@@ -345,10 +364,10 @@ const personJsonLd = {
             id="cap-prev"
             type="button"
             aria-label={t.a11y.previousSlide}
-            class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border-strong bg-surface text-ink transition-colors hover:border-accent hover:bg-surface-alt hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            class="group flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border-strong bg-surface text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:bg-surface-alt hover:text-accent-text active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           >
             <svg
-              class="h-5 w-5 rtl:rotate-180"
+              class="h-5 w-5 transition-transform duration-200 group-hover:-translate-x-0.5 rtl:rotate-180 rtl:group-hover:translate-x-0.5"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -361,42 +380,46 @@ const personJsonLd = {
             </svg>
           </button>
 
-          <div id="cap-track" class="relative grid flex-1 grid-cols-[repeat(3,minmax(0,1fr))] items-stretch gap-5">
-            {t.capabilities.items.map((item, idx) => (
-              <article
-                data-cap-slide={idx}
-                class:list={[
-                  'flex h-full min-w-0 flex-col justify-between rounded-2xl border bg-surface p-6 transition-colors',
-                  idx > 2 ? 'hidden' : '',
-                  idx === 1 ? 'border-border-strong shadow-md' : 'border-border opacity-90',
-                ]}
-              >
-                <div>
-                  <div class="flex items-center justify-between">
-                    <span class="font-mono text-xs text-text-muted">{item.num}</span>
-                    <span class="font-mono text-xs text-accent-text" aria-hidden="true">{'{ / }'}</span>
+          <div id="cap-viewport" class="relative -my-3 flex-1 overflow-hidden py-3">
+            <div id="cap-track" class="relative flex items-stretch gap-5 will-change-transform">
+              {t.capabilities.items.map((item, idx) => (
+                <article
+                  data-cap-slide={idx}
+                  class:list={[
+                    'group flex min-w-0 shrink-0 basis-[calc((100%-2.5rem)/3)] flex-col justify-between rounded-2xl border bg-surface p-6 transition-[transform,border-color,box-shadow,opacity] duration-400 ease-out hover:-translate-y-1 hover:border-accent/70 hover:shadow-lg',
+                    idx > 2 ? 'hidden' : '',
+                    idx === 1
+                      ? 'scale-100 border-border-strong opacity-100 shadow-lg ring-1 ring-accent/20'
+                      : 'scale-[0.97] border-border opacity-80 hover:opacity-100',
+                  ]}
+                >
+                  <div>
+                    <div class="flex items-center justify-between">
+                      <span class="font-mono text-xs text-text-muted">{item.num}</span>
+                      <span class="font-mono text-xs text-accent-text transition-transform duration-200 group-hover:scale-110" aria-hidden="true">{'{ / }'}</span>
+                    </div>
+                    <h3 class="mt-4 text-lg font-semibold text-ink">{item.title}</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-text-secondary">{item.body}</p>
+                    <ul class="mt-4 space-y-1.5 font-mono text-xs text-text-muted">
+                      {item.bullets.map((b) => (
+                        <li>· {b}</li>
+                      ))}
+                    </ul>
                   </div>
-                  <h3 class="mt-4 text-lg font-semibold text-ink">{item.title}</h3>
-                  <p class="mt-2 text-sm leading-relaxed text-text-secondary">{item.body}</p>
-                  <ul class="mt-4 space-y-1.5 font-mono text-xs text-text-muted">
-                    {item.bullets.map((b) => (
-                      <li>· {b}</li>
-                    ))}
-                  </ul>
-                </div>
-                <p class="mt-5 font-mono text-xs text-accent-text">{item.proof}</p>
-              </article>
-            ))}
+                  <p class="mt-5 font-mono text-xs text-accent-text">{item.proof}</p>
+                </article>
+              ))}
+            </div>
           </div>
 
           <button
             id="cap-next"
             type="button"
             aria-label={t.a11y.nextSlide}
-            class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border-strong bg-surface text-ink transition-colors hover:border-accent hover:bg-surface-alt hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            class="group flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border-strong bg-surface text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:bg-surface-alt hover:text-accent-text active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           >
             <svg
-              class="h-5 w-5 rtl:rotate-180"
+              class="h-5 w-5 transition-transform duration-200 group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -471,14 +494,25 @@ const personJsonLd = {
                 <path d="M6 9l6 6 6-6" />
               </svg>
             </button>
-            <div data-cap-acc-panel={idx} class:list={['border-t border-border px-4 py-3.5', idx === 0 ? '' : 'hidden']}>
-              <p class="text-sm leading-relaxed text-text-secondary">{item.body}</p>
-              <ul class="mt-2.5 space-y-1 font-mono text-xs text-text-muted">
-                {item.bullets.map((b) => (
-                  <li>· {b}</li>
-                ))}
-              </ul>
-              <p class="mt-3 font-mono text-xs text-accent-text">{item.proof}</p>
+            <div
+              data-cap-acc-panel={idx}
+              aria-hidden={idx === 0 ? 'false' : 'true'}
+              class:list={[
+                'grid transition-[grid-template-rows,opacity] duration-300 ease-out',
+                idx === 0 ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0',
+              ]}
+            >
+              <div class="overflow-hidden">
+                <div class="border-t border-border px-4 py-3.5">
+                  <p class="text-sm leading-relaxed text-text-secondary">{item.body}</p>
+                  <ul class="mt-2.5 space-y-1 font-mono text-xs text-text-muted">
+                    {item.bullets.map((b) => (
+                      <li>· {b}</li>
+                    ))}
+                  </ul>
+                  <p class="mt-3 font-mono text-xs text-accent-text">{item.proof}</p>
+                </div>
+              </div>
             </div>
           </div>
         ))}
@@ -487,7 +521,7 @@ const personJsonLd = {
       <div class="mt-7">
         <a
           href="#contact"
-          class="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-6 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover active:bg-accent-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          class="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-6 text-sm font-medium text-on-accent transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-hover active:translate-y-0 active:bg-accent-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
         >
           {t.capabilities.cta}
         </a>
@@ -594,18 +628,28 @@ const personJsonLd = {
       </div>
 
       <div class="mt-8 divide-y divide-border border-y border-border">
-        {experience.map((item) => (
-          <div class="grid grid-cols-1 gap-3 py-5 md:grid-cols-12 md:items-baseline md:gap-6">
-            <div class="md:col-span-4">
+        {experience.map((item, idx) => (
+          <div
+            data-exp-row
+            style={`--exp-idx: ${idx};`}
+            class="group relative grid grid-cols-1 gap-3 py-5 transition-colors duration-200 hover:bg-surface/60 focus-within:bg-surface/60 md:grid-cols-12 md:items-baseline md:gap-6"
+          >
+            <span
+              class="pointer-events-none absolute inset-y-2.5 start-0 w-[3px] origin-center scale-y-0 rounded-full bg-accent transition-transform duration-250 ease-out group-hover:scale-y-100 group-focus-within:scale-y-100"
+              aria-hidden="true"
+            ></span>
+
+            <div class="transition-transform duration-250 ease-out group-hover:translate-x-2.5 group-focus-within:translate-x-2.5 rtl:group-hover:-translate-x-2.5 rtl:group-focus-within:-translate-x-2.5 md:col-span-4">
               <h3 class="text-lg font-semibold text-ink">
                 {item.url ? (
                   <a
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                    class="group/link inline-flex items-baseline gap-1 transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                   >
-                    {item.organisation} ↗
+                    <span>{item.organisation}</span>
+                    <span class="inline-block transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 rtl:group-hover/link:-translate-x-0.5" aria-hidden="true">↗</span>
                   </a>
                 ) : (
                   item.organisation
@@ -617,7 +661,7 @@ const personJsonLd = {
               </p>
             </div>
 
-            <div class="md:col-span-6">
+            <div class="transition-transform duration-250 ease-out group-hover:translate-x-1.5 group-focus-within:translate-x-1.5 rtl:group-hover:-translate-x-1.5 rtl:group-focus-within:-translate-x-1.5 md:col-span-6">
               <p class="text-sm leading-relaxed text-text-secondary sm:text-base">
                 {item.summary}
               </p>
@@ -628,8 +672,8 @@ const personJsonLd = {
               )}
             </div>
 
-            <div class="md:col-span-2 md:text-end">
-              <span class="font-mono text-xs text-text-muted" dir="ltr">
+            <div class="transition-transform duration-250 ease-out group-hover:-translate-x-1.5 rtl:group-hover:translate-x-1.5 md:col-span-2 md:text-end">
+              <span class="font-mono text-xs text-text-muted transition-colors duration-200 group-hover:text-ink" dir="ltr">
                 {formatPeriod(item.start, item.end)}
               </span>
             </div>
@@ -638,19 +682,23 @@ const personJsonLd = {
       </div>
 
       <!-- Toolbox Panel -->
-      <div class="mt-8 rounded-2xl border border-border bg-evidence-bg p-4 sm:p-6">
+      <div
+        data-exp-toolbox
+        style={`--exp-idx: ${experience.length};`}
+        class="mt-8 rounded-2xl border border-border bg-evidence-bg p-4 transition-colors duration-200 hover:border-border-strong/60 sm:p-6"
+      >
         <p class="text-xs font-medium tracking-wider text-text-secondary ltr:font-mono ltr:uppercase">
           {t.experience.toolboxLabel}
         </p>
         <dl class="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-3">
           {t.experience.toolbox.map((row) => (
-            <div class="flex flex-col gap-2 rounded-xl border border-border/70 bg-surface/70 p-3.5 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-2 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0">
-              <dt class="text-xs font-semibold text-ink ltr:font-mono sm:text-sm">{row.group}</dt>
+            <div class="group -mx-2 -my-1 flex flex-col gap-2 rounded-xl border border-border/70 bg-surface/70 p-3.5 transition-colors duration-200 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-2 sm:rounded-lg sm:border-0 sm:bg-transparent sm:px-2 sm:py-1 sm:hover:bg-surface/60">
+              <dt class="text-xs font-semibold text-ink transition-colors duration-200 group-hover:text-accent-text ltr:font-mono sm:text-sm">{row.group}</dt>
               <span class="hidden text-text-muted sm:inline" aria-hidden="true">—</span>
-              <dd class="hidden font-mono text-text-secondary sm:inline sm:text-sm" dir="ltr">{row.items}</dd>
+              <dd class="hidden font-mono text-text-secondary transition-colors duration-200 group-hover:text-ink sm:inline sm:text-sm" dir="ltr">{row.items}</dd>
               <dd class="flex flex-wrap gap-1.5 sm:hidden" dir="ltr">
                 {row.items.split(' · ').map((tool) => (
-                  <span class="rounded-md border border-border bg-bg/70 px-2 py-0.5 font-mono text-[11px] text-text-secondary">
+                  <span class="rounded-md border border-border bg-bg/70 px-2 py-0.5 font-mono text-[11px] text-text-secondary transition-[transform,border-color,color] duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-ink">
                     {tool}
                   </span>
                 ))}
@@ -665,7 +713,7 @@ const personJsonLd = {
           <a
             href={site.cvPath}
             download="Ziad-Hassan-CV.pdf"
-            class="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            class="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 text-sm font-medium text-on-accent transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-hover active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           >
             {t.experience.btnCv}
           </a>
@@ -675,7 +723,7 @@ const personJsonLd = {
             href={site.contact.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex min-h-11 items-center justify-center rounded-lg border border-border-strong bg-surface px-5 text-sm font-medium text-ink transition-colors hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            class="inline-flex min-h-11 items-center justify-center rounded-lg border border-border-strong bg-surface px-5 text-sm font-medium text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:bg-surface-alt active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           >
             {t.experience.btnLinkedin}
           </a>
@@ -735,6 +783,132 @@ const personJsonLd = {
       var nextBtn = document.getElementById('cap-next');
       var counter = document.getElementById('cap-counter');
       var startIdx = 0;
+      var animTimer = 0;
+
+      var SIDE_CLASSES = ['scale-[0.97]', 'border-border', 'opacity-80', 'hover:opacity-100'];
+      var CENTER_CLASSES = ['scale-100', 'border-border-strong', 'opacity-100', 'shadow-lg', 'ring-1', 'ring-accent/20'];
+
+      function setCardRole(card, isCenter) {
+        SIDE_CLASSES.forEach(function (c) { card.classList.toggle(c, !isCenter); });
+        CENTER_CLASSES.forEach(function (c) { card.classList.toggle(c, isCenter); });
+      }
+
+      function updateIndicators(centerIdx) {
+        var total = slides.length;
+        dots.forEach(function (dot, idx) {
+          var isActive = idx === centerIdx;
+          dot.setAttribute('aria-selected', String(isActive));
+          var pip = dot.querySelector('[data-cap-dot-pip]');
+          if (pip) {
+            pip.classList.toggle('w-3.5', isActive);
+            pip.classList.toggle('rounded-[2px]', isActive);
+            pip.classList.toggle('bg-accent-text', isActive);
+            pip.classList.toggle('w-1.5', !isActive);
+            pip.classList.toggle('rounded-full', !isActive);
+            pip.classList.toggle('bg-border-strong/45', !isActive);
+          }
+        });
+        if (counter) {
+          counter.textContent = 'S.0' + (centerIdx + 1) + ' / S.0' + total;
+        }
+      }
+
+      function finalizeStaticView() {
+        if (animTimer) {
+          window.clearTimeout(animTimer);
+          animTimer = 0;
+        }
+        var total = slides.length;
+        var centerIdx = (startIdx + 1) % total;
+        var visible = [startIdx % total, centerIdx, (startIdx + 2) % total];
+
+        if (track) {
+          track.style.transition = 'none';
+          track.style.transform = '';
+        }
+        slides.forEach(function (el) {
+          el.classList.add('hidden');
+          el.style.order = '';
+          setCardRole(el, false);
+        });
+        visible.forEach(function (idx, pos) {
+          var card = slides[idx];
+          card.classList.remove('hidden');
+          card.style.order = String(pos);
+          setCardRole(card, pos === 1);
+        });
+        updateIndicators(centerIdx);
+      }
+
+      function slideCarousel(delta) {
+        if (slides.length === 0 || !track || delta === 0) return;
+        var total = slides.length;
+        var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Finish any in-flight slide cleanly before starting a new one
+        finalizeStaticView();
+
+        var oldStart = startIdx;
+        startIdx = (startIdx + delta + total) % total;
+        var newCenter = (startIdx + 1) % total;
+
+        if (reduceMotion) {
+          finalizeStaticView();
+          return;
+        }
+
+        // Measure 1 card + gap step in px
+        var firstVisible = slides[oldStart % total];
+        var cardWidth = firstVisible.getBoundingClientRect().width;
+        var gapPx = parseFloat(window.getComputedStyle(track).columnGap || window.getComputedStyle(track).gap || '20') || 20;
+        var stepPx = cardWidth + gapPx;
+        if (cardWidth <= 0) {
+          finalizeStaticView();
+          return;
+        }
+
+        var steps = Math.abs(delta);
+        var stripCount = Math.min(3 + steps, total);
+        var stripStart = delta > 0 ? oldStart : startIdx;
+        var isRtl = document.documentElement.dir === 'rtl';
+        var dirSign = isRtl ? 1 : -1;
+        var shiftPx = dirSign * steps * stepPx;
+
+        slides.forEach(function (el) {
+          el.classList.add('hidden');
+          el.style.order = '';
+          setCardRole(el, false);
+        });
+
+        for (var i = 0; i < stripCount; i++) {
+          var idx = (stripStart + i) % total;
+          var card = slides[idx];
+          card.classList.remove('hidden');
+          card.style.order = String(i);
+          // Start with the old center card elevated so its transition to side/center animates smoothly
+          var oldCenter = (oldStart + 1) % total;
+          setCardRole(card, idx === oldCenter);
+        }
+
+        track.style.transition = 'none';
+        track.style.transform = delta > 0 ? 'translateX(0px)' : 'translateX(' + shiftPx + 'px)';
+        void track.offsetWidth;
+
+        track.style.transition = 'transform 440ms cubic-bezier(0.22, 1, 0.36, 1)';
+        track.style.transform = delta > 0 ? 'translateX(' + shiftPx + 'px)' : 'translateX(0px)';
+
+        // Simultaneously elevate the new center card and recede the old one
+        for (var j = 0; j < stripCount; j++) {
+          var sIdx = (stripStart + j) % total;
+          setCardRole(slides[sIdx], sIdx === newCenter);
+        }
+        updateIndicators(newCenter);
+
+        animTimer = window.setTimeout(finalizeStaticView, 460);
+      }
+
+      // Initialize card order for clean Flexbox layout
+      finalizeStaticView();
 
       function syncTrackHeight() {
         if (!track || slides.length === 0) return;
@@ -775,52 +949,15 @@ const personJsonLd = {
         track.style.minHeight = maxH > 0 ? Math.ceil(maxH) + 'px' : '';
       }
 
-      function renderCarousel() {
-        if (slides.length === 0) return;
-        var total = slides.length;
-        var centerIdx = (startIdx + 1) % total;
-        var visibleIndices = [
-          startIdx % total,
-          centerIdx,
-          (startIdx + 2) % total,
-        ];
-        slides.forEach(function (el) {
-          el.classList.add('hidden');
-          el.classList.remove('border-border-strong', 'shadow-md', 'order-1', 'order-2', 'order-3');
-          el.classList.add('border-border', 'opacity-90');
-        });
-        visibleIndices.forEach(function (idx, pos) {
-          var card = slides[idx];
-          card.classList.remove('hidden');
-          card.classList.add('order-' + (pos + 1));
-          if (pos === 1) {
-            card.classList.remove('border-border', 'opacity-90');
-            card.classList.add('border-border-strong', 'shadow-md');
-          }
-        });
-        dots.forEach(function (dot, idx) {
-          var isActive = idx === centerIdx;
-          dot.setAttribute('aria-selected', String(isActive));
-          var pip = dot.querySelector('[data-cap-dot-pip]');
-          if (pip) {
-            pip.classList.toggle('w-3.5', isActive);
-            pip.classList.toggle('rounded-[2px]', isActive);
-            pip.classList.toggle('bg-accent-text', isActive);
-            pip.classList.toggle('w-1.5', !isActive);
-            pip.classList.toggle('rounded-full', !isActive);
-            pip.classList.toggle('bg-border-strong/45', !isActive);
-          }
-        });
-        if (counter) {
-          var centerNum = centerIdx + 1;
-          counter.textContent = 'S.0' + centerNum + ' / S.0' + total;
-        }
-      }
-
       dots.forEach(function (dot, idx) {
         dot.addEventListener('click', function () {
-          startIdx = (idx - 1 + slides.length) % slides.length;
-          renderCarousel();
+          var total = slides.length;
+          var currentCenter = (startIdx + 1) % total;
+          if (idx === currentCenter) return;
+          var forward = (idx - currentCenter + total) % total;
+          var backward = (currentCenter - idx + total) % total;
+          var delta = forward <= backward ? forward : -backward;
+          slideCarousel(delta);
         });
       });
 
@@ -836,14 +973,12 @@ const personJsonLd = {
 
       if (prevBtn) {
         prevBtn.addEventListener('click', function () {
-          startIdx = (startIdx - 1 + slides.length) % slides.length;
-          renderCarousel();
+          slideCarousel(-1);
         });
       }
       if (nextBtn) {
         nextBtn.addEventListener('click', function () {
-          startIdx = (startIdx + 1) % slides.length;
-          renderCarousel();
+          slideCarousel(1);
         });
       }
 
@@ -859,7 +994,11 @@ const personJsonLd = {
             icon.classList.toggle('rotate-180', !expanded);
           }
           if (panel) {
-            panel.classList.toggle('hidden', expanded);
+            panel.setAttribute('aria-hidden', String(expanded));
+            panel.classList.toggle('grid-rows-[1fr]', !expanded);
+            panel.classList.toggle('opacity-100', !expanded);
+            panel.classList.toggle('grid-rows-[0fr]', expanded);
+            panel.classList.toggle('opacity-0', expanded);
           }
         });
       });
@@ -884,6 +1023,26 @@ const personJsonLd = {
           });
         });
       });
+
+      // Experience & Education scroll-triggered reveal
+      var expSection = document.getElementById('experience');
+      var expReduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (expSection && !expReduceMotion && 'IntersectionObserver' in window) {
+        var rect = expSection.getBoundingClientRect();
+        if (rect.top > window.innerHeight * 0.92) {
+          expSection.classList.add('exp-reveal-pending');
+          var expObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                expSection.classList.remove('exp-reveal-pending');
+                expSection.classList.add('exp-reveal-visible');
+                expObserver.disconnect();
+              }
+            });
+          }, { threshold: 0.1 });
+          expObserver.observe(expSection);
+        }
+      }
     })();
   </script>
 </BaseLayout>
