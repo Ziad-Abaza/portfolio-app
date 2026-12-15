@@ -202,16 +202,27 @@ const shareImg = project.seo.shareImage ?? project.card.image.src;
         <!-- Left Sticky Index -->
         <aside class="lg:col-span-4">
           <div class="space-y-5 lg:sticky lg:top-24">
-            <nav aria-label={t.caseStudy.indexTitle} class="rounded-2xl border border-border bg-surface p-5">
+            <nav
+              aria-label={t.caseStudy.indexTitle}
+              data-toc-nav
+              class="rounded-2xl border border-border bg-surface p-5"
+            >
               <p class="font-mono text-[11px] font-medium tracking-wider text-text-muted">
                 {t.caseStudy.indexTitle}
               </p>
-              <ul class="mt-3 space-y-2.5">
-                {t.caseStudy.indexItems.map((item) => (
+              <ul class="mt-3 space-y-1">
+                {t.caseStudy.indexItems.map((item, idx) => (
                   <li>
                     <a
                       href={`#${item.id}`}
-                      class="flex items-center gap-3 text-sm text-text-secondary transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                      data-toc-link={item.id}
+                      aria-current={idx === 0 ? 'location' : undefined}
+                      class:list={[
+                        '-mx-2.5 flex items-center gap-3 rounded-lg px-2.5 py-1.5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
+                        idx === 0
+                          ? 'bg-accent/10 font-semibold text-accent-text'
+                          : 'text-text-secondary hover:bg-bg/60 hover:text-accent-text',
+                      ]}
                     >
                       <span class="font-mono text-xs text-accent-text">{item.num}</span>
                       <span>{item.label}</span>
@@ -459,4 +470,83 @@ const shareImg = project.seo.shareImage ?? project.card.image.src;
   <MediaLightbox locale={locale} projectName={project.name} items={project.media} />
   <ContactSection locale={locale} contact={site.contact} projectName={project.name} />
   <FloatingWhatsApp locale={locale} whatsapp={site.contact.whatsapp} />
+
+  <script>
+    const initTocScrollSpy = () => {
+      const nav = document.querySelector('[data-toc-nav]');
+      if (!nav) return;
+
+      const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
+      const entries = links
+        .map((link) => {
+          const id = link.dataset.tocLink;
+          const section = id ? document.getElementById(id) : null;
+          return id && section ? { id, link, section } : null;
+        })
+        .filter((entry): entry is { id: string; link: HTMLAnchorElement; section: HTMLElement } => entry !== null);
+
+      if (entries.length === 0) return;
+
+      const ACTIVE_CLASSES = ['bg-accent/10', 'font-semibold', 'text-accent-text'];
+      const INACTIVE_CLASSES = ['text-text-secondary', 'hover:bg-bg/60', 'hover:text-accent-text'];
+
+      let currentId = entries[0].id;
+
+      const setActive = (id: string) => {
+        if (id === currentId) return;
+        currentId = id;
+        for (const entry of entries) {
+          const isActive = entry.id === id;
+          if (isActive) {
+            entry.link.setAttribute('aria-current', 'location');
+            entry.link.classList.remove(...INACTIVE_CLASSES);
+            entry.link.classList.add(...ACTIVE_CLASSES);
+          } else {
+            entry.link.removeAttribute('aria-current');
+            entry.link.classList.remove(...ACTIVE_CLASSES);
+            entry.link.classList.add(...INACTIVE_CLASSES);
+          }
+        }
+      };
+
+      const updateOnScroll = () => {
+        const triggerOffset = 148;
+        let activeId = entries[0].id;
+
+        const atBottom =
+          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+        if (atBottom) {
+          activeId = entries[entries.length - 1].id;
+        } else {
+          for (const entry of entries) {
+            if (entry.section.getBoundingClientRect().top <= triggerOffset) {
+              activeId = entry.id;
+            } else {
+              break;
+            }
+          }
+        }
+
+        setActive(activeId);
+      };
+
+      let ticking = false;
+      const onScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(() => {
+          updateOnScroll();
+          ticking = false;
+        });
+      };
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      for (const entry of entries) {
+        entry.link.addEventListener('click', () => setActive(entry.id));
+      }
+      updateOnScroll();
+    };
+
+    initTocScrollSpy();
+  </script>
 </BaseLayout>

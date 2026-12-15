@@ -155,12 +155,20 @@ const personJsonLd = {
           </div>
 
           <!-- Stats Row -->
-          <dl class="mt-10 grid grid-cols-3 gap-4 border-t border-border pt-6 sm:gap-8">
+          <dl class="mt-9 grid grid-cols-3 divide-x divide-border overflow-hidden rounded-xl border border-border bg-surface">
             {t.hero.stats.map((stat) => (
-              <div>
-                <dt class="font-mono text-[11px] leading-snug text-text-muted">{stat.label}</dt>
-                <dd class="mt-1 text-xl font-semibold text-ink sm:text-2xl" dir="ltr">
-                  {stat.value}
+              <div class="group flex flex-col-reverse justify-end gap-1.5 p-3.5 transition-colors hover:bg-bg/50 sm:p-5">
+                <dt class="flex items-start gap-1.5 font-mono text-[10px] leading-snug text-text-muted sm:text-xs">
+                  <span
+                    class="mt-1.5 hidden h-1.5 w-1.5 shrink-0 rotate-45 bg-accent transition-transform duration-200 group-hover:scale-125 sm:inline-block"
+                    aria-hidden="true"
+                  ></span>
+                  <span>{stat.label}</span>
+                </dt>
+                <dd class="text-start text-xl font-bold tracking-tight text-ink tabular-nums sm:text-3xl">
+                  <span dir="ltr" class="inline-block">
+                    {stat.value.replace(/\+$/, '')}{stat.value.endsWith('+') && <span class="text-accent-text">+</span>}
+                  </span>
                 </dd>
               </div>
             ))}
@@ -333,9 +341,20 @@ const personJsonLd = {
             id="cap-prev"
             type="button"
             aria-label={t.a11y.previousSlide}
-            class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border-strong bg-surface font-mono text-base text-ink transition-colors hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border-strong bg-surface text-ink transition-colors hover:border-accent hover:bg-surface-alt hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           >
-            <span class="rtl:rotate-180" aria-hidden="true">←</span>
+            <svg
+              class="h-5 w-5 rtl:rotate-180"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
           </button>
 
           <div id="cap-track" class="grid flex-1 grid-cols-3 gap-5">
@@ -370,15 +389,51 @@ const personJsonLd = {
             id="cap-next"
             type="button"
             aria-label={t.a11y.nextSlide}
-            class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border-strong bg-surface font-mono text-base text-ink transition-colors hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border-strong bg-surface text-ink transition-colors hover:border-accent hover:bg-surface-alt hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           >
-            <span class="rtl:rotate-180" aria-hidden="true">→</span>
+            <svg
+              class="h-5 w-5 rtl:rotate-180"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 18l6-6-6-6" />
+            </svg>
           </button>
         </div>
 
-        <p id="cap-counter" class="mt-4 text-center font-mono text-xs text-text-muted" aria-live="polite">
-          S.02 / S.06
-        </p>
+        <div class="mt-5 flex flex-col items-center gap-2.5">
+          <div id="cap-dots" class="flex items-center gap-1" role="tablist" aria-label={t.a11y.carouselLabel}>
+            {t.capabilities.items.map((item, idx) => {
+              const isActive = idx === 1;
+              return (
+                <button
+                  type="button"
+                  role="tab"
+                  data-cap-dot={idx}
+                  aria-label={`${item.num} ${item.title}`}
+                  aria-selected={isActive ? 'true' : 'false'}
+                  class="flex h-6 items-center justify-center px-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                >
+                  <span
+                    data-cap-dot-pip
+                    class:list={[
+                      'block h-1.5 transition-all duration-200',
+                      isActive ? 'w-3.5 rounded-[2px] bg-accent-text' : 'w-1.5 rounded-full bg-border-strong/45',
+                    ]}
+                  ></span>
+                </button>
+              );
+            })}
+          </div>
+          <p id="cap-counter" class="text-center font-mono text-xs text-text-muted" aria-live="polite">
+            S.02 / S.06
+          </p>
+        </div>
       </div>
 
       <!-- Mobile Accordion -->
@@ -395,9 +450,22 @@ const personJsonLd = {
                 <span class="font-mono text-xs text-accent-text">{item.shortNum}</span>
                 <span class="text-sm font-semibold text-ink">{item.title}</span>
               </span>
-              <span class="font-mono text-base text-text-muted transition-transform rtl:rotate-180" aria-hidden="true">
-                ›
-              </span>
+              <svg
+                data-cap-acc-icon
+                class:list={[
+                  'h-5 w-5 shrink-0 text-text-muted transition-transform duration-200',
+                  idx === 0 ? 'rotate-180' : '',
+                ]}
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M6 9l6 6 6-6" />
+              </svg>
             </button>
             <div data-cap-acc-panel={idx} class:list={['border-t border-border px-4 py-3.5', idx === 0 ? '' : 'hidden']}>
               <p class="text-sm leading-relaxed text-text-secondary">{item.body}</p>
@@ -648,6 +716,7 @@ const personJsonLd = {
     (function () {
       // Desktop Capabilities Carousel
       var slides = Array.from(document.querySelectorAll('[data-cap-slide]'));
+      var dots = Array.from(document.querySelectorAll('[data-cap-dot]'));
       var prevBtn = document.getElementById('cap-prev');
       var nextBtn = document.getElementById('cap-next');
       var counter = document.getElementById('cap-counter');
@@ -656,9 +725,10 @@ const personJsonLd = {
       function renderCarousel() {
         if (slides.length === 0) return;
         var total = slides.length;
+        var centerIdx = (startIdx + 1) % total;
         var visibleIndices = [
           startIdx % total,
-          (startIdx + 1) % total,
+          centerIdx,
           (startIdx + 2) % total,
         ];
         slides.forEach(function (el) {
@@ -675,11 +745,31 @@ const personJsonLd = {
             card.classList.add('border-border-strong', 'shadow-md');
           }
         });
+        dots.forEach(function (dot, idx) {
+          var isActive = idx === centerIdx;
+          dot.setAttribute('aria-selected', String(isActive));
+          var pip = dot.querySelector('[data-cap-dot-pip]');
+          if (pip) {
+            pip.classList.toggle('w-3.5', isActive);
+            pip.classList.toggle('rounded-[2px]', isActive);
+            pip.classList.toggle('bg-accent-text', isActive);
+            pip.classList.toggle('w-1.5', !isActive);
+            pip.classList.toggle('rounded-full', !isActive);
+            pip.classList.toggle('bg-border-strong/45', !isActive);
+          }
+        });
         if (counter) {
-          var centerNum = ((startIdx + 1) % total) + 1;
+          var centerNum = centerIdx + 1;
           counter.textContent = 'S.0' + centerNum + ' / S.0' + total;
         }
       }
+
+      dots.forEach(function (dot, idx) {
+        dot.addEventListener('click', function () {
+          startIdx = (idx - 1 + slides.length) % slides.length;
+          renderCarousel();
+        });
+      });
 
       if (prevBtn) {
         prevBtn.addEventListener('click', function () {
@@ -701,6 +791,10 @@ const personJsonLd = {
           var panel = document.querySelector('[data-cap-acc-panel="' + idx + '"]');
           var expanded = btn.getAttribute('aria-expanded') === 'true';
           btn.setAttribute('aria-expanded', String(!expanded));
+          var icon = btn.querySelector('[data-cap-acc-icon]');
+          if (icon) {
+            icon.classList.toggle('rotate-180', !expanded);
+          }
           if (panel) {
             panel.classList.toggle('hidden', expanded);
           }

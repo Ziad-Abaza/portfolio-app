@@ -96,20 +96,20 @@
   },
   "projectCard": {
     "myRolePrefix": "دوري — ",
-    "caseStudySuffix": "دراسة الحالة",
-    "readCaseStudy": "اقرأ دراسة الحالة",
+    "caseStudySuffix": "تفاصيل المشروع",
+    "readCaseStudy": "تفاصيل المشروع",
     "liveDemo": "معاينة حية",
     "viewCode": "عرض الكود",
-    "requestWalkthrough": "اطلب جولة توضيحية",
+    "requestWalkthrough": "اطلب معاينة",
     "access": {
       "live": "متاح أونلاين",
       "source": "الكود متاح",
-      "private": "خاص"
+      "private": "كود خاص · معاينة بالطلب"
     },
     "accessShort": {
       "live": "متاح",
       "source": "الكود",
-      "private": "خاص"
+      "private": "كود خاص"
     }
   },
   "capabilities": {
@@ -238,7 +238,7 @@
     "titleCaseStudyPrefix": "مهتم بـ ",
     "titleCaseStudySuffix": "؟",
     "subtitle": "اكتب لي بضعة أسطر. أرد خلال يوم عمل.",
-    "subtitleCaseStudy": "اطلب جولة توضيحية أو اسأل عن البنية المعمارية.",
+    "subtitleCaseStudy": "اطلب معاينة للنظام أو اسأل عن البنية المعمارية.",
     "fieldLabel": "رسالتك",
     "fieldPlaceholder": "مثال: مرحباً زياد، لدينا دور Full-Stack...",
     "chips": [
@@ -289,18 +289,18 @@
     "backLink": "→ جميع المشاريع",
     "backToAll": "→ العودة لجميع المشاريع",
     "nextProjectPrefix": "المشروع التالي: ",
-    "walkthroughBtn": "اطلب جولة توضيحية",
+    "walkthroughBtn": "اطلب معاينة",
     "messageBtn": "راسلني",
     "summary": {
       "myRole": "دوري",
       "layers": "الطبقات",
       "stack": "التقنيات",
       "access": "الوصول",
-      "accessPrivate": "خاص (جولة عند الطلب)",
+      "accessPrivate": "كود خاص (معاينة عند الطلب)",
       "accessLive": "منشور ومتاح أونلاين",
       "accessSource": "الكود المصدري متاح"
     },
-    "indexTitle": "في دراسة الحالة هذه",
+    "indexTitle": "محتويات المشروع",
     "indexItems": [
       { "id": "problem", "num": "01", "label": "المشكلة والحل" },
       { "id": "media", "num": "02", "label": "الأدلة والصور" },
@@ -348,9 +348,9 @@
     "routes": [
       { "path": "/ar/", "desc": "الصفحة الرئيسية", "badge": null },
       { "path": "/ar/work/", "desc": "جميع المشاريع + تصفية الطبقات", "badge": null },
-      { "path": "/ar/work/coffeeos/", "desc": "دراسة حالة CoffeeOS", "badge": "خاص" },
-      { "path": "/ar/work/takyifzone/", "desc": "دراسة حالة TakyifZone", "badge": "متاح" },
-      { "path": "/ar/work/batu/", "desc": "دراسة حالة BATU", "badge": "متاح" }
+      { "path": "/ar/work/coffeeos/", "desc": "تفاصيل مشروع CoffeeOS", "badge": "كود خاص" },
+      { "path": "/ar/work/takyifzone/", "desc": "تفاصيل مشروع TakyifZone", "badge": "متاح" },
+      { "path": "/ar/work/batu/", "desc": "تفاصيل مشروع BATU", "badge": "متاح" }
     ]
   }
 }
