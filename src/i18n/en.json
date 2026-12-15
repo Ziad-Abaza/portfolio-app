@@ -27,6 +27,22 @@
     "lightboxNext": "Next",
     "copied": "Copied!"
   },
+  "incomingCall": {
+    "badge": "Incoming call",
+    "callerName": "Ziad Hassan",
+    "callerRole": "Software Engineer · Full-Stack",
+    "headline": "Ready to build with you.",
+    "body": "You made it to the end of the page. If you have a project in mind, a system to architect, or requirements to ship, I'm ready to jump in and deliver something fast and reliable.",
+    "accept": "Answer Call",
+    "decline": "Decline",
+    "close": "Close call dialog",
+    "ringingLabel": "Incoming call — click to answer",
+    "evade1": "Wait—we haven't even talked about your project yet!",
+    "evade2": "Are you sure? Good engineers are hard to catch on the first ring.",
+    "evade3": "Okay, okay… one last dodge before I actually let you hang up.",
+    "surrender": "Alright, you win. You can decline now—or still pick up.",
+    "declineFinal": "Hang Up"
+  },
   "nav": {
     "brand": "ziad.hassan",
     "brandMobile": "Ziad Hassan",
