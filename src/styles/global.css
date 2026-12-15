@@ -208,6 +208,44 @@
     animation: pipeline-arrow-flow 2.4s ease-in-out calc(var(--node-idx, 0) * 320ms + 500ms) infinite;
   }
 
+  /* Hero Portrait: optical settle without hiding LCP image */
+  @keyframes portrait-settle {
+    from {
+      transform: scale(1.035);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  .hero-portrait-img {
+    animation: portrait-settle 750ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-portrait-card {
+    transform: perspective(950px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition:
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 260ms ease,
+      box-shadow 320ms ease;
+    will-change: transform;
+  }
+
+  .hero-portrait-card.is-tilting {
+    transition:
+      transform 90ms linear,
+      border-color 260ms ease,
+      box-shadow 320ms ease;
+  }
+
+  .hero-portrait-sheen {
+    background: radial-gradient(
+      260px circle at var(--px, 50%) var(--py, 50%),
+      color-mix(in srgb, var(--color-accent) 14%, transparent),
+      transparent 72%
+    );
+  }
+
   /* Experience & Education scroll-triggered reveal (opt-in via JS so content stays visible if JS fails) */
   .exp-reveal-pending [data-exp-row],
   .exp-reveal-pending [data-exp-toolbox] {
@@ -250,6 +288,13 @@
       opacity: 1;
       transform: none;
       animation: none;
+    }
+    .hero-portrait-img {
+      animation: none;
+      transform: none;
+    }
+    .hero-portrait-card {
+      transform: none;
     }
   }
 }

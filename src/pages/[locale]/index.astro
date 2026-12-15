@@ -183,8 +183,11 @@ const personJsonLd = {
 
         <!-- Hero Right: Portrait + Pipeline Panel -->
         <div class="lg:col-span-5">
-          <figure class="overflow-hidden rounded-2xl border border-border bg-surface p-3">
-            <div class="overflow-hidden rounded-xl bg-surface-alt">
+          <figure
+            id="hero-portrait"
+            class="hero-portrait-card group relative overflow-hidden rounded-2xl border border-border bg-surface p-3 hover:border-border-strong hover:shadow-xl"
+          >
+            <div class="relative overflow-hidden rounded-xl bg-surface-alt">
               <Image
                 src={portraitImg}
                 alt={site.photo?.alt ?? 'Ziad Hassan, portrait'}
@@ -195,11 +198,22 @@ const personJsonLd = {
                 loading="eager"
                 fetchpriority="high"
                 decoding="async"
-                class="aspect-[6/5] w-full object-cover object-top"
+                class="hero-portrait-img aspect-[6/5] w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.03]"
               />
+              <!-- Subtle pointer-following warm accent sheen -->
+              <div
+                class="hero-portrait-sheen pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                aria-hidden="true"
+              ></div>
+              <!-- Precision corner reticles -->
+              <span class="pointer-events-none absolute start-2.5 top-2.5 h-2.5 w-2.5 border-s-2 border-t-2 border-accent/70 opacity-0 transition-all duration-250 ease-out group-hover:start-2 group-hover:top-2 group-hover:opacity-100" aria-hidden="true"></span>
+              <span class="pointer-events-none absolute end-2.5 top-2.5 h-2.5 w-2.5 border-e-2 border-t-2 border-accent/70 opacity-0 transition-all duration-250 ease-out group-hover:end-2 group-hover:top-2 group-hover:opacity-100" aria-hidden="true"></span>
+              <span class="pointer-events-none absolute bottom-2.5 start-2.5 h-2.5 w-2.5 border-b-2 border-s-2 border-accent/70 opacity-0 transition-all duration-250 ease-out group-hover:bottom-2 group-hover:start-2 group-hover:opacity-100" aria-hidden="true"></span>
+              <span class="pointer-events-none absolute bottom-2.5 end-2.5 h-2.5 w-2.5 border-b-2 border-e-2 border-accent/70 opacity-0 transition-all duration-250 ease-out group-hover:bottom-2 group-hover:end-2 group-hover:opacity-100" aria-hidden="true"></span>
             </div>
-            <figcaption class="mt-2.5 font-mono text-[11px] text-text-muted">
-              {t.hero.photoCaption}
+            <figcaption class="mt-2.5 flex items-center gap-2 font-mono text-[11px] text-text-muted transition-colors duration-200 group-hover:text-ink">
+              <span class="h-1.5 w-1.5 shrink-0 rotate-45 bg-accent transition-transform duration-300 group-hover:scale-125" aria-hidden="true"></span>
+              <span>{t.hero.photoCaption}</span>
             </figcaption>
           </figure>
 
@@ -1023,6 +1037,53 @@ const personJsonLd = {
           });
         });
       });
+
+      // Hero Portrait tactile 3D tilt & specular sheen (desktop fine pointer only)
+      var portraitCard = document.getElementById('hero-portrait');
+      var portraitFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+      var portraitReduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (portraitCard && portraitFinePointer && !portraitReduceMotion) {
+        var portraitRect = null;
+        var portraitRaf = 0;
+        var lastX = 0;
+        var lastY = 0;
+
+        portraitCard.addEventListener('mouseenter', function () {
+          portraitRect = portraitCard.getBoundingClientRect();
+          portraitCard.classList.add('is-tilting');
+        });
+
+        portraitCard.addEventListener('mousemove', function (e) {
+          lastX = e.clientX;
+          lastY = e.clientY;
+          if (portraitRaf) return;
+          portraitRaf = window.requestAnimationFrame(function () {
+            portraitRaf = 0;
+            if (!portraitRect) portraitRect = portraitCard.getBoundingClientRect();
+            var relX = (lastX - portraitRect.left) / portraitRect.width;
+            var relY = (lastY - portraitRect.top) / portraitRect.height;
+            var clampedX = Math.max(0, Math.min(1, relX));
+            var clampedY = Math.max(0, Math.min(1, relY));
+            var tiltY = ((clampedX - 0.5) * 5).toFixed(2) + 'deg';
+            var tiltX = ((0.5 - clampedY) * 5).toFixed(2) + 'deg';
+            portraitCard.style.setProperty('--px', (clampedX * 100).toFixed(1) + '%');
+            portraitCard.style.setProperty('--py', (clampedY * 100).toFixed(1) + '%');
+            portraitCard.style.setProperty('--tilt-x', tiltX);
+            portraitCard.style.setProperty('--tilt-y', tiltY);
+          });
+        });
+
+        portraitCard.addEventListener('mouseleave', function () {
+          if (portraitRaf) {
+            window.cancelAnimationFrame(portraitRaf);
+            portraitRaf = 0;
+          }
+          portraitRect = null;
+          portraitCard.classList.remove('is-tilting');
+          portraitCard.style.setProperty('--tilt-x', '0deg');
+          portraitCard.style.setProperty('--tilt-y', '0deg');
+        });
+      }
 
       // Experience & Education scroll-triggered reveal
       var expSection = document.getElementById('experience');
