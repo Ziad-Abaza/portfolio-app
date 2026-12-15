@@ -132,34 +132,47 @@ const shareImg = project.seo.shareImage ?? project.card.image.src;
       </p>
 
       <!-- 4-column Summary Bar -->
-      <dl class="mt-8 grid grid-cols-1 gap-4 rounded-2xl border border-border bg-surface p-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-        <div>
-          <dt class="font-mono text-[11px] font-medium text-text-muted">
+      <dl class="mt-8 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border shadow-xs sm:grid-cols-2 lg:grid-cols-4">
+        <div class="bg-surface p-5 sm:p-6">
+          <dt class="text-xs font-medium text-text-secondary ltr:font-mono ltr:tracking-wider ltr:uppercase">
             {t.caseStudy.summary.myRole}
           </dt>
-          <dd class="mt-1 text-sm font-semibold text-ink">{project.card.role}</dd>
+          <dd class="mt-2 text-sm font-semibold leading-snug text-ink sm:text-base">{project.card.role}</dd>
         </div>
-        <div>
-          <dt class="font-mono text-[11px] font-medium text-text-muted">
+        <div class="bg-surface p-5 sm:p-6">
+          <dt class="text-xs font-medium text-text-secondary ltr:font-mono ltr:tracking-wider ltr:uppercase">
             {t.caseStudy.summary.layers}
           </dt>
-          <dd class="mt-1 font-mono text-sm font-medium text-accent-text">
+          <dd class="mt-2 text-sm font-semibold leading-snug text-accent-text ltr:font-mono sm:text-base">
             {project.card.layers.map((l) => t.hero.layers[l]).join(' · ')}
           </dd>
         </div>
-        <div>
-          <dt class="font-mono text-[11px] font-medium text-text-muted">
+        <div class="bg-surface p-5 sm:p-6">
+          <dt class="text-xs font-medium text-text-secondary ltr:font-mono ltr:tracking-wider ltr:uppercase">
             {t.caseStudy.summary.stack}
           </dt>
-          <dd class="mt-1 text-sm font-medium text-ink" dir="ltr">
-            {project.card.technologies.slice(0, 4).join(' · ')}
+          <dd class="mt-2 text-start font-mono text-sm font-semibold leading-snug text-ink sm:text-base">
+            <span dir="ltr">{project.card.technologies.slice(0, 4).join(' · ')}</span>
           </dd>
         </div>
-        <div>
-          <dt class="font-mono text-[11px] font-medium text-text-muted">
+        <div class="bg-surface p-5 sm:p-6">
+          <dt class="text-xs font-medium text-text-secondary ltr:font-mono ltr:tracking-wider ltr:uppercase">
             {t.caseStudy.summary.access}
           </dt>
-          <dd class="mt-1 text-sm font-medium text-ink">{accessSummary}</dd>
+          <dd class="mt-2 flex items-center gap-2 text-sm font-semibold leading-snug text-ink sm:text-base">
+            <span
+              class:list={[
+                'h-2 w-2 shrink-0 rounded-full',
+                project.access === 'live'
+                  ? 'bg-whatsapp'
+                  : project.access === 'source'
+                    ? 'bg-accent'
+                    : 'bg-text-muted',
+              ]}
+              aria-hidden="true"
+            ></span>
+            <span>{accessSummary}</span>
+          </dd>
         </div>
       </dl>
 
