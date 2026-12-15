@@ -32,93 +32,101 @@ const serializedItems = JSON.stringify(
   aria-modal="true"
   aria-label={t.a11y.lightboxLabel}
   data-items={serializedItems}
-  class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/80 p-3 backdrop-blur-xs sm:p-6"
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/80 p-2 backdrop-blur-xs sm:p-6"
 >
-  <div class="flex h-[85vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-border bg-bg shadow-2xl sm:h-[88vh]">
+  <div class="flex h-[90dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-border bg-bg shadow-2xl sm:h-[88vh]">
     <!-- Lightbox Header -->
-    <div class="flex shrink-0 items-center justify-between gap-3 border-b border-border bg-surface px-4 py-3">
-      <div class="flex min-w-0 flex-1 items-center gap-3">
+    <div class="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-border bg-surface px-3 py-2.5 sm:flex-nowrap sm:gap-3 sm:px-4 sm:py-3">
+      <div class="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
         <div class="hidden shrink-0 items-center gap-1.5 sm:flex" aria-hidden="true">
           <span class="h-2.5 w-2.5 rounded-full bg-[#EF4444]"></span>
           <span class="h-2.5 w-2.5 rounded-full bg-[#F59E0B]"></span>
           <span class="h-2.5 w-2.5 rounded-full bg-[#22C55E]"></span>
         </div>
-        <p id="lb-title" class="min-w-0 truncate font-mono text-xs text-ink sm:text-sm"></p>
+        <p id="lb-title" class="min-w-0 truncate text-xs font-medium text-ink ltr:font-mono sm:text-sm"></p>
         <span class="hidden shrink-0 rounded border border-accent/30 bg-accent/10 px-2 py-0.5 font-mono text-[10px] font-medium text-accent-text sm:inline-block">
           {projectName.toUpperCase()}
         </span>
       </div>
 
-      <div class="flex shrink-0 items-center gap-2">
-        <div class="flex items-center rounded-lg border border-border bg-bg font-mono text-xs">
-          <button
-            id="lb-zoom-out"
-            type="button"
-            aria-label={t.a11y.lightboxZoomOut}
-            class="min-h-9 px-2.5 text-ink hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-focus"
-          >
-            -
-          </button>
-          <span id="lb-zoom-val" class="px-2 text-text-secondary">100%</span>
-          <button
-            id="lb-zoom-in"
-            type="button"
-            aria-label={t.a11y.lightboxZoomIn}
-            class="min-h-9 px-2.5 text-ink hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-focus"
-          >
-            +
-          </button>
+      <div class="order-3 flex w-full items-center justify-between gap-2 border-t border-border/70 pt-2 sm:order-none sm:w-auto sm:justify-end sm:border-t-0 sm:pt-0">
+        <div class="flex w-full items-center justify-between rounded-lg border border-border bg-bg text-xs sm:w-auto sm:justify-start">
+          <div class="flex items-center font-mono">
+            <button
+              id="lb-zoom-out"
+              type="button"
+              aria-label={t.a11y.lightboxZoomOut}
+              class="min-h-9 px-3 text-ink hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-focus sm:px-2.5"
+            >
+              -
+            </button>
+            <span id="lb-zoom-val" class="px-2 text-text-secondary">100%</span>
+            <button
+              id="lb-zoom-in"
+              type="button"
+              aria-label={t.a11y.lightboxZoomIn}
+              class="min-h-9 px-3 text-ink hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-focus sm:px-2.5"
+            >
+              +
+            </button>
+          </div>
           <button
             id="lb-zoom-fit"
             type="button"
-            class="min-h-9 border-s border-border px-2.5 text-ink hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-focus"
+            class="min-h-9 border-s border-border px-3 font-medium text-ink hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-focus ltr:font-mono sm:px-2.5"
           >
             {t.a11y.lightboxFit}
           </button>
         </div>
-
-        <button
-          id="lb-close"
-          type="button"
-          class="min-h-9 rounded-lg border border-border-strong bg-evidence-bg px-3 font-mono text-xs font-medium text-ink hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-        >
-          {t.a11y.lightboxClose}
-        </button>
       </div>
+
+      <button
+        id="lb-close"
+        type="button"
+        class="min-h-9 shrink-0 rounded-lg border border-border-strong bg-evidence-bg px-3 text-xs font-medium text-ink hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ltr:font-mono"
+      >
+        {t.a11y.lightboxClose}
+      </button>
     </div>
 
     <!-- Image Viewport -->
-    <div class="flex-1 overflow-auto bg-evidence-bg p-4 sm:p-6">
+    <div
+      id="lb-viewport"
+      class="relative flex-1 touch-none overflow-hidden bg-evidence-bg p-2.5 select-none sm:p-6"
+    >
       <div class="flex h-full min-h-0 w-full items-center justify-center">
         <img
           id="lb-img"
           src=""
           alt=""
-          class="max-h-full max-w-full rounded-lg border border-border object-contain transition-transform duration-150"
+          draggable="false"
+          class="max-h-full max-w-full rounded-lg border border-border object-contain will-change-transform"
         />
       </div>
     </div>
 
     <!-- Lightbox Footer -->
-    <div class="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-border bg-surface px-4 py-3 sm:flex-nowrap">
-      <p id="lb-caption" class="max-h-24 min-w-0 flex-1 overflow-y-auto text-xs leading-relaxed text-text-secondary sm:text-sm"></p>
+    <div class="flex shrink-0 flex-col gap-2.5 border-t border-border bg-surface px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-4 sm:py-3">
+      <p id="lb-caption" class="max-h-20 w-full overflow-y-auto text-xs leading-relaxed text-text-secondary sm:max-h-24 sm:min-w-0 sm:flex-1 sm:text-sm"></p>
 
-      <div class="flex shrink-0 items-center gap-3">
+      <div class="flex w-full shrink-0 items-center justify-between gap-2 sm:w-auto sm:justify-end sm:gap-3">
         <span id="lb-counter" class="font-mono text-xs text-text-muted">01 / 01</span>
-        <button
-          id="lb-prev"
-          type="button"
-          class="min-h-9 rounded-lg border border-border-strong bg-bg px-3 font-mono text-xs font-medium text-ink hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-focus"
-        >
-          <span class="inline-block rtl:rotate-180" aria-hidden="true">←</span> {t.a11y.lightboxPrev}
-        </button>
-        <button
-          id="lb-next"
-          type="button"
-          class="min-h-9 rounded-lg border border-border-strong bg-bg px-3 font-mono text-xs font-medium text-ink hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-focus"
-        >
-          {t.a11y.lightboxNext} <span class="inline-block rtl:rotate-180" aria-hidden="true">→</span>
-        </button>
+        <div class="flex items-center gap-2">
+          <button
+            id="lb-prev"
+            type="button"
+            class="min-h-9 rounded-lg border border-border-strong bg-bg px-3 text-xs font-medium text-ink hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-focus ltr:font-mono"
+          >
+            <span class="inline-block rtl:rotate-180" aria-hidden="true">←</span> {t.a11y.lightboxPrev}
+          </button>
+          <button
+            id="lb-next"
+            type="button"
+            class="min-h-9 rounded-lg border border-border-strong bg-bg px-3 text-xs font-medium text-ink hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-focus ltr:font-mono"
+          >
+            {t.a11y.lightboxNext} <span class="inline-block rtl:rotate-180" aria-hidden="true">→</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -134,6 +142,7 @@ const serializedItems = JSON.stringify(
       items = JSON.parse(modal.getAttribute('data-items') || '[]');
     } catch (e) {}
 
+    var viewportEl = document.getElementById('lb-viewport');
     var imgEl = document.getElementById('lb-img');
     var titleEl = document.getElementById('lb-title');
     var captionEl = document.getElementById('lb-caption');
@@ -148,11 +157,77 @@ const serializedItems = JSON.stringify(
 
     var currentIndex = 0;
     var zoom = 1;
+    var panX = 0;
+    var panY = 0;
+    var MIN_ZOOM = 0.5;
+    var MAX_ZOOM = 3;
     var lastTrigger = null;
 
-    function updateZoom() {
-      if (imgEl) imgEl.style.transform = 'scale(' + zoom + ')';
+    var isDragging = false;
+    var dragStartX = 0;
+    var dragStartY = 0;
+    var dragOriginX = 0;
+    var dragOriginY = 0;
+    var lastTapTime = 0;
+    var pinchStartDist = 0;
+    var pinchStartZoom = 1;
+
+    function clampPan() {
+      if (!viewportEl || !imgEl || zoom <= 1) {
+        panX = 0;
+        panY = 0;
+        return;
+      }
+      var vw = viewportEl.clientWidth;
+      var vh = viewportEl.clientHeight;
+      var bw = imgEl.offsetWidth;
+      var bh = imgEl.offsetHeight;
+      var maxX = Math.max(0, (bw * zoom - vw) / 2 + 24);
+      var maxY = Math.max(0, (bh * zoom - vh) / 2 + 24);
+      panX = Math.max(-maxX, Math.min(maxX, panX));
+      panY = Math.max(-maxY, Math.min(maxY, panY));
+    }
+
+    function applyTransform(animate) {
+      clampPan();
+      if (imgEl) {
+        imgEl.style.transition = animate ? 'transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1)' : 'none';
+        imgEl.style.transform = 'translate3d(' + panX + 'px, ' + panY + 'px, 0) scale(' + zoom + ')';
+      }
+      if (viewportEl) {
+        viewportEl.style.cursor = isDragging ? 'grabbing' : zoom > 1 ? 'grab' : 'zoom-in';
+      }
       if (zoomValEl) zoomValEl.textContent = Math.round(zoom * 100) + '%';
+      if (zoomInBtn) zoomInBtn.disabled = zoom >= MAX_ZOOM;
+      if (zoomOutBtn) zoomOutBtn.disabled = zoom <= MIN_ZOOM;
+    }
+
+    function setZoomAt(nextZoom, clientX, clientY, animate) {
+      var clamped = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, nextZoom));
+      if (clamped <= 1) {
+        zoom = clamped;
+        panX = 0;
+        panY = 0;
+        applyTransform(animate);
+        return;
+      }
+      if (viewportEl && typeof clientX === 'number' && typeof clientY === 'number') {
+        var rect = viewportEl.getBoundingClientRect();
+        var cx = clientX - (rect.left + rect.width / 2);
+        var cy = clientY - (rect.top + rect.height / 2);
+        var ratio = clamped / zoom;
+        panX = cx - (cx - panX) * ratio;
+        panY = cy - (cy - panY) * ratio;
+      }
+      zoom = clamped;
+      applyTransform(animate);
+    }
+
+    function resetZoom(animate) {
+      zoom = 1;
+      panX = 0;
+      panY = 0;
+      applyTransform(animate);
     }
 
     function renderSlide() {
@@ -172,8 +247,7 @@ const serializedItems = JSON.stringify(
       }
       if (captionEl) captionEl.textContent = item.alt;
       if (counterEl) counterEl.textContent = num + ' / ' + total;
-      zoom = 1;
-      updateZoom();
+      resetZoom(false);
     }
 
     function openLightbox(idx, trigger) {
@@ -222,20 +296,127 @@ const serializedItems = JSON.stringify(
     }
     if (zoomInBtn) {
       zoomInBtn.addEventListener('click', function () {
-        zoom = Math.min(2, zoom + 0.25);
-        updateZoom();
+        setZoomAt(zoom + 0.35, null, null, true);
       });
     }
     if (zoomOutBtn) {
       zoomOutBtn.addEventListener('click', function () {
-        zoom = Math.max(0.5, zoom - 0.25);
-        updateZoom();
+        setZoomAt(zoom - 0.35, null, null, true);
       });
     }
     if (zoomFitBtn) {
       zoomFitBtn.addEventListener('click', function () {
-        zoom = 1;
-        updateZoom();
+        resetZoom(true);
+      });
+    }
+
+    if (viewportEl) {
+      viewportEl.addEventListener(
+        'wheel',
+        function (e) {
+          e.preventDefault();
+          var step = e.ctrlKey ? -e.deltaY * 0.01 : -e.deltaY * 0.0025;
+          setZoomAt(zoom + step, e.clientX, e.clientY, false);
+        },
+        { passive: false }
+      );
+
+      viewportEl.addEventListener('dblclick', function (e) {
+        if (zoom > 1.05) {
+          resetZoom(true);
+        } else {
+          setZoomAt(2, e.clientX, e.clientY, true);
+        }
+      });
+
+      viewportEl.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'touch') return;
+        if (zoom <= 1) return;
+        isDragging = true;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+        dragOriginX = panX;
+        dragOriginY = panY;
+        viewportEl.setPointerCapture(e.pointerId);
+        applyTransform(false);
+      });
+
+      viewportEl.addEventListener('pointermove', function (e) {
+        if (!isDragging) return;
+        panX = dragOriginX + (e.clientX - dragStartX);
+        panY = dragOriginY + (e.clientY - dragStartY);
+        applyTransform(false);
+      });
+
+      function stopDrag(e) {
+        if (!isDragging) return;
+        isDragging = false;
+        if (e && e.pointerId !== undefined && viewportEl.hasPointerCapture(e.pointerId)) {
+          viewportEl.releasePointerCapture(e.pointerId);
+        }
+        applyTransform(false);
+      }
+      viewportEl.addEventListener('pointerup', stopDrag);
+      viewportEl.addEventListener('pointercancel', stopDrag);
+
+      viewportEl.addEventListener(
+        'touchstart',
+        function (e) {
+          if (e.touches.length === 2) {
+            isDragging = false;
+            var dx = e.touches[0].clientX - e.touches[1].clientX;
+            var dy = e.touches[0].clientY - e.touches[1].clientY;
+            pinchStartDist = Math.hypot(dx, dy);
+            pinchStartZoom = zoom;
+          } else if (e.touches.length === 1) {
+            var now = Date.now();
+            if (now - lastTapTime < 280) {
+              e.preventDefault();
+              if (zoom > 1.05) {
+                resetZoom(true);
+              } else {
+                setZoomAt(2, e.touches[0].clientX, e.touches[0].clientY, true);
+              }
+              lastTapTime = 0;
+              return;
+            }
+            lastTapTime = now;
+            if (zoom > 1) {
+              isDragging = true;
+              dragStartX = e.touches[0].clientX;
+              dragStartY = e.touches[0].clientY;
+              dragOriginX = panX;
+              dragOriginY = panY;
+            }
+          }
+        },
+        { passive: false }
+      );
+
+      viewportEl.addEventListener(
+        'touchmove',
+        function (e) {
+          if (e.touches.length === 2 && pinchStartDist > 0) {
+            e.preventDefault();
+            var dx = e.touches[0].clientX - e.touches[1].clientX;
+            var dy = e.touches[0].clientY - e.touches[1].clientY;
+            var dist = Math.hypot(dx, dy);
+            var midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+            var midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+            setZoomAt(pinchStartZoom * (dist / pinchStartDist), midX, midY, false);
+          } else if (e.touches.length === 1 && isDragging) {
+            e.preventDefault();
+            panX = dragOriginX + (e.touches[0].clientX - dragStartX);
+            panY = dragOriginY + (e.touches[0].clientY - dragStartY);
+            applyTransform(false);
+          }
+        },
+        { passive: false }
+      );
+
+      viewportEl.addEventListener('touchend', function (e) {
+        if (e.touches.length < 2) pinchStartDist = 0;
+        if (e.touches.length === 0) isDragging = false;
       });
     }
 
@@ -244,6 +425,9 @@ const serializedItems = JSON.stringify(
       if (e.key === 'Escape') closeLightbox();
       if (e.key === 'ArrowLeft' && prevBtn) prevBtn.click();
       if (e.key === 'ArrowRight' && nextBtn) nextBtn.click();
+      if ((e.key === '+' || e.key === '=') && zoomInBtn) zoomInBtn.click();
+      if (e.key === '-' && zoomOutBtn) zoomOutBtn.click();
+      if (e.key === '0' && zoomFitBtn) zoomFitBtn.click();
     });
   })();
 </script>
