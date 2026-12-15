@@ -188,8 +188,10 @@ const personJsonLd = {
               <Image
                 src={portraitImg}
                 alt={site.photo?.alt ?? 'Ziad Hassan, portrait'}
-                width={1024}
-                height={935}
+                widths={[440, 880]}
+                sizes="(max-width: 1023px) calc(100vw - 3rem), 440px"
+                format="webp"
+                quality={82}
                 loading="eager"
                 fetchpriority="high"
                 decoding="async"
@@ -703,8 +705,10 @@ const personJsonLd = {
               <Image
                 src={avatarImg}
                 alt={site.photo?.alt ?? 'Ziad Hassan'}
-                width={520}
-                height={520}
+                widths={[260, 520]}
+                sizes="260px"
+                format="webp"
+                quality={82}
                 loading="lazy"
                 class="aspect-square w-full object-cover"
               />
@@ -741,29 +745,34 @@ const personJsonLd = {
         var colWidth = refSlide.getBoundingClientRect().width;
         if (colWidth <= 0) return;
 
-        track.style.minHeight = '';
-        var maxH = 0;
+        // Batch DOM writes before reads to avoid forced reflows inside the loop.
+        var hiddenSlides = [];
         slides.forEach(function (el) {
-          var wasHidden = el.classList.contains('hidden');
           el.style.height = 'auto';
-          if (wasHidden) {
+          if (el.classList.contains('hidden')) {
+            hiddenSlides.push(el);
             el.style.position = 'absolute';
             el.style.visibility = 'hidden';
             el.style.width = colWidth + 'px';
             el.classList.remove('hidden');
           }
+        });
+
+        var maxH = 0;
+        slides.forEach(function (el) {
           maxH = Math.max(maxH, el.getBoundingClientRect().height);
-          if (wasHidden) {
-            el.classList.add('hidden');
-            el.style.position = '';
-            el.style.visibility = '';
-            el.style.width = '';
-          }
+        });
+
+        hiddenSlides.forEach(function (el) {
+          el.classList.add('hidden');
+          el.style.position = '';
+          el.style.visibility = '';
+          el.style.width = '';
+        });
+        slides.forEach(function (el) {
           el.style.height = '';
         });
-        if (maxH > 0) {
-          track.style.minHeight = Math.ceil(maxH) + 'px';
-        }
+        track.style.minHeight = maxH > 0 ? Math.ceil(maxH) + 'px' : '';
       }
 
       function renderCarousel() {
@@ -815,7 +824,7 @@ const personJsonLd = {
         });
       });
 
-      syncTrackHeight();
+      window.requestAnimationFrame(syncTrackHeight);
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(syncTrackHeight);
       }

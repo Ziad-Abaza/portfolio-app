@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { resolveProjectImage } from '../../../lib/images';
 import Navbar from '../../../components/Navbar.astro';
 import ContactSection from '../../../components/ContactSection.astro';
 import FloatingWhatsApp from '../../../components/FloatingWhatsApp.astro';
@@ -292,6 +294,7 @@ const shareImg = project.seo.shareImage ?? project.card.image.src;
               <div class="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2">
                 {project.media.map((item, idx) => {
                   const mediaSrc = item.src.startsWith('/') ? item.src : `/${item.src}`;
+                  const resolvedMedia = resolveProjectImage(item.src);
                   return (
                     <figure class="overflow-hidden rounded-2xl border border-border bg-evidence-bg p-3">
                       <div class="mb-2.5 flex items-center justify-between gap-2">
@@ -313,15 +316,29 @@ const shareImg = project.seo.shareImage ?? project.card.image.src;
                         aria-label={`${t.caseStudy.sections.zoomLabel}: ${item.alt}`}
                         class="group relative block w-full overflow-hidden rounded-xl border border-border bg-surface text-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                       >
-                        <img
-                          src={mediaSrc}
-                          alt={item.alt}
-                          width="1200"
-                          height="750"
-                          loading="lazy"
-                          decoding="async"
-                          class="aspect-[16/10] w-full object-cover object-top transition-transform duration-200 group-hover:scale-[1.02]"
-                        />
+                        {resolvedMedia ? (
+                          <Image
+                            src={resolvedMedia}
+                            alt={item.alt}
+                            widths={[440, 800, 1200]}
+                            sizes="(max-width: 639px) calc(100vw - 3rem), 420px"
+                            format="webp"
+                            quality={82}
+                            loading="lazy"
+                            decoding="async"
+                            class="aspect-[16/10] w-full object-cover object-top transition-transform duration-200 group-hover:scale-[1.02]"
+                          />
+                        ) : (
+                          <img
+                            src={mediaSrc}
+                            alt={item.alt}
+                            width="1200"
+                            height="750"
+                            loading="lazy"
+                            decoding="async"
+                            class="aspect-[16/10] w-full object-cover object-top transition-transform duration-200 group-hover:scale-[1.02]"
+                          />
+                        )}
                         {item.type === 'diagram' && (
                           <span class="absolute top-2.5 end-2.5 rounded bg-ink/85 px-2 py-0.5 font-mono text-[10px] font-medium text-bg">
                             {t.caseStudy.sections.diagramBadge}

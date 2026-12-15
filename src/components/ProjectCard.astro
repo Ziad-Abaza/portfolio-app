@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import { getMessages, type Locale } from '../i18n';
+import { resolveProjectImage } from '../lib/images';
 
 export interface ProjectCardData {
   slug: string;
@@ -39,6 +41,7 @@ const t = getMessages(locale);
 const imgSrc = project.card.image.src.startsWith('/')
   ? project.card.image.src
   : `/${project.card.image.src}`;
+const resolvedImg = resolveProjectImage(project.card.image.src);
 
 const caseStudyHref = `/${locale}/work/${project.slug}/`;
 const accessLabel = t.projectCard.access[project.access];
@@ -79,15 +82,33 @@ const outcomePreview = project.caseStudy?.outcome
     </div>
 
     <div class:list={['relative overflow-hidden bg-surface-alt', featured ? 'aspect-[16/7]' : 'aspect-[16/10]']}>
-      <img
-        src={imgSrc}
-        alt={project.card.image.alt}
-        width="1200"
-        height="750"
-        loading="lazy"
-        decoding="async"
-        class="h-full w-full object-cover object-top"
-      />
+      {resolvedImg ? (
+        <Image
+          src={resolvedImg}
+          alt={project.card.image.alt}
+          widths={featured ? [440, 880, 1200] : [420, 840]}
+          sizes={
+            featured
+              ? '(max-width: 1023px) calc(100vw - 4.5rem), 840px'
+              : '(max-width: 767px) calc(100vw - 4.5rem), 420px'
+          }
+          format="webp"
+          quality={80}
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-cover object-top"
+        />
+      ) : (
+        <img
+          src={imgSrc}
+          alt={project.card.image.alt}
+          width="1200"
+          height="750"
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-cover object-top"
+        />
+      )}
       {project.card.image.redacted && (
         <span class="absolute bottom-2.5 end-2.5 rounded bg-ink/85 px-2 py-0.5 font-mono text-[10px] font-medium text-bg">
           {t.caseStudy.sections.redactedBadge}
