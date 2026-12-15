@@ -17,8 +17,18 @@ const t = getMessages(locale);
     target="_blank"
     rel="noopener noreferrer"
     aria-label={t.a11y.floatingWhatsapp}
-    class="fixed bottom-5 end-5 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-whatsapp text-on-whatsapp shadow-lg transition-transform hover:scale-105 hover:bg-whatsapp-hover active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+    class="wa-float-btn group fixed bottom-5 end-5 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-whatsapp text-on-whatsapp shadow-lg transition-[transform,background-color,box-shadow] duration-250 ease-out hover:-translate-y-1 hover:scale-105 hover:bg-whatsapp-hover hover:shadow-xl active:scale-95 active:bg-whatsapp-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
   >
-    <WhatsAppIcon class="h-7 w-7" />
+    <span
+      class="wa-pulse-ring pointer-events-none absolute inset-0 rounded-full bg-whatsapp"
+      aria-hidden="true"
+    ></span>
+    <span
+      class="pointer-events-none absolute end-full top-1/2 me-3 hidden -translate-y-1/2 translate-x-2 whitespace-nowrap rounded-lg border border-border-strong bg-surface px-3 py-1.5 font-mono text-xs font-medium text-ink opacity-0 shadow-lg transition-[opacity,transform] duration-200 ease-out group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 rtl:-translate-x-2 rtl:group-hover:translate-x-0 rtl:group-focus-visible:translate-x-0 sm:block"
+      aria-hidden="true"
+    >
+      {t.a11y.floatingWhatsapp}
+    </span>
+    <WhatsAppIcon class="relative h-7 w-7 transition-transform duration-250 ease-out group-hover:scale-110 group-hover:-rotate-6" />
   </a>
 )}
