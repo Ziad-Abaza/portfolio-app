@@ -33,11 +33,17 @@ const whatsappHref = whatsapp ? `https://wa.me/${whatsapp}` : '#';
 
       <span
         data-wa-tooltip
-        class="pointer-events-none absolute end-full top-1/2 me-3 hidden -translate-y-1/2 translate-x-2 whitespace-nowrap rounded-lg border border-border-strong bg-surface px-3 py-1.5 font-mono text-xs font-medium text-ink opacity-0 shadow-lg transition-[opacity,transform] duration-200 ease-out group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 rtl:-translate-x-2 rtl:group-hover:translate-x-0 rtl:group-focus-visible:translate-x-0 sm:block"
+        class="pointer-events-none absolute end-full top-1/2 me-3 flex -translate-y-1/2 translate-x-2 items-center gap-2 whitespace-nowrap rounded-xl border border-border-strong bg-surface px-3.5 py-2 font-mono text-xs font-medium text-ink opacity-0 shadow-lg transition-[opacity,transform] duration-250 ease-out group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 group-[.is-ringing]:translate-x-0 group-[.is-ringing]:border-whatsapp group-[.is-ringing]:opacity-100 rtl:-translate-x-2 rtl:group-hover:translate-x-0 rtl:group-focus-visible:translate-x-0 rtl:group-[.is-ringing]:translate-x-0"
         aria-hidden="true"
       >
-        {t.a11y.floatingWhatsapp}
+        <span class="hidden h-2 w-2 shrink-0 rounded-full bg-whatsapp group-[.is-ringing]:inline-block group-[.is-ringing]:animate-ping"></span>
+        <span data-wa-tooltip-text>{t.a11y.floatingWhatsapp}</span>
       </span>
+
+      <span
+        class="pointer-events-none absolute -top-0.5 start-0 hidden h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-surface bg-accent group-[.is-ringing]:flex"
+        aria-hidden="true"
+      ></span>
 
       <WhatsAppIcon
         data-wa-icon-chat
@@ -174,7 +180,7 @@ const whatsappHref = whatsapp ? `https://wa.me/${whatsapp}` : '#';
           <button
             type="button"
             data-call-decline
-            class="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-border-strong bg-surface px-4 py-2.5 text-sm font-medium text-text-secondary transition-[left,top,transform,opacity,background-color,color] duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:bg-surface-alt hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            class="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-border-strong bg-surface px-4 py-2.5 text-sm font-medium text-text-secondary transition-[transform,opacity,background-color,color,border-color] duration-250 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:bg-surface-alt hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           >
             <span>{t.incomingCall.decline}</span>
           </button>
@@ -185,7 +191,7 @@ const whatsappHref = whatsapp ? `https://wa.me/${whatsapp}` : '#';
     <script is:inline>
       (function () {
         var floatBtn = document.querySelector('[data-wa-float]');
-        var tooltip = floatBtn ? floatBtn.querySelector('[data-wa-tooltip]') : null;
+        var tooltipText = floatBtn ? floatBtn.querySelector('[data-wa-tooltip-text]') : null;
         var modal = document.getElementById('wa-call-modal');
         if (!floatBtn || !modal) return;
 
@@ -200,6 +206,8 @@ const whatsappHref = whatsapp ? `https://wa.me/${whatsapp}` : '#';
         var callDismissed = false;
         var scrollRaf = 0;
         var evadeAttempts = 0;
+        var lastDodgeAt = 0;
+        var baseBtnRect = null;
         var lastFocused = null;
         var isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
         var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -213,7 +221,7 @@ const whatsappHref = whatsapp ? `https://wa.me/${whatsapp}` : '#';
             : floatBtn.getAttribute('data-label-default');
           if (label) {
             floatBtn.setAttribute('aria-label', label);
-            if (tooltip) tooltip.textContent = label;
+            if (tooltipText) tooltipText.textContent = label;
           }
         }
 
@@ -224,9 +232,9 @@ const whatsappHref = whatsapp ? `https://wa.me/${whatsapp}` : '#';
           var docHeight = document.documentElement.scrollHeight;
           if (docHeight <= window.innerHeight + 120) return;
 
-          if (!isRinging && scrollBottom >= docHeight - 160) {
+          if (!isRinging && scrollBottom >= docHeight - 260) {
             setRinging(true);
-          } else if (isRinging && scrollBottom < docHeight - 280) {
+          } else if (isRinging && scrollBottom < docHeight - 360) {
             setRinging(false);
           }
         }
@@ -239,11 +247,10 @@ const whatsappHref = whatsapp ? `https://wa.me/${whatsapp}` : '#';
 
         function resetDeclineState() {
           evadeAttempts = 0;
+          lastDodgeAt = 0;
+          baseBtnRect = null;
           if (statusEl) statusEl.textContent = '';
           if (declineBtn && arena) {
-            declineBtn.style.position = '';
-            declineBtn.style.left = '';
-            declineBtn.style.top = '';
             declineBtn.style.transform = '';
             declineBtn.style.opacity = '';
             var span = declineBtn.querySelector('span');
@@ -324,62 +331,67 @@ const whatsappHref = whatsapp ? `https://wa.me/${whatsapp}` : '#';
             return;
           }
 
+          var now = Date.now();
+          if (now - lastDodgeAt < 260) {
+            if (e) e.preventDefault();
+            return;
+          }
+
+          // Surrender on 4th attempt: glide calmly back to origin and allow closing
           if (evadeAttempts >= 3) {
+            if (evadeAttempts === 3) {
+              if (e) e.preventDefault();
+              evadeAttempts = 4;
+              lastDodgeAt = now;
+              declineBtn.style.transform = 'translate3d(0px, 0px, 0)';
+              declineBtn.style.opacity = '0.78';
+              var span = declineBtn.querySelector('span');
+              if (span) span.textContent = arena.getAttribute('data-decline-final') || 'Hang Up';
+              showStatus(arena.getAttribute('data-surrender'));
+            }
             return;
           }
 
           if (e) e.preventDefault();
+          lastDodgeAt = now;
           evadeAttempts += 1;
 
           var arenaRect = arena.getBoundingClientRect();
-          var btnRect = declineBtn.getBoundingClientRect();
-          var maxX = Math.max(8, arenaRect.width - btnRect.width - 8);
-          var maxY = Math.max(8, arenaRect.height - btnRect.height - 8);
-
-          // Pick a spot away from the current button position
-          var curX = btnRect.left - arenaRect.left;
-          var curY = btnRect.top - arenaRect.top;
-          var targetX = curX < maxX / 2 ? maxX : 8;
-          var targetY = evadeAttempts === 1 ? maxY : (curY < maxY / 2 ? maxY : 4);
-
-          if (evadeAttempts === 2) {
-            targetX = Math.round(maxX * 0.55);
-            targetY = maxY;
-          } else if (evadeAttempts === 3) {
-            targetX = curX < maxX / 2 ? maxX - 4 : 10;
-            targetY = 4;
+          if (!baseBtnRect) {
+            baseBtnRect = declineBtn.getBoundingClientRect();
           }
 
-          declineBtn.style.position = 'absolute';
-          declineBtn.style.left = Math.min(maxX, Math.max(8, targetX)) + 'px';
-          declineBtn.style.top = Math.min(maxY, Math.max(4, targetY)) + 'px';
+          // Safe translation bounds relative to the button's natural position in flex layout
+          var minDx = arenaRect.left - baseBtnRect.left + 4;
+          var maxDx = arenaRect.right - baseBtnRect.right - 4;
+          var minDy = arenaRect.top - baseBtnRect.top + 4;
+          var maxDy = arenaRect.bottom - baseBtnRect.bottom - 4;
+
+          var dx = 0;
+          var dy = 0;
+          var extra = '';
 
           if (evadeAttempts === 1) {
-            declineBtn.style.transform = 'scale(0.96)';
+            // Attempt 1: Drop down & slide toward the far horizontal edge
+            dx = Math.abs(maxDx) > Math.abs(minDx) ? maxDx : minDx;
+            dy = Math.max(minDy, Math.min(maxDy, maxDy * 0.85));
+            extra = ' scale(0.96)';
             showStatus(arena.getAttribute('data-evade-1'));
           } else if (evadeAttempts === 2) {
-            declineBtn.style.transform = 'scale(0.88) rotate(-7deg)';
+            // Attempt 2: Dart to the opposite horizontal side & tilt
+            dx = Math.abs(minDx) > Math.abs(maxDx) ? minDx : maxDx;
+            dy = Math.max(minDy, Math.min(maxDy, maxDy * 0.92));
+            extra = ' scale(0.88) rotate(-8deg)';
             showStatus(arena.getAttribute('data-evade-2'));
           } else if (evadeAttempts === 3) {
-            declineBtn.style.transform = 'scale(0.84) rotate(8deg)';
+            // Attempt 3: Center-bottom hop with playful opposite tilt
+            dx = Math.round((minDx + maxDx) * 0.45);
+            dy = Math.max(minDy, Math.min(maxDy, maxDy * 0.72));
+            extra = ' scale(0.84) rotate(9deg)';
             showStatus(arena.getAttribute('data-evade-3'));
           }
 
-          // After the 3rd dodge settles, allow surrender on the next interaction
-          if (evadeAttempts === 3) {
-            window.setTimeout(function () {
-              if (!declineBtn || !arena || modal.hidden) return;
-              evadeAttempts = 4;
-              declineBtn.style.position = '';
-              declineBtn.style.left = '';
-              declineBtn.style.top = '';
-              declineBtn.style.transform = '';
-              declineBtn.style.opacity = '0.75';
-              var span = declineBtn.querySelector('span');
-              if (span) span.textContent = arena.getAttribute('data-decline-final') || 'Hang Up';
-              showStatus(arena.getAttribute('data-surrender'));
-            }, 950);
-          }
+          declineBtn.style.transform = 'translate3d(' + Math.round(dx) + 'px, ' + Math.round(dy) + 'px, 0)' + extra;
         }
 
         if (declineBtn) {
@@ -391,7 +403,7 @@ const whatsappHref = whatsapp ? `https://wa.me/${whatsapp}` : '#';
             });
           }
           declineBtn.addEventListener('click', function (e) {
-            if (evadeAttempts < 3) {
+            if (evadeAttempts < 4) {
               dodgeDecline(e);
             } else {
               closeCallModal();

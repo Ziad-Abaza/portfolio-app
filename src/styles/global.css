@@ -285,49 +285,49 @@
   }
 
   /* Incoming call mode on floating WhatsApp button */
-  @keyframes wa-call-shake {
+  @keyframes wa-btn-vibrate {
     0%,
-    55%,
+    48%,
     100% {
-      transform: rotate(0deg) scale(1);
+      transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
     }
-    5% {
-      transform: rotate(-14deg) scale(1.06);
+    4%,
+    12%,
+    20%,
+    28% {
+      transform: translate3d(-2px, -2px, 0) rotate(-6deg) scale(1.07);
     }
-    10% {
-      transform: rotate(14deg) scale(1.06);
+    8%,
+    16%,
+    24%,
+    32% {
+      transform: translate3d(2px, -2px, 0) rotate(6deg) scale(1.07);
     }
-    15% {
-      transform: rotate(-12deg) scale(1.06);
+    36% {
+      transform: translate3d(0, -1px, 0) rotate(-3deg) scale(1.04);
     }
-    20% {
-      transform: rotate(12deg) scale(1.06);
-    }
-    25% {
-      transform: rotate(-8deg) scale(1.04);
-    }
-    30% {
-      transform: rotate(0deg) scale(1);
+    40% {
+      transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
     }
   }
 
   @keyframes wa-call-ring {
     0% {
-      opacity: 0.65;
+      opacity: 0.75;
       transform: scale(1);
     }
-    40% {
+    45% {
       opacity: 0;
-      transform: scale(1.65);
+      transform: scale(1.95);
     }
-    50% {
-      opacity: 0.5;
+    52% {
+      opacity: 0.6;
       transform: scale(1);
     }
-    90%,
+    95%,
     100% {
       opacity: 0;
-      transform: scale(1.75);
+      transform: scale(2.15);
     }
   }
 
@@ -352,12 +352,17 @@
     }
   }
 
-  .wa-float-btn.is-ringing .wa-pulse-ring {
-    animation: wa-call-ring 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  .wa-float-btn.is-ringing {
+    animation: wa-btn-vibrate 1.5s ease-in-out infinite;
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-whatsapp) 28%, transparent), 0 14px 28px -6px rgba(0, 0, 0, 0.35);
   }
 
-  .wa-float-btn.is-ringing [data-wa-icon-call] {
-    animation: wa-call-shake 1.6s ease-in-out infinite;
+  .wa-float-btn.is-ringing:hover {
+    animation: none;
+  }
+
+  .wa-float-btn.is-ringing .wa-pulse-ring {
+    animation: wa-call-ring 1.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   }
 
   .wa-eq-bar {
@@ -431,7 +436,7 @@
     .wa-pulse-ring {
       display: none;
     }
-    .wa-float-btn.is-ringing [data-wa-icon-call] {
+    .wa-float-btn.is-ringing {
       animation: none;
     }
   }
