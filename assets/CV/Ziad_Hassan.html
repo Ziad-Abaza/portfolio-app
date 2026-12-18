@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ziad Hassan Mohamed - Full-Stack Web Developer</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm; }
+  :root { --ink:#1f2933; --muted:#52606d; --accent:#1d4e89; --rule:#d5dce4; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: var(--ink); font-size: 10pt; line-height: 1.45;
+    max-width: 800px; margin: 0 auto; padding: 24px 20px; background: #fff;
+  }
+  header { border-bottom: 2px solid var(--accent); padding-bottom: 10px; margin-bottom: 12px; }
+  h1 { margin: 0; font-size: 25pt; letter-spacing: .3px; color: var(--accent); line-height: 1.1; }
+  .role { font-size: 11.5pt; font-weight: 600; margin-top: 3px; }
+  .focus { color: var(--muted); font-size: 9.5pt; margin-top: 1px; }
+  .contact { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 3px 16px; font-size: 9.2pt; }
+  .contact a { color: var(--ink); text-decoration: none; }
+  .contact a:hover { text-decoration: underline; }
+  .contact b { color: var(--accent); font-weight: 700; }
+  h2 {
+    font-size: 10.5pt; text-transform: uppercase; letter-spacing: 1.2px; color: var(--accent);
+    border-bottom: 1px solid var(--rule); padding-bottom: 3px; margin: 16px 0 8px;
+    break-after: avoid;
+  }
+  p { margin: 0 0 4px; }
+  .job { margin-bottom: 12px; break-inside: avoid; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .job-title { font-weight: 700; font-size: 10.8pt; }
+  .job-org { font-weight: 600; color: var(--muted); }
+  .job-date { color: var(--muted); font-size: 9.2pt; white-space: nowrap; }
+  .job-sub { color: var(--muted); font-size: 9.2pt; }
+  ul { margin: 3px 0 0; padding-left: 17px; }
+  li { margin-bottom: 3px; }
+  .skills { display: grid; grid-template-columns: 165px 1fr; gap: 9px 14px; font-size: 10pt; }
+  .skills dt { font-weight: 700; }
+  .skills dd { margin: 0; color: var(--ink); }
+  .edu-title { font-weight: 700; }
+  .page2 { break-before: page; }
+  .page2 h2 { margin-top: 0; }
+  a.inline { color: var(--accent); }
+  @media (max-width: 560px) {
+    .job-head { flex-direction: column; gap: 0; }
+    .skills { grid-template-columns: 1fr; }
+    .skills dt { margin-top: 4px; }
+  }
+  @media print { body { padding: 0; max-width: none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Ziad Hassan Mohamed</h1>
+  <div class="role">Full-Stack Web Developer</div>
+  <div class="focus">Laravel / PHP &bull; Vue.js &bull; Education platforms, ERP/CRM, e-commerce, business management applications</div>
+  <div class="contact">
+    <span><b>Location:</b> Alexandria, Egypt</span>
+    <span><b>Email:</b> <a href="mailto:ziad.h.abaza@egyitech.com">ziad.h.abaza@egyitech.com</a></span>
+    <span><b>Phone:</b> <a href="tel:+201006403927">+20 100 640 3927</a></span>
+    <span><b>LinkedIn:</b> <a href="https://www.linkedin.com/in/ziad-h-abaza-82276331b">ziad-h-abaza</a></span>
+    <span><b>GitHub:</b> <a href="https://github.com/Ziad-Abaza">Ziad-Abaza</a></span>
+    <span><b>Portfolio:</b> <a href="https://ziadhassan-dev.vercel.app/">ziadhassan-dev.vercel.app</a></span>
+  </div>
+</header>
+
+<section>
+  <h2>Professional Summary</h2>
+  <p>Full-stack web developer specializing in Laravel and PHP on the backend with Vue.js on the frontend. Experience building education platforms, ERP and SaaS systems, e-commerce sites, and custom administrative applications, from a university IT department to startup and freelance projects. Comfortable with RESTful APIs, multi-tenant and modular architectures, role-based access control, and automated testing, and skilled at turning client requirements into working software.</p>
+</section>
+
+<section>
+  <h2>Work Experience</h2>
+
+  <div class="job">
+    <div class="job-head">
+      <div><span class="job-title">Web Developer</span> &mdash; <span class="job-org">Scope Code</span></div>
+      <div class="job-date">Jan 2025 &ndash; Oct 2026</div>
+    </div>
+    <div class="job-sub"><a class="inline" href="https://www.scope-code.com/">scope-code.com</a></div>
+    <ul>
+      <li>Contributed to web development projects within a startup environment.</li>
+      <li>Built and improved web applications and digital solutions.</li>
+      <li>Translated project requirements into functional software solutions.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <div><span class="job-title">Web Developer</span> &mdash; <span class="job-org">HATF, Saudi Arabia</span></div>
+      <div class="job-date">Apr 15, 2025 &ndash; Jun 3, 2025</div>
+    </div>
+    <div class="job-sub">Hourly contract</div>
+    <ul>
+      <li>Developed websites for clients as part of the company's web development services.</li>
+      <li>Improved and maintained the company's website, digital platforms, and applications.</li>
+      <li>Delivered and enhanced web solutions for advertising and marketing clients.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <div><span class="job-title">Freelance Web Developer</span></div>
+      <div class="job-date">Independent / project-based</div>
+    </div>
+    <ul>
+      <li>Developed corporate websites and e-commerce platforms for businesses and organizations.</li>
+      <li>Built custom administrative systems and business applications.</li>
+      <li>Worked on SaaS and ERP solutions and customizable web applications.</li>
+      <li>Translated client requirements into practical software solutions.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <div><span class="job-title">Web Developer &amp; IT Team Member</span> &mdash; <span class="job-org">Borg El Arab Technological University</span></div>
+    </div>
+    <ul>
+      <li>Built the university's website and developed several internal platforms and digital tools.</li>
+      <li>Developed or contributed to a warehouse and inventory management system, an online examination platform, and a Learning Management System (LMS).</li>
+      <li>Worked on an AI-powered chatbot, a student grades portal, and an AI-assisted electronic exam grading system.</li>
+      <li>Contributed to the technical operations and digital infrastructure of the university's IT department.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <div><span class="job-title">Co-Founder &amp; IT Team Lead</span> &mdash; <span class="job-org">University IT Club</span></div>
+    </div>
+    <ul>
+      <li>Co-founded a university IT club and led its IT team.</li>
+      <li>Helped organize student activities, technology exhibitions, and university events.</li>
+      <li>Supported technology initiatives and collaboration among students.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="page2">
+  <h2>Technical Skills</h2>
+  <dl class="skills">
+    <dt>Backend</dt><dd>PHP, Laravel, RESTful API development, API integration</dd>
+    <dt>Frontend</dt><dd>JavaScript, TypeScript, Vue.js (Vue 3), Inertia.js, HTML5, CSS3, responsive web design</dd>
+    <dt>Databases</dt><dd>SQL, MySQL, relational database design, query optimization</dd>
+    <dt>Architecture</dt><dd>Modular monoliths, multi-tenant architecture, domain-driven design, MVC</dd>
+    <dt>Security &amp; Access</dt><dd>Authentication, authorization, role-based access control (RBAC), secure API development, application security</dd>
+    <dt>Testing &amp; QA</dt><dd>PHPUnit, automated and integration testing, static analysis, code quality assurance</dd>
+    <dt>Tools</dt><dd>Git, GitHub, Vite, Postman, MySQL Workbench</dd>
+    <dt>Application Engineering</dt><dd>Business web applications, admin panels, CRUD, workflow implementation, database-driven applications, third-party API integration</dd>
+    <dt>Engineering Practices</dt><dd>Clean code, code reusability, separation of concerns, SOLID principles, performance optimization, debugging, error handling, input validation</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div class="job-head">
+    <div>
+      <div class="edu-title">Professional Bachelor's Degree in Information Technology</div>
+      <div class="job-sub">Department of Information Technology, Faculty of Industry and Energy</div>
+    </div>
+    <div class="job-date">2022 &ndash; 2026</div>
+  </div>
+</section>
+
+</body>
+</html>
