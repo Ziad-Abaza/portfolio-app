@@ -139,15 +139,16 @@ caseStudy:
   decisions:
     - id: headless-api-first
       title: Headless API + SPA instead of a server-rendered app
-      problem: A coupled frontend means the system only ever serves
-        one client — the browser it was rendered for.
+      problem: Server-rendered pages make the browser the only client.
+        Every business rule sits behind it, and a second client would
+        reimplement the rules or skip them.
       options:
         - Server-rendered pages or an Inertia bridge — fast for one web app
         - A Sanctum-protected REST API consumed by a standalone Vue SPA
-      choice: The API is the product — Vue consumes it today, mobile
-        apps and integrations consume the same contract tomorrow
-      tradeoff: Two applications to keep in sync — but the business
-        logic is exposed once, cleanly, for every future client.
+      choice: The rules live in one REST API. Vue consumes it; a mobile
+        app or integration would consume the same contract
+      tradeoff: Two apps to keep in sync. In exchange, no client can
+        apply the rules its own way.
       featureOnHome: true
     - id: repository-pattern-frontend
       title: A repository interface per module — API and mock behind the same contract
@@ -163,17 +164,18 @@ caseStudy:
         already cut.
       featureOnHome: false
     - id: sales-to-ledger-chain
-      title: Commercial documents that post to the ledger — not parallel records
-      problem: If sales, stock and accounting are separate lists, they
-        will disagree — the classic three-sources-of-truth problem.
+      title: Commercial documents that post straight to the ledger
+      problem: Sales, stock and accounting kept as separate records
+        drift apart, then someone reconciles lists by hand and decides
+        which one to trust.
       options:
         - Track sales, inventory and finance as independent modules
         - One chain: quotation → order → invoice → payment → journal entry
-      choice: Documents flow into each other; finance turns the same
-        documents into balanced entries via explicit system accounts
-      tradeoff: Harder to build — every transition must stay
-        consistent — but no reconciliation is ever needed after the fact.
-      featureOnHome: false
+      choice: One document chain. Finance posts its entries from the
+        same documents, not from its own copy
+      tradeoff: Every transition must stay consistent, which costs more
+        to build. The ledger then can't disagree with the documents behind it.
+      featureOnHome: true
 
   outcome: |
     The university build was shelved by ministry approvals outside our

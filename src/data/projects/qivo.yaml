@@ -167,10 +167,10 @@ caseStudy:
       options:
         - Custom build per client
         - One codebase where domain, branding and content are settings
-      choice: The booking engine knows nothing about Quran or law — domains, terminology and page content live in the dashboard
+      choice: The engine doesn't know which domain it serves — vocabulary, branding and page content live in the admin. A new client changes settings, not code
       tradeoff: >
-        More abstraction and admin surface up front — but the
-        Itqan deployment proves the bet: same code, different business.
+        More abstraction and admin surface up front. The Itqan
+        deployment proves it works — same code, different business.
       featureOnHome: true
     - id: availability-model
       title: Weekly templates + date overrides for scheduling

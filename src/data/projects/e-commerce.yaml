@@ -154,6 +154,25 @@ caseStudy:
       tradeoff: An import pipeline to validate and maintain — but a
         store goes from empty to stocked in minutes.
       featureOnHome: false
+    - id: self-healing-search-index
+      title: A search index that repairs its own drift
+      problem: Queries arrive in messy Arabic — diacritics or none,
+        different alef forms, Eastern digits, typos. LIKE can't match
+        that, let alone rank it. And the index is a second copy of the
+        catalogue; any write path that skips the sync corrupts it without
+        anyone noticing.
+      options:
+        - LIKE queries on the product tables — no ranking, no typo tolerance
+        - An external search service — cost plus a new dependency per deployment
+        - A dedicated normalized index treated as a rebuildable projection
+      choice: A MyISAM FULLTEXT index fed by a normalization step —
+        diacritics stripped, alef/yaa/taa-marbuta unified, Eastern digits
+        converted — with a synonym table, weighted field scores and
+        queued jobs that keep it in sync
+      tradeoff: One more structure that can drift, so a scheduled job
+        diffs the index against the catalogue and repairs it. Worst case
+        is a reindex.
+      featureOnHome: true
 
   outcome: |
     Deployed and in live use for a client at avocado.cbatu.com. The

@@ -217,6 +217,21 @@ caseStudy:
       tradeoff: Real cryptographic plumbing to maintain — but an invoice the
         platform issues is an invoice the authority accepts.
       featureOnHome: false
+    - id: isolation-by-architecture
+      title: Tenant isolation enforced at the request pipeline
+      problem: With one shared database, a single missing tenant filter
+        exposes another company's data — and review can't catch every
+        query.
+      options:
+        - Trust per-query tenant filters and rely on review to catch misses
+        - Resolve tenant identity once at the request pipeline and enforce scoping below the domain code
+      choice: The pipeline resolves the tenant once per request, from
+        the authenticated context — never from request input. Platform
+        and tenant traffic run on separate surfaces; every query, cache
+        key and file path inherits the scope
+      tradeoff: Plumbing-level work that each new surface must re-prove.
+        A bug in business logic then has no other tenant's rows to reach.
+      featureOnHome: true
 
   outcome: |
     The platform is in active development and trial use — the codebase shows
