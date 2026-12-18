@@ -101,7 +101,7 @@ caseStudy:
     The gap between "single-shop POS" and "enterprise ERP" is exactly where
     growing café groups live — too big for a cash register, too small for
     systems that cost more than the equipment. And every disconnected tool
-    is a place where money, stock or accountability quietly leaks.
+    is a place where money, stock or accountability can leak.
 
   solution: |
     One centralized system built around a simple truth: the company
@@ -147,8 +147,8 @@ caseStudy:
     The hardest design problem wasn't any single feature — it was
     ownership. Every record in the system had to answer "who owns this,
     the company or the branch?" and get it wrong nowhere: a branch
-    employee must never silently see another branch's data, and "no branch
-    selected" must never quietly mean "all branches". QR ordering posed a
+    employee must never see another branch's data, and "no branch
+    selected" must never mean "all branches". QR ordering posed a
     subtler trap — the easy path is a separate mini ordering system, which
     would have duplicated the whole order lifecycle; instead every QR
     order becomes a real order in the bound branch. And a café floor is a
@@ -165,9 +165,9 @@ caseStudy:
         - Global roles: a manager sees what managers see
         - Explicit ownership: every data type belongs to either the company or a branch; access is granted per-branch, never implied
       choice: The ownership model became the domain contract — every screen, query and write path is designed against it
-      tradeoff: Every feature must be designed twice — once for the
-        business, once for access scope — but no employee can ever cross a
-        branch boundary they weren't granted.
+      tradeoff: Every feature gets designed twice — once for the
+        business, once for access scope. An employee can't cross a branch
+        boundary they weren't granted.
       featureOnHome: false
     - id: one-order-lifecycle
       title: QR orders ride the same lifecycle as staff orders
@@ -178,8 +178,8 @@ caseStudy:
         - A lightweight standalone QR ordering flow
         - QR entry only; the order itself enters the real pipeline
       choice: A customer order is a normal order in the bound branch — POS, kitchen and payment see it exactly like a staff-entered one
-      tradeoff: Public ordering had to satisfy the full domain rules —
-        harder to build, but there is one truth about every order.
+      tradeoff: Public ordering has to satisfy the full domain rules,
+        which is harder to build — every order has exactly one truth.
       featureOnHome: false
     - id: modular-monolith
       title: ~38 modules behind one deployable system
@@ -190,8 +190,8 @@ caseStudy:
         - Separate services/apps per domain
         - One modular monolith with enforced module boundaries
       choice: A single codebase where modules own their domain strictly — enforced by automated architecture checks
-      tradeoff: Discipline over convenience — boundaries are guarded by
-        tests, not trust — but one team can ship the whole thing.
+      tradeoff: Boundaries get guarded by tests, not trust; that
+        discipline is what lets one team ship the whole thing.
       featureOnHome: false
 
   outcome: |

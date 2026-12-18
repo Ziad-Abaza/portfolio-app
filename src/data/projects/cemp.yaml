@@ -75,8 +75,8 @@ caseStudy:
 
   whyItMattered: |
     The university project taught us the cost of fragmented records at
-    institutional scale — payroll, contracts and appraisals that quietly
-    disagree. Rebuilding as a modular ERP meant solving the general case:
+    institutional scale — payroll, contracts and appraisals that
+    disagree with each other. Rebuilding as a modular ERP meant solving the general case:
     one system of record where commercial activity, stock movement and
     money are the same events viewed from different angles, with every
     action authorized and logged.
@@ -159,9 +159,8 @@ caseStudy:
         - A repository contract per module with live-API and mock implementations
       choice: Every module's store talks to an interface — swap mock
         for API when the endpoint lands, UI never waits
-      tradeoff: An extra abstraction layer per module — but screens
-        are demonstrable early and the seam for each new domain is
-        already cut.
+      tradeoff: One more abstraction layer per module. Screens get
+        demoed early, and the seam for each new domain is already cut.
       featureOnHome: false
     - id: sales-to-ledger-chain
       title: Commercial documents that post straight to the ledger

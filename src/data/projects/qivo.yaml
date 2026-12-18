@@ -182,7 +182,7 @@ caseStudy:
         - Recurring weekly availability layered with date-level overrides
       choice: Weekly patterns define the baseline; date overrides carve
         out the exceptions; bookings consume real slots
-      tradeoff: A more complex scheduling model — but data entry is
+      tradeoff: A more complex scheduling model; data entry drops to
         minutes per expert instead of maintaining calendars by hand.
       featureOnHome: false
     - id: paymob-integration
@@ -195,8 +195,8 @@ caseStudy:
         - Payment gateway behind a pluggable interface
       choice: Paymob behind a payment-gateway interface, every attempt
         logged, invoices generated as PDFs
-      tradeoff: Gateway-specific integration work — but the interface
-        leaves room for a second provider, and no payment is a mystery.
+      tradeoff: Gateway-specific integration work; the interface leaves
+        room for a second provider, and no payment stays a mystery.
       featureOnHome: false
 
   outcome: |

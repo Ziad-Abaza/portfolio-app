@@ -189,8 +189,8 @@ caseStudy:
         - One modular monolith, isolation enforced at the tenant-context level
       choice: A single modular monolith where tenant identity comes only from the backend context — never from what the browser claims
       tradeoff: Every query, cache key and file path must be tenant-scoped
-        by discipline — stricter engineering rules, but one deploy serves
-        all companies.
+        by discipline — stricter engineering rules, and in return one
+        deploy serves all companies.
       featureOnHome: false
     - id: lead-first-lifecycle
       title: A lead stays a lead until the work order
@@ -201,9 +201,9 @@ caseStudy:
         - Register a customer at first contact
         - Keep enquiries as leads; convert to a client only when a quotation becomes a work order
       choice: Onboarding creates lead, project and quotation in one atomic step; the customer account appears exactly once — at the work-order boundary
-      tradeoff: A lead and a quotation can outlive their customer record —
-        extra care in status transitions — but the client list only ever
-        contains real, approved work.
+      tradeoff: Leads and quotations can outlive the customer record, so
+        status transitions need care — the client list only ever contains
+        real, approved work.
       featureOnHome: false
     - id: zatca-native-invoicing
       title: ZATCA e-invoicing built in, not bolted on
@@ -214,7 +214,7 @@ caseStudy:
         - Generate PDF invoices and handle compliance outside the system
         - Build the signing, QR and submission chain into the finance module
       choice: Invoices are produced as signed XML with QR codes and submitted to ZATCA by queued jobs, with status tracked per invoice
-      tradeoff: Real cryptographic plumbing to maintain — but an invoice the
+      tradeoff: Real cryptographic plumbing to maintain; an invoice the
         platform issues is an invoice the authority accepts.
       featureOnHome: false
     - id: isolation-by-architecture

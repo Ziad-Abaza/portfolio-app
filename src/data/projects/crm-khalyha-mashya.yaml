@@ -155,7 +155,7 @@ caseStudy:
 
   decisions:
     - id: whatsapp-lead-engine
-      title: WhatsApp as the lead channel — but tracked
+      title: WhatsApp as the lead channel, tracked
       problem: The product's buyers sell through chat, so contact had to
         be WhatsApp — yet plain "click to chat" buttons give the owner
         zero visibility into their funnel.
@@ -164,8 +164,8 @@ caseStudy:
         - Plain WhatsApp links
         - WhatsApp links instrumented as tracked lead events
       choice: Every inquiry click is recorded — source page, button location, referrer, inquiry text — before opening WhatsApp
-      tradeoff: A telemetry pipeline and analytics dashboard to build —
-        but the site sells its own value by showing owners their leads.
+      tradeoff: A telemetry pipeline and analytics dashboard to build.
+        The site ends up selling its own value by showing owners their leads.
       featureOnHome: false
     - id: content-managed-everything
       title: Every section editable, including branding
@@ -175,8 +175,8 @@ caseStudy:
         - Edit templates per client
         - Content-managed sections with per-deployment branding
       choice: Services, plans, portfolio, testimonials, team, stats, FAQs, policies and branding all live in the database, editable from admin
-      tradeoff: More admin surface to build — but a new deployment takes
-        content entry, not development.
+      tradeoff: More admin surface to build. A new deployment then
+        takes content entry, not development.
       featureOnHome: false
 
   outcome: |

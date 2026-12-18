@@ -146,8 +146,8 @@ caseStudy:
         - A structured content model with an admin panel for staff
       choice: Faculties, programs, news, pages and media all live in
         the database, editable by the university's own teams
-      tradeoff: More admin surface to build — but the site still
-        publishes daily, years later, without calling us.
+      tradeoff: More admin surface to build. Years later the site
+        still publishes daily without calling us.
       featureOnHome: false
     - id: bilingual-content-model
       title: Arabic and English as first-class content
@@ -159,8 +159,8 @@ caseStudy:
         - Bilingual fields on every content entry
       choice: Every program, article and page carries both languages
         from the content model up, with locale-aware APIs
-      tradeoff: Double the content-entry surface — but the
-        institution's bilingual presence is real, not machine-assisted.
+      tradeoff: Double the content-entry surface; the bilingual
+        presence that results is real, not machine-assisted.
       featureOnHome: false
 
   outcome: |

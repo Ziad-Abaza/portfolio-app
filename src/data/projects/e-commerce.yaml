@@ -128,8 +128,8 @@ caseStudy:
         - WhatsApp ordering only
         - One codebase with a deployment switch between both modes
       choice: A single setting decides the store's mode — WhatsApp ordering or full checkout — while catalogue, orders and dashboard stay identical
-      tradeoff: Every order-related feature must respect both paths —
-        but one platform covers merchants at either end of the market.
+      tradeoff: Every order-related feature has to respect both paths;
+        one platform covers merchants at either end of the market.
       featureOnHome: false
     - id: guest-ordering
       title: Ordering without an account
@@ -139,7 +139,7 @@ caseStudy:
         - Account required to order
         - Guest carts and orders tracked by token, merged on later login
       choice: Guests order freely; their history attaches to an account whenever they create one
-      tradeoff: Guest identity and merge logic to maintain — but nothing
+      tradeoff: Guest identity and merge logic to maintain; nothing
         stands between a visitor and a completed order.
       featureOnHome: false
     - id: bulk-catalogue-import
@@ -151,8 +151,8 @@ caseStudy:
         - Manual product entry in the dashboard
         - A structured import pipeline for whole catalogues
       choice: Products, variants and attributes import in bulk from a spreadsheet, tracked as reviewable import jobs
-      tradeoff: An import pipeline to validate and maintain — but a
-        store goes from empty to stocked in minutes.
+      tradeoff: An import pipeline to validate and maintain; a store
+        goes from empty to stocked in minutes.
       featureOnHome: false
     - id: self-healing-search-index
       title: A search index that repairs its own drift

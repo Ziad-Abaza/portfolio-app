@@ -68,7 +68,7 @@ caseStudy:
     presence was an unmanaged inbox couldn't show what it sells, couldn't
     quote a correctly configured unit, and couldn't promote its maintenance
     plans to anyone outside a chat window. Every unanswered or buried
-    message was a customer quietly going elsewhere. The company needed a
+    message was a customer lost. The company needed a
     storefront that works around the clock — even when nobody is holding
     the phone.
 
@@ -137,8 +137,8 @@ caseStudy:
         - Require an account before checkout
         - Let anyone order as a guest, then merge their cart if they sign in later
       choice: Guest-friendly ordering — visitors can buy immediately, and create an account whenever it suits them
-      tradeoff: More work behind the scenes to keep guest and member carts
-        in sync — but nothing stands between a visitor and a completed
+      tradeoff: More work behind the scenes to keep guest and member
+        carts in sync; nothing stands between a visitor and a completed
         order.
       featureOnHome: false
     - id: central-pricing-engine
@@ -150,8 +150,8 @@ caseStudy:
         - Calculate the price wherever it happens to be needed
         - Route every quote through one calculator that validates each selection
       choice: A single pricing engine that validates every chosen option and add-on before quoting a total
-      tradeoff: An extra layer to maintain — but one source of truth, so the
-        price shown on screen is always the price charged.
+      tradeoff: An extra layer to maintain; the price shown on screen is
+        always the price charged.
       featureOnHome: false
     - id: whatsapp-kept-not-replaced
       title: WhatsApp kept and guided — not removed
@@ -162,8 +162,8 @@ caseStudy:
         - Replace WhatsApp with contact forms only
         - Keep WhatsApp, but let the site answer the common questions and route each visitor to the right team
       choice: The site carries the load — WhatsApp becomes a guided front door, not the whole shop
-      tradeoff: Two contact paths to maintain — but the site now filters and
-        organises enquiries before they ever reach a phone.
+      tradeoff: Two contact paths to maintain; the site filters and
+        organises enquiries before they reach a phone.
       featureOnHome: false
 
   outcome: |

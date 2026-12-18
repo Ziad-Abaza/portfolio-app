@@ -132,9 +132,9 @@ caseStudy:
         - Classic cart + online checkout
         - Catalogue as a showroom, orders over WhatsApp with pre-filled messages
       choice: A showroom that hands off to WhatsApp — each product page opens a chat naming the exact item
-      tradeoff: Orders aren't recorded inside the platform — but every
-        enquiry arrives with product details attached, and nothing blocks a
-        customer used to buying by message.
+      tradeoff: Orders aren't recorded inside the platform; every
+        enquiry still arrives with product details attached, and nothing
+        blocks a customer used to buying by message.
       featureOnHome: false
     - id: per-variant-contact-routing
       title: Contact numbers at the category and product level
@@ -144,7 +144,7 @@ caseStudy:
         - One contact number for the whole store
         - Configurable contacts per category and per product variant
       choice: Enquiries route themselves — each category and variant can carry its own sales contact
-      tradeoff: More fields for the team to maintain — but the first person
+      tradeoff: More fields for the team to maintain; the first person
         to read a message is the person who can answer it.
       featureOnHome: false
     - id: scheduled-discounts
@@ -155,8 +155,8 @@ caseStudy:
         - Staff toggle discounts on and off by hand
         - Discounts carry start/end dates; expired ones are removed automatically
       choice: Every discount is scheduled — a cleanup command clears expired ones, and the storefront only ever shows live offers
-      tradeoff: Slightly more logic in pricing — but a customer never sees
-        a deal that's already over.
+      tradeoff: Slightly more logic in pricing; a customer never sees a
+        deal that's already over.
       featureOnHome: false
     - id: spatie-ecosystem
       title: Permissions, media and activity logging on proven packages
@@ -168,9 +168,9 @@ caseStudy:
         - Custom-built authorization, media handling and logging
         - Spatie packages for all three
       choice: Spatie Laravel Permission, Media Library and Activity Log
-      tradeoff: The platform depends on three third-party packages — but
-        they bring years of battle-tested behaviour (role checks, image
-        conversions, an activity trail) that we could never have built and
+      tradeoff: The platform now depends on three third-party packages.
+        They bring years of battle-tested behaviour — role checks, image
+        conversions, an activity trail — that we could never have built and
         debugged inside the deadline.
       featureOnHome: false
 
