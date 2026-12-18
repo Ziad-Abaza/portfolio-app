@@ -38,21 +38,21 @@
     "role": "Web Developer & IT Team Member",
     "employmentType": null,
     "kind": "work",
-    "start": null,
-    "end": null,
-    "summary": "The university's official website plus internal platforms — inventory management, online exams, an LMS, a grades portal and an AI chatbot.",
-    "achievement": null
+    "start": "2026-01",
+    "end": "2026-06",
+    "summary": "The university's official website plus internal platforms — inventory management, online exams, an LMS, a grades portal and an AI chatbot. Within the IT department: provisioning data-center servers and structured cabling with preventive maintenance plans, operating and maintaining the wireless infrastructure, IP telephony and the IP-camera/NVR surveillance system, and preparing computer labs with standardized system images for e-exams.",
+    "achievement": "Certificate of Appreciation and Training from the university's IT department, rated 'exceptional distinction' for the 2025/2026 academic year."
   },
   {
-    "organisation": "Borg El-Arab Technological University",
+    "organisation": "Technological Child University (CBATU)",
     "url": null,
-    "role": "Technical Instructor",
+    "role": "Technical Lecturer",
     "employmentType": null,
     "kind": "teaching",
-    "start": null,
-    "end": null,
-    "summary": "Training, mentoring, and evaluating graduation projects, across two cohorts.",
-    "achievement": null
+    "start": "2024-08",
+    "end": "2026-10",
+    "summary": "A children's technology program affiliated with Borg El-Arab Technological University — teaching technical concepts and skills to children, tracking their progress and evaluating their work; two years on-site and the final year remotely.",
+    "achievement": "Two certificates of appreciation — for distinguished supervision and service (2024) and for outstanding contribution to program events (2025)."
   },
   {
     "organisation": "University IT Club",
@@ -60,8 +60,8 @@
     "role": "Co-Founder & IT Team Lead",
     "employmentType": null,
     "kind": "volunteer",
-    "start": null,
-    "end": null,
+    "start": "2023-02",
+    "end": "2025-04",
     "summary": "Co-founded the club and led its IT team; helped organize technology exhibitions, student activities and university events.",
     "achievement": null
   },
@@ -74,6 +74,6 @@
     "start": null,
     "end": "2026-06",
     "summary": "Department of Information Technology, Faculty of Industry and Energy.",
-    "achievement": "Led Smart City 2027: a team of 35 across 12 subsystems."
+    "achievement": "Led my graduation project Smart City 2027 — a team of 35 across 6 subsystems."
   }
 ]
